@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>DB Academy | Dã</title><style>
 :root{--bg:#f3f6fb;--paper:#fff;--ink:#1a2a44;--muted:#60708c;--line:#dbe3ef;--accent:#2e62d5;--nav:#162843;--soft:#eef3ff;--info:#eaf3ff;--warn:#fff5e7;--ok:#e8f7ee;--shadow:0 10px 25px rgba(23,40,66,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}code{background:#f1f4fa;padding:2px 5px;border-radius:5px}pre{background:#13243d;color:#eaf1ff;padding:14px 16px;border-radius:14px;overflow:auto;font:14px/1.55 Consolas,monospace}a{color:inherit}
@@ -15,462 +16,407 @@ details{margin:14px 0;background:#fbfcff;border:1px solid var(--line);border-rad
 footer{padding:30px 0 10px;color:var(--muted);font-size:14px}
 @media(max-width:1100px){.stats,.mini-grid,.compare,.checklist{grid-template-columns:1fr 1fr}}
 @media(max-width:920px){aside{position:static;width:auto;height:auto}main{margin-left:0;padding:18px}.stats,.mini-grid,.compare,.checklist{grid-template-columns:1fr}.hero,.module,.progress-card{padding:20px}.module header{flex-direction:column}}
-</style></head><body>
-<aside>
-  <h1>DB Academy<br>Dã</h1>
-  <div class="sub">Teoria • exemplos • diagramas • exercícios</div>
-  <nav>
-<div class="navgroup">Comece aqui</div><button data-target="m0">Como usar a plataforma</button><div class="navgroup">Fundamentos</div><button data-target="m1">Dado, informação, conhecimento e sabedoria</button><button data-target="m2">Dados estruturados, semiestruturados e não estruturados</button><div class="navgroup">Panorama</div><button data-target="m3">Bancos relacionais, NoSQL e SGBDs</button><div class="navgroup">Modelagem</div><button data-target="m4">Modelagem conceitual, lógica e física</button><button data-target="m5">MER: entidades, atributos, relacionamentos e cardinalidade</button><div class="navgroup">Integridade</div><button data-target="m6">Chaves e constraints</button><button data-target="m7">Integridade e conversão do MER em tabelas</button><div class="navgroup">Normalização</div><button data-target="m8">Normalização: 1FN, 2FN e 3FN</button><button data-target="m9">BCNF, 4FN, 5FN e visão prática</button><div class="navgroup">SQL</div><button data-target="m10">SQL x linguagens de programação + tipos de dados</button><button data-target="m11">DML, DDL, DQL, TCL e DCL</button><button data-target="m12">SELECT, filtros, ordenação, agregação e JOINs</button><button data-target="m13">INSERT, UPDATE, DELETE e transações</button><div class="navgroup">Arquitetura</div><button data-target="m14">ACID, CAP, índices e partições</button><div class="navgroup">Prática</div><button data-target="m15">Ética, LGPD, Workbench e pgAdmin</button><div class="navgroup">Projeto</div><button data-target="m16">Projeto guiado: e-commerce completo</button>
-  </nav>
+
+.deep{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.deep h4,.practice h4{font-size:22px;margin:20px 0 8px}.deep h5{font-size:17px;margin:20px 0 5px}.deep p{max-width:95ch}.practice{border-top:2px solid var(--line);margin-top:26px;padding-top:10px}.question,.openq{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:#fafcff}.question fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}.question legend{font-weight:700;margin-bottom:12px}.choice{display:flex;align-items:baseline;gap:9px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:7px 0;background:white;cursor:pointer}.choice.correct{background:#e8f7ee;border-color:#5eaa7b}.choice.incorrect{background:#fff0ef;border-color:#ca8b85}.practice button{background:var(--accent);color:white;border:0;border-radius:8px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}.practice button:disabled{opacity:.6}.feedback{margin-top:9px;font-size:14px}.openq textarea{display:block;width:100%;min-height:120px;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical}.openq a{color:var(--accent);font-size:14px}.diamond{transform:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#e2ebff;border:0;width:125px;height:90px}.step{min-width:0;flex:1 1 130px}.compare pre{white-space:pre-wrap;overflow-wrap:anywhere}.module{scroll-margin-top:12px}
+:root{--gold:#d8b25a;--bat:#0f1729;--bat2:#1d2b49}
+body{background:linear-gradient(180deg,#eef2fb 0%,#f6f8fd 100%)}
+aside{background:linear-gradient(180deg,#0f1729,#162843 55%,#1d2b49)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#10182b,#20345f 40%,#335ec6)}
+.hero::after{content:"";position:absolute;inset:auto -80px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+.hero-bat{display:flex;align-items:center;gap:14px;margin-bottom:16px;color:#dbe6ff}.hero-bat svg{width:64px;height:64px;fill:#d8b25a;filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}.hero-bat .bat-text{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#d8b25a}
+.batmark{display:flex;align-items:center;gap:10px;margin-bottom:10px}.batmark svg{width:34px;height:34px;fill:#d8b25a}.batmark span{font-size:11px;letter-spacing:2px;color:#d8b25a;font-weight:800;text-transform:uppercase}
+.start-panel{background:linear-gradient(135deg,#10192f,#1c2c52);color:#fff;border-radius:20px;padding:22px 24px;margin:20px 0;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08)}
+.start-panel h3{margin:0 0 8px;font-size:28px;letter-spacing:-.8px}.start-panel p{margin:8px 0;color:#e3ebff}.start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.start-grid .mini{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}.start-grid .mini strong{display:block;margin-bottom:6px;color:#fff}.deep-dive{margin:16px 0 10px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#fcfdff,#f6f9ff);border:1px solid #d9e4f5}.deep-dive h4{margin:0 0 8px;font-size:18px;color:#17315c}.deep-dive p:last-child{margin-bottom:0}.deep-dive ul{margin:8px 0 8px 20px}.deep-dive li{margin:6px 0}.theory-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.theory-ladder .rung{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.hero p{max-width:860px}
+@media(max-width:920px){.start-grid,.theory-ladder{grid-template-columns:1fr}}
+
+:root{color-scheme:dark;--bg:#101010;--paper:#1b1b1b;--ink:#f5f3ea;--muted:#c4c2b7;--line:#3d3a30;--accent:#ffd21a;--nav:#090909;--soft:#302913;--info:#292513;--warn:#392c0c;--ok:#292513;--gold:#ffd21a;--bat:#090909;--bat2:#171717;--shadow:0 10px 28px #0005}
+body{background:#101010;color:var(--ink)}aside{background:#090909;border-right:1px solid #393322}aside h1{color:#ffd21a}aside .sub,.navgroup{color:#c4c2b7}nav button{color:#e5e2d7}nav button:hover,nav button.active{background:#ffd21a;color:#090909}.hero{background:linear-gradient(120deg,#090909,#292515);border:1px solid #74601c}.hero::after{display:none}.hero h2{color:#ffd21a}.hero p,.hero-bat,.hero-bat div{color:#f5f3ea!important}.hero-bat .bat-text,.batmark span{color:#ffd21a!important}.hero-bat svg{width:132px;height:auto;flex-shrink:0;filter:none}.batmark svg{width:78px;height:auto}.start-panel{background:#171717;border:1px solid #74601c}.start-panel h3,.module h3,.stat strong{color:#ffd21a}.start-panel p{color:#e8e5db}.start-grid .mini{background:#252525;border-color:#514828}.start-grid .mini strong{color:#ffd21a}.bar{background:#36332b}.bar i{background:#ffd21a}.step,.box,.entity,.mini-card,.compare>div,details,.todo,.question,.openq,.theory-ladder .rung{background:#232323;border-color:#494334;color:var(--ink)}.diamond{background:#ffd21a;color:#101010}.deep-dive{background:#222018;border-color:#514828}.deep-dive h4,.deep h4,.deep h5,.practice h4{color:#ffd21a}th{background:#302913;color:#ffd21a}td{border-color:var(--line)}code{background:#333026;color:#ffe68a}pre{background:#0d0d0d;color:#f7e9b0;border:1px solid #3d3a30}pre code{background:transparent}.choice{background:#191919;color:var(--ink)}.choice.correct{background:#302913;border:2px solid #ffd21a}.choice.incorrect{background:#303030;border:2px dashed #a7a7a7}.practice button{background:#ffd21a;color:#090909}.openq textarea,textarea,input,select{background:#121212;color:var(--ink);border-color:#68614c}input[type=checkbox],input[type=radio]{accent-color:#ffd21a}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ffd21a;outline-offset:3px}.feedback{color:#f5f3ea}.feedback strong{color:#ffd21a}.kicker{background:#302913;color:#ffd21a}a,summary{color:#ffd21a}.callout{color:#f5f3ea}.start-panel .callout{color:#f5f3ea}::selection{background:#ffd21a;color:#090909}
+@media(max-width:600px){.hero-bat{flex-wrap:wrap}.hero-bat svg{width:100px}table{display:block;overflow-x:auto}.mark{white-space:normal}}
+
+/* Identidade clara */
+:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#202020;--muted:#606060;--line:#e5e5e5;--accent:#805e00;--nav:#fff;--soft:#fff6ce;--info:#fffbea;--warn:#fff4d1;--ok:#f0f7ee;--gold:#ffd21a;--shadow:0 5px 20px rgba(0,0,0,.045)}
+body{background:#fff;color:var(--ink)}aside{background:#fafafa;border-right:1px solid var(--line)}aside h1{color:#181818}aside .sub,.navgroup{color:#656565}nav button{color:#303030}nav button:hover,nav button.active{background:#fff0a8;color:#171717}.hero{background:#fff;border:1px solid var(--line);border-top:5px solid #ffd21a;box-shadow:var(--shadow)}.hero h2{color:#171717}.hero p,.hero-bat,.hero-bat div{color:#505050!important}.hero-bat .bat-text,.batmark span{color:#705300!important}.start-panel{background:#fffdf4;color:var(--ink);border:1px solid #f0e5b4}.start-panel h3,.module h3,.stat strong{color:#171717}.start-panel p{color:#505050}.start-grid .mini{background:#fff;border-color:#e9e4d3}.start-grid .mini strong{color:#202020}.bar{background:#ececec}.bar i{background:#ffd21a}.step,.box,.entity,.mini-card,.compare>div,details,.todo,.question,.openq,.theory-ladder .rung{background:#fafafa;border-color:var(--line);color:var(--ink)}.diamond{background:#ffe785;color:#171717}.deep-dive{background:#fffdf5;border-color:#eee5c4}.deep-dive h4,.deep h4,.deep h5,.practice h4{color:#202020}th{background:#fff5cb;color:#202020}code{background:#f3f3f3;color:#333}pre{background:#f5f5f5;color:#222;border:1px solid #e1e1e1}pre code{background:transparent}.choice{background:#fff;color:var(--ink)}.choice.correct{background:#eef8ee;border:2px solid #43834d}.choice.incorrect{background:#fff0ef;border:2px solid #b65c52}.practice button{background:#ffd21a;color:#171717}.openq textarea,textarea,input,select{background:#fff;color:var(--ink);border-color:#ccc}input[type=checkbox],input[type=radio]{accent-color:#9b7300}.feedback{color:#303030}.feedback strong{color:#222}.kicker{background:#fff2bb;color:#614600}a,summary{color:#705300}.callout,.start-panel .callout{color:#303030}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a77b00}
+
+/* Navegação e leitura responsivas */
+.mobile-head{display:none}.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.lesson-nav a{padding:10px 16px;min-height:44px;border:1px solid #e1d6a0;border-radius:10px;text-decoration:none;font-weight:700;background:#fff9dc}.lesson-nav a:last-child{margin-left:auto}.scroll-table{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.scroll-table table{display:table;overflow:visible;margin:10px 0;min-width:100%} .choice span{min-width:0;overflow-wrap:anywhere}.choice input{flex-shrink:0}.module,.deep,.question,.openq,.mini-card,.compare>div{min-width:0;overflow-wrap:anywhere}svg{max-width:100%}pre{max-width:100%}
+@media(max-width:920px){
+ aside{position:sticky;top:0;z-index:20;width:100%;padding:0 14px;background:#fff;border:0;border-bottom:1px solid #e4e4e4;overflow:visible;box-shadow:0 2px 10px #0000000b}aside>.batmark,aside>h1,aside>.sub{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:68px;padding:8px 0}.mobile-brand{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;column-gap:9px;min-width:0;color:#202020}.mobile-brand svg{grid-row:span 2;width:46px;height:auto}.mobile-brand strong{font-size:15px;line-height:1.25}.mobile-brand small{font-size:11px;color:#606060;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#menu-toggle{flex-shrink:0;background:#ffd21a;color:#171717;border:0;border-radius:9px;padding:10px 12px;min-height:44px;font:700 14px system-ui}aside nav{display:none;margin:0;padding:4px 0 12px;max-height:65vh;max-height:65dvh;overflow:auto;overscroll-behavior:contain}aside.menu-open nav{display:block}nav button{min-height:44px;font-size:14px;line-height:1.4;padding:10px 12px}main{margin:0;padding:12px 12px 40px;max-width:100%;min-width:0}header.top{display:none}.hero{padding:18px;border-radius:14px}.hero-bat{display:none}.hero h2{font-size:26px;line-height:1.17;letter-spacing:-.7px;margin:0 0 10px}.hero p{font-size:15px;line-height:1.6}.progress-card{padding:15px;margin:14px 0;border-radius:14px}.module{padding:16px;margin:14px 0;border-radius:14px;scroll-margin-top:82px}.module header{gap:4px}.module h3{font-size:24px;letter-spacing:-.45px}.deep h4,.practice h4{font-size:20px;line-height:1.35}.deep h5{font-size:17px}.deep-dive{padding:13px}.mark{min-height:44px;white-space:normal}.mark input{width:20px;height:20px}.question,.openq{padding:12px;margin:12px 0}.choice{min-height:48px;align-items:flex-start;padding:12px 10px}.choice input{width:19px;height:19px;margin:3px 0 0}.practice button{width:100%;min-height:48px;font-size:16px;white-space:normal}.openq a{display:block;text-align:center;padding:12px;min-height:44px}.openq textarea{font-size:16px;min-height:145px}.feedback{font-size:15px}.flow,.diagram-row,.diagram-sample{flex-direction:column;align-items:stretch;gap:6px}.flow .step,.diagram-row .box,.diagram-row .entity,.diagram-sample .entity{flex:0 1 auto;min-width:0;width:100%}.flow .arrow,.diagram-row .arrow{align-self:center;padding:0;line-height:1.35}.diamond{align-self:center}.mini-grid,.compare,.theory-ladder,.checklist{grid-template-columns:minmax(0,1fr)}.callout{padding:12px}.scroll-table table{width:max-content;min-width:100%;max-width:none;font-size:14px}.scroll-table td,.scroll-table th{max-width:220px;min-width:80px;white-space:normal;padding:9px}.scroll-table{border-radius:8px}pre{font-size:13px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}.lesson-nav a{font-size:14px}.lesson-nav{gap:8px}footer{font-size:13px}ul,ol{padding-left:23px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:920px){.responsive-arrow{font-size:0!important}.responsive-arrow::after{content:"↓";font-size:23px}}</style></head><body>
+<aside><div class="mobile-head"><div class="mobile-brand"><svg aria-label="Emblema de morcego preto sobre oval amarelo" role="img" viewbox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="70" fill="#FFD21A" rx="118" ry="68"></ellipse><path d="M120 119 L109 103 Q98 91 84 109 Q79 79 57 92 L62 76 Q35 76 16 40 L56 48 L82 34 Q87 51 105 57 L111 35 L116 49 L124 49 L129 35 L135 57 Q153 51 158 34 L184 48 L224 40 Q205 76 178 76 L183 92 Q161 79 156 109 Q142 91 131 103 Z" fill="#090909"></path></svg><strong>DB Academy | Dã</strong><small id="mobile-current">Banco de dados</small></div><button aria-controls="module-nav" aria-expanded="false" id="menu-toggle" type="button">☰ Módulos</button></div>
+<div class="batmark"><svg aria-label="Emblema de morcego preto sobre oval amarelo" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="70" fill="#FFD21A" rx="118" ry="68"></ellipse><path d="M120 119 L109 103 Q98 91 84 109 Q79 79 57 92 L62 76 Q35 76 16 40 L56 48 L82 34 Q87 51 105 57 L111 35 L116 49 L124 49 L129 35 L135 57 Q153 51 158 34 L184 48 L224 40 Q205 76 178 76 L183 92 Q161 79 156 109 Q142 91 131 103 Z" fill="#090909"></path></svg><span>DB ACADEMY</span></div><h1>DB Academy<br/>Dã</h1>
+<div class="sub">Teoria aprofundada • exemplos • diagramas • exercícios</div>
+<nav id="module-nav">
+<div class="navgroup">Fundamentos</div><button data-target="m0">O que é um banco de dados?</button><button data-target="m1">Dado, informação, conhecimento e sabedoria</button><button data-target="m2">Dados estruturados, semiestruturados e não estruturados</button><div class="navgroup">Panorama</div><button data-target="m3">Bancos relacionais, NoSQL e SGBDs</button><div class="navgroup">Modelagem</div><button data-target="m4">Modelagem conceitual, lógica e física</button><button data-target="m5">MER: entidades, atributos, relacionamentos e cardinalidade</button><div class="navgroup">Integridade</div><button data-target="m6">Chaves e constraints</button><button data-target="m7">Integridade e conversão do MER em tabelas</button><div class="navgroup">Normalização</div><button data-target="m8">Normalização: 1FN, 2FN e 3FN</button><button data-target="m9">BCNF, 4FN, 5FN e visão prática</button><div class="navgroup">SQL</div><button data-target="m10">SQL x linguagens de programação + tipos de dados</button><button data-target="m11">DML, DDL, DQL, TCL e DCL</button><button data-target="m12">SELECT, filtros, ordenação, agregação e JOINs</button><button data-target="m13">INSERT, UPDATE, DELETE e transações</button><div class="navgroup">Arquitetura</div><button data-target="m14">ACID, CAP, índices e partições</button><div class="navgroup">Prática</div><button data-target="m15">Ética, LGPD, Workbench e pgAdmin</button><div class="navgroup">Projeto</div><button data-target="m16">Projeto guiado: e-commerce completo</button>
+</nav>
 </aside>
 <main>
-  <header class="top"><div>Plataforma de estudos de banco de dados</div><div>Banco de dados do zero ao projeto prático</div></header>
-  <section class="hero">
-    <div class="eyebrow">plataforma completa de estudo</div>
-    <h2>Banco de dados explicado do zero, com linguagem clara e progressiva.</h2>
-    <p>Aprenda os fundamentos de banco de dados e avance até a prática com explicações passo a passo, diagramas, exemplos e exercícios. Desenvolva uma base sólida em modelagem de dados, normalização e SQL.</p>
-  </section>
-  <section class="stats">
-    <div class="stat"><strong>17</strong><span>módulos</span></div>
-    <div class="stat"><strong>Iniciante</strong><span>linguagem acessível</span></div>
-    <div class="stat"><strong>Visual</strong><span>fluxos, quadros e desenhos</span></div>
-    <div class="stat"><strong>Projeto</strong><span>e-commerce completo no final</span></div>
-  </section>
-  <section class="progress-card">
-    <h3 style="margin:0 0 6px">Acompanhar progresso</h3>
-    <p style="margin:0;color:var(--muted)">Marque os módulos já estudados. O navegador salva localmente.</p>
-    <div class="bar"><i id="progressFill"></i></div>
-    <div id="progressText">0 de 17 módulos concluídos</div>
-  </section>
-
-    <section class="module" id="m0">
-      <header>
-        <div>
-          <div class="kicker">Módulo 01 • Comece aqui</div>
-          <h3>Como usar a plataforma</h3>
-          <p class="summary">Um guia rápido para estudar do zero, sem se perder.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m0"> Marcar como estudado</label>
-      </header>
-      
-<p>Para quem está começando, a melhor forma de estudar banco de dados é seguir sempre a mesma ordem:</p>
-<div class="flow">
-  <div class="step">1. Entender o conceito</div><div class="arrow">→</div>
-  <div class="step">2. Ver um exemplo</div><div class="arrow">→</div>
-  <div class="step">3. Ver um exemplo errado</div><div class="arrow">→</div>
-  <div class="step">4. Praticar</div><div class="arrow">→</div>
-  <div class="step">5. Explicar com as próprias palavras</div>
+<header class="top"><div>Plataforma de estudos de banco de dados</div><div>Banco de dados do zero ao projeto prático</div></header>
+<section class="hero"><div class="hero-bat"><svg aria-label="Emblema de morcego preto sobre oval amarelo" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="70" fill="#FFD21A" rx="118" ry="68"></ellipse><path d="M120 119 L109 103 Q98 91 84 109 Q79 79 57 92 L62 76 Q35 76 16 40 L56 48 L82 34 Q87 51 105 57 L111 35 L116 49 L124 49 L129 35 L135 57 Q153 51 158 34 L184 48 L224 40 Q205 76 178 76 L183 92 Q161 79 156 109 Q142 91 131 103 Z" fill="#090909"></path></svg><div><div class="bat-text">PLATAFORMA DE ESTUDOS</div><div style="color:#e5edff;font-size:14px">Fundamentos, modelagem e SQL</div></div></div>
+<h2>Banco de dados explicado do zero, com profundidade, clareza e prática.</h2>
+<p>Aprenda os fundamentos de banco de dados em uma trilha progressiva, com teoria aprofundada, analogias, diagramas, exemplos, exercícios objetivos e atividades abertas. O objetivo é construir entendimento real, desde os conceitos básicos até modelagem, normalização, SQL e projeto de banco de dados.</p>
+</section>
+<section class="progress-card">
+<h3 style="margin:0 0 6px">Acompanhar progresso</h3>
+<p style="margin:0;color:var(--muted)">Marque os módulos já estudados. O navegador salva localmente.</p>
+<div class="bar"><i id="progressFill"></i></div>
+<div id="progressText">0 de 17 módulos concluídos</div>
+</section>
+<section class="module" id="m0">
+<header>
+<div>
+<div class="kicker">Módulo 01 • Fundamentos</div>
+<h3>O que é um banco de dados?</h3>
+<p class="summary">Entenda o que são bancos de dados, SGBDs, SQL, tabelas, linhas e colunas.</p>
 </div>
-<div class="callout info"><strong>Ordem sugerida:</strong> Modelagem → Chaves → Normalização → SQL → Integridade → Banco relacional x NoSQL.</div>
-<div class="mini-grid">
-  <div class="mini-card"><h4>Teoria</h4><p>Leia primeiro a explicação curta e a analogia. Não pule isso.</p></div>
-  <div class="mini-card"><h4>Visual</h4><p>Olhe o desenho ou fluxo. Banco de dados costuma ficar muito mais claro quando você “vê”.</p></div>
-  <div class="mini-card"><h4>Prática</h4><p>Depois tente responder os exercícios sem olhar a solução.</p></div>
+<label class="mark"><input class="done" data-id="m0" type="checkbox"/> Marcar como estudado</label>
+</header>
+<div class="deep"><h4>Banco de dados, SGBD e SQL</h4><p>Imagine uma biblioteca que registra empréstimos em folhas soltas. Encontrar um livro, corrigir um cadastro e descobrir quem está com ele exige procurar muitas folhas. Um banco de dados é uma coleção organizada de dados persistentes; um SGBD é o software que permite criar, consultar, alterar e proteger essa coleção. SQL é uma linguagem usada para conversar com muitos SGBDs, não o banco em si.</p><div class="flow"><div class="step">Aplicação</div><span class="arrow responsive-arrow">→</span><div class="step">SGBD</div><span class="arrow responsive-arrow">→</span><div class="step">Banco de dados</div><span class="arrow responsive-arrow">→</span><div class="step">Resultado</div></div><p>Em uma tabela, cada linha representa uma ocorrência (um cliente, por exemplo); cada coluna representa uma característica (nome, email). O esquema descreve a estrutura; os registros são os valores atuais. A aplicação pede ao SGBD os dados, e o SGBD verifica permissões e regras antes de atender. Um arquivo de planilha também organiza informações, mas não oferece necessariamente os mesmos mecanismos de concorrência, transações e integridade.</p></div><div class="practice" data-module="0"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="O SGBD gerencia os dados e as operações sobre eles." data-key="q0_0"><fieldset><legend>1. Qual é a função de um SGBD?</legend><label class="choice"><input name="q0_0" required="" type="radio" value="0"/> <span>A. Gerenciar acesso e armazenamento de dados</span></label><label class="choice"><input name="q0_0" required="" type="radio" value="1"/> <span>B. Criar apenas imagens</span></label><label class="choice"><input name="q0_0" required="" type="radio" value="2"/> <span>C. Substituir toda aplicação</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Uma linha representa uma ocorrência." data-key="q0_1"><fieldset><legend>2. O que uma linha representa em uma tabela de clientes?</legend><label class="choice"><input name="q0_1" required="" type="radio" value="0"/> <span>A. Um registro de cliente</span></label><label class="choice"><input name="q0_1" required="" type="radio" value="1"/> <span>B. Uma consulta</span></label><label class="choice"><input name="q0_1" required="" type="radio" value="2"/> <span>C. Uma coluna</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a0_0"><label for="a0_0"><strong>1. Explique a diferença entre banco de dados, SGBD e SQL usando uma biblioteca como exemplo.</strong></label><textarea id="a0_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a0_1"><label for="a0_1"><strong>2. Imagine um cadastro de filmes. Quais seriam três colunas e dois registros possíveis?</strong></label><textarea id="a0_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="lesson-nav"><a href="#m1">Próximo →</a></div></section>
+<section class="module" id="m1">
+<div class="deep"><h4>Do registro à decisão</h4><p>Um número como 120 pode representar preço, quantidade ou idade. O contexto determina o significado. Ao registrar uma venda, guardamos fatos: produto, quantidade, data e valor. Ao somar vendas por mês, produzimos informação. Ao interpretar a mudança mensal, construímos conhecimento. A decisão também depende de custos, riscos e objetivos; um relatório não decide sozinho.</p><div class="flow"><div class="step">Registro individual</div><span class="arrow responsive-arrow">→</span><div class="step">Limpeza e agrupamento</div><span class="arrow responsive-arrow">→</span><div class="step">Indicador</div><span class="arrow responsive-arrow">→</span><div class="step">Interpretação</div><span class="arrow responsive-arrow">→</span><div class="step">Decisão</div></div><p>OLTP é o processamento de transações operacionais, por exemplo registrar uma compra. OLAP é voltado a análise, por exemplo comparar vendas por região e trimestre. Um mesmo negócio pode utilizar os dois. Qualidade dos dados importa: valores ausentes, duplicados ou incorretos podem distorcer o relatório. Antes de somar, confira se todos os valores usam a mesma moeda e se os pedidos cancelados devem entrar.</p><h5>Dado</h5><p>Um registro elementar, como 120, um CEP ou um código. Seu significado depende do contexto.</p><h5>Informação</h5><p>Dados organizados e contextualizados: vendas de R$ 120 em São Paulo no mês de março.</p><h5>Conhecimento e decisão</h5><p>Interpretar padrões e combinar informação com experiência permite tomar decisões. Um relatório não é automaticamente uma decisão correta.</p><h5>OLTP e OLAP</h5><p>OLTP atende operações do dia a dia, como registrar pedidos. OLAP agrega e analisa dados históricos, como vendas por região.</p></div><header>
+<div>
+<div class="kicker">Módulo 02 • Fundamentos</div>
+<h3>Dado, informação, conhecimento e sabedoria</h3>
+<p class="summary">A base conceitual: o que é dado, o que é informação e por que isso importa.</p>
 </div>
-<details><summary>Exercício rápido</summary><p><strong>Pergunta:</strong> por que estudar direto SQL sem entender modelagem costuma dar ruim?</p><p><strong>Resposta esperada:</strong> porque a pessoa até aprende comandos, mas não entende bem como os dados devem ser organizados, relacionados e validados.</p></details>
-
-    </section>
-    
-    <section class="module" id="m1">
-      <header>
-        <div>
-          <div class="kicker">Módulo 02 • Fundamentos</div>
-          <h3>Dado, informação, conhecimento e sabedoria</h3>
-          <p class="summary">A base conceitual: o que é dado, o que é informação e por que isso importa.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m1"> Marcar como estudado</label>
-      </header>
-      
+<label class="mark"><input class="done" data-id="m1" type="checkbox"/> Marcar como estudado</label>
+</header>
 <p><strong>Dado</strong> é um registro bruto. Sozinho, ele diz pouco.</p>
 <p><strong>Informação</strong> é o dado organizado e contextualizado.</p>
 <p><strong>Conhecimento</strong> é a interpretação dessa informação.</p>
 <p><strong>Sabedoria</strong> é usar esse conhecimento para decidir algo.</p>
 <div class="diagram-row">
-  <div class="box">Dado<br><small>R$ 350, CEP 03110-000</small></div>
-  <div class="arrow">→</div>
-  <div class="box">Informação<br><small>vendas maiores na Zona Leste</small></div>
-  <div class="arrow">→</div>
-  <div class="box">Conhecimento<br><small>há demanda concentrada</small></div>
-  <div class="arrow">→</div>
-  <div class="box">Decisão<br><small>abrir CD mais próximo</small></div>
+<div class="box">Dado<br/><small>R$ 350, CEP 03110-000</small></div>
+<div class="arrow responsive-arrow">→</div>
+<div class="box">Informação<br/><small>vendas maiores na Zona Leste</small></div>
+<div class="arrow responsive-arrow">→</div>
+<div class="box">Conhecimento<br/><small>há demanda concentrada</small></div>
+<div class="arrow responsive-arrow">→</div>
+<div class="box">Decisão<br/><small>abrir CD mais próximo</small></div>
 </div>
 <div class="callout warn"><strong>Erro comum:</strong> achar que dado e informação são a mesma coisa. Não são. A informação já traz significado.</div>
-<table><tr><th>Situação</th><th>Exemplo</th><th>Classificação</th></tr>
+<div aria-label="Tabela de exemplo, deslize horizontalmente se necessário" class="scroll-table" role="region" tabindex="0"><table><tr><th>Situação</th><th>Exemplo</th><th>Classificação</th></tr>
 <tr><td>"10"</td><td>um número solto</td><td>Dado</td></tr>
 <tr><td>"10 vendas no dia"</td><td>número contextualizado</td><td>Informação</td></tr>
-<tr><td>"vendas caem às segundas"</td><td>padrão percebido</td><td>Conhecimento</td></tr></table>
-<details><summary>Exercício rápido</summary><p>Transforme o dado bruto <em>"produto 10, valor 500, CEP 04567-000"</em> em uma informação útil.</p><p><strong>Exemplo de resposta:</strong> “O produto 10 teve venda de R$ 500 para a região do CEP 04567-000.”</p></details>
-
-    </section>
-    
-    <section class="module" id="m2">
-      <header>
-        <div>
-          <div class="kicker">Módulo 03 • Fundamentos</div>
-          <h3>Dados estruturados, semiestruturados e não estruturados</h3>
-          <p class="summary">Entender o formato dos dados ajuda a escolher a tecnologia certa.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m2"> Marcar como estudado</label>
-      </header>
-      
+<tr><td>"vendas caem às segundas"</td><td>padrão percebido</td><td>Conhecimento</td></tr></table></div>
+<div class="practice" data-module="1"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="1" data-explanation="Há contexto, período e significado." data-key="q1_0"><fieldset><legend>1. Qual exemplo é informação?</legend><label class="choice"><input name="q1_0" required="" type="radio" value="0"/> <span>A. Uma célula vazia</span></label><label class="choice"><input name="q1_0" required="" type="radio" value="1"/> <span>B. Vendas de R$ 50 mil no trimestre</span></label><label class="choice"><input name="q1_0" required="" type="radio" value="2"/> <span>C. Código 42 isolado</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="OLAP é orientado à análise." data-key="q1_1"><fieldset><legend>2. OLAP é mais adequado para:</legend><label class="choice"><input name="q1_1" required="" type="radio" value="0"/> <span>A. Analisar vendas históricas</span></label><label class="choice"><input name="q1_1" required="" type="radio" value="1"/> <span>B. Registrar pagamento</span></label><label class="choice"><input name="q1_1" required="" type="radio" value="2"/> <span>C. Validar CPF</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="O contexto dá significado aos dados." data-key="q1_2"><fieldset><legend>3. Qual transformação gera informação?</legend><label class="choice"><input name="q1_2" required="" type="radio" value="0"/> <span>A. Duplicar registros</span></label><label class="choice"><input name="q1_2" required="" type="radio" value="1"/> <span>B. Organizar e contextualizar dados</span></label><label class="choice"><input name="q1_2" required="" type="radio" value="2"/> <span>C. Apagar o contexto</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a1_0"><label for="a1_0"><strong>1. Dê um exemplo de dado, informação, conhecimento e decisão em uma academia.</strong></label><textarea id="a1_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a1_1"><label for="a1_1"><strong>2. Explique por que registrar uma venda e analisar vendas anuais são tarefas diferentes.</strong></label><textarea id="a1_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: por que essa distinção importa?</h4><p>Em banco de dados, nem todo valor armazenado já é útil para a tomada de decisão. Um valor bruto só vira informação quando recebe contexto. Esse contexto pode vir de uma descrição, de um relacionamento com outros dados, de uma filtragem ou de um agrupamento.</p><p>Quando uma empresa armazena milhões de vendas, o banco não existe apenas para guardar números. Ele existe para permitir consultas, comparação entre períodos, análise de padrões e suporte a decisões. Por isso, aprender a diferença entre dado e informação ajuda a entender a finalidade do próprio banco de dados.</p><div class="theory-ladder"><div class="rung"><strong>Dado</strong><br/>registro bruto</div><div class="rung"><strong>Informação</strong><br/>dado com contexto</div><div class="rung"><strong>Conhecimento</strong><br/>interpretação</div><div class="rung"><strong>Decisão</strong><br/>ação orientada</div></div></div><div class="lesson-nav"><a href="#m0">← Anterior</a><a href="#m2">Próximo →</a></div></section>
+<section class="module" id="m2">
+<div class="deep"><h4>Como reconhecer a estrutura</h4><p>Uma tabela de clientes possui colunas conhecidas antes de inserir uma linha: isso é um esquema. Dados semiestruturados também têm organização, como pares chave-valor em JSON, mas documentos diferentes podem ter campos diferentes. Dados não estruturados, como uma imagem, não possuem diretamente um esquema tabular para o conteúdo. Seus metadados, como tamanho e data, podem ser estruturados.</p><div class="flow"><div class="step">Foto</div><span class="arrow responsive-arrow">→</span><div class="step">Arquivo de imagem + metadados</div><span class="arrow responsive-arrow">→</span><div class="step">Banco de metadados</div></div><p>Um e-commerce pode guardar pedidos em tabelas, preferências em JSON e fotografias em armazenamento de objetos. Não existe obrigação de usar NoSQL para qualquer JSON: bancos relacionais também podem suportá-lo. A escolha depende das consultas, volume, integridade e manutenção. Um vídeo pode ter formato técnico bem definido e ainda ser considerado não estruturado para análise tabular.</p><h5>Estruturados</h5><p>Organizados em esquema definido: linhas, colunas, tipos e restrições. Exemplos: pagamentos e estoque.</p><h5>Semiestruturados</h5><p>Possuem organização por chaves ou marcadores, mas esquema pode variar: JSON, XML e logs.</p><h5>Não estruturados</h5><p>Conteúdo livre, como vídeos, imagens e áudio; ainda podem ter metadados estruturados.</p><h5>Arquitetura híbrida</h5><p>Uma aplicação pode combinar PostgreSQL para pagamentos, MongoDB para documentos e armazenamento de objetos para mídia. HDFS é sistema de arquivos distribuído, não um SGBD.</p></div><header>
+<div>
+<div class="kicker">Módulo 03 • Fundamentos</div>
+<h3>Dados estruturados, semiestruturados e não estruturados</h3>
+<p class="summary">Entender o formato dos dados ajuda a escolher a tecnologia certa.</p>
+</div>
+<label class="mark"><input class="done" data-id="m2" type="checkbox"/> Marcar como estudado</label>
+</header>
 <div class="mini-grid">
-  <div class="mini-card"><h4>Estruturados</h4><p>Têm formato fixo. Ex.: tabela de clientes com colunas id, nome, email.</p></div>
-  <div class="mini-card"><h4>Semiestruturados</h4><p>Têm organização, mas flexível. Ex.: JSON, XML.</p></div>
-  <div class="mini-card"><h4>Não estruturados</h4><p>Não seguem modelo tabular. Ex.: vídeo, imagem, áudio, texto livre.</p></div>
+<div class="mini-card"><h4>Estruturados</h4><p>Têm formato fixo. Ex.: tabela de clientes com colunas id, nome, email.</p></div>
+<div class="mini-card"><h4>Semiestruturados</h4><p>Têm organização, mas flexível. Ex.: JSON, XML.</p></div>
+<div class="mini-card"><h4>Não estruturados</h4><p>Não seguem modelo tabular. Ex.: vídeo, imagem, áudio, texto livre.</p></div>
 </div>
 <div class="diagram-row">
-  <div class="entity narrow"><strong>Tabela</strong><br>id | nome | email</div>
-  <div class="entity narrow"><strong>JSON</strong><br>{"nome":"Ana","tags":[...]}</div>
-  <div class="entity narrow"><strong>Arquivo</strong><br>foto.jpg / video.mp4</div>
+<div class="entity narrow"><strong>Tabela</strong><br/>id | nome | email</div>
+<div class="entity narrow"><strong>JSON</strong><br/>{"nome":"Ana","tags":[...]}</div>
+<div class="entity narrow"><strong>Arquivo</strong><br/>foto.jpg / video.mp4</div>
 </div>
 <p><strong>Regra prática:</strong> quanto mais previsível é a estrutura, mais sentido faz um banco relacional. Quanto mais variável, mais faz sentido considerar NoSQL ou armazenamento de objetos.</p>
 <div class="callout info"><strong>Exemplo real:</strong> pagamentos de assinaturas pedem estrutura rígida; postagens de rede social pedem flexibilidade para texto, imagem e vídeo.</div>
-<details><summary>Exercício rápido</summary><p>Classifique: planilha de notas, documento JSON de pedido e arquivo MP4.</p><p><strong>Resposta:</strong> estruturado, semiestruturado, não estruturado.</p></details>
-
-    </section>
-    
-    <section class="module" id="m3">
-      <header>
-        <div>
-          <div class="kicker">Módulo 04 • Panorama</div>
-          <h3>Bancos relacionais, NoSQL e SGBDs</h3>
-          <p class="summary">Quando usar PostgreSQL, MySQL, MongoDB, Redis, Neo4j e afins.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m3"> Marcar como estudado</label>
-      </header>
-      
+<div class="practice" data-module="2"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="Chaves e estrutura existem, mas podem variar." data-key="q2_0"><fieldset><legend>1. JSON normalmente é:</legend><label class="choice"><input name="q2_0" required="" type="radio" value="0"/> <span>A. Semiestruturado</span></label><label class="choice"><input name="q2_0" required="" type="radio" value="1"/> <span>B. Sempre não estruturado</span></label><label class="choice"><input name="q2_0" required="" type="radio" value="2"/> <span>C. Estruturado tabular</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="O conteúdo audiovisual não é naturalmente tabular." data-key="q2_1"><fieldset><legend>2. Qual é um exemplo de dado não estruturado?</legend><label class="choice"><input name="q2_1" required="" type="radio" value="0"/> <span>A. Código de produto</span></label><label class="choice"><input name="q2_1" required="" type="radio" value="1"/> <span>B. Vídeo</span></label><label class="choice"><input name="q2_1" required="" type="radio" value="2"/> <span>C. Valor monetário</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="HDFS armazena arquivos distribuídos." data-key="q2_2"><fieldset><legend>3. HDFS é:</legend><label class="choice"><input name="q2_2" required="" type="radio" value="0"/> <span>A. Um sistema de arquivos distribuído</span></label><label class="choice"><input name="q2_2" required="" type="radio" value="1"/> <span>B. Uma constraint</span></label><label class="choice"><input name="q2_2" required="" type="radio" value="2"/> <span>C. Um banco relacional</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a2_0"><label for="a2_0"><strong>1. Classifique uma nota fiscal em tabela, um JSON de perfil e uma gravação de voz, justificando.</strong></label><textarea id="a2_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a2_1"><label for="a2_1"><strong>2. Proponha como armazenar uma postagem com texto, vídeo e data.</strong></label><textarea id="a2_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: como o formato do dado afeta a tecnologia</h4><p>O formato do dado influencia diretamente o modo como ele será persistido, consultado e validado. Dados estruturados combinam muito bem com tabelas porque seguem colunas previsíveis. Já dados semiestruturados permitem mais liberdade, o que é útil quando registros da mesma categoria podem variar de forma. Dados não estruturados exigem outro tipo de armazenamento, muitas vezes em arquivos ou objetos, enquanto o banco guarda apenas metadados e referências.</p><p>Na prática, sistemas reais usam os três tipos ao mesmo tempo: um e-commerce tem cadastro de cliente em tabela, eventos em JSON e imagens de produto em armazenamento de objetos.</p></div><div class="lesson-nav"><a href="#m1">← Anterior</a><a href="#m3">Próximo →</a></div></section>
+<section class="module" id="m3">
+<div class="deep"><h4>Como o SGBD trabalha</h4><p>O SGBD recebe uma consulta, interpreta a linguagem, escolhe um plano de execução, acessa os dados e devolve o resultado. Também controla permissões, transações e recuperação de falhas. PostgreSQL, MySQL, SQL Server e Oracle são exemplos relacionais; SQLite é um motor embarcado que trabalha normalmente com um arquivo local, sem servidor separado.</p><div class="flow"><div class="step">Consulta SQL</div><span class="arrow responsive-arrow">→</span><div class="step">Interpretador</div><span class="arrow responsive-arrow">→</span><div class="step">Plano de execução</div><span class="arrow responsive-arrow">→</span><div class="step">Dados</div><span class="arrow responsive-arrow">→</span><div class="step">Resultado</div></div><p>No modelo relacional, relações são representadas por tabelas e chaves. Em documentos, uma unidade pode conter campos aninhados. Em chave-valor, acessamos um valor por uma chave, como sessão:42. Grafos representam nós e arestas, úteis em caminhos e conexões. Bancos de famílias de colunas favorecem certos padrões de acesso distribuído. NoSQL não significa ausência de regras ou impossibilidade de transações. Escolha pelo padrão de acesso, requisitos de consistência, operação e custo.</p><h5>Relacional</h5><p>Tabelas relacionadas por chaves, SQL, restrições e transações. PostgreSQL, MySQL, SQL Server, Oracle e SQLite são exemplos.</p><h5>Documentos</h5><p>MongoDB: documentos flexíveis, úteis para catálogos com atributos variados.</p><h5>Chave-valor, grafos e colunas largas</h5><p>Redis: acesso por chave e cache; Neo4j: travessia de relações; Cassandra: distribuição de grandes volumes com consultas planejadas.</p><h5>Comparação relacional</h5><p>PostgreSQL: extensível e aberto; MySQL: muito usado em aplicações web; SQL Server: ecossistema Microsoft; Oracle: ecossistema empresarial; SQLite: embutido, sem servidor separado.</p><h5>Escolha</h5><p>Considere consultas, integridade, concorrência, escalabilidade, operação, custo e equipe. NoSQL não significa ausência de transações ou esquema.</p></div><header>
+<div>
+<div class="kicker">Módulo 04 • Panorama</div>
+<h3>Bancos relacionais, NoSQL e SGBDs</h3>
+<p class="summary">Quando usar PostgreSQL, MySQL, MongoDB, Redis, Neo4j e afins.</p>
+</div>
+<label class="mark"><input class="done" data-id="m3" type="checkbox"/> Marcar como estudado</label>
+</header>
 <p><strong>Banco relacional</strong> organiza os dados em tabelas relacionadas por chaves.</p>
 <p><strong>NoSQL</strong> é um grupo amplo: documentos, chave-valor, grafos, colunar etc.</p>
 <div class="flow">
-  <div class="step">Dados bem estruturados + integridade forte</div><div class="arrow">→</div><div class="step">Relacional</div>
+<div class="step">Dados bem estruturados + integridade forte</div><div class="arrow responsive-arrow">→</div><div class="step">Relacional</div>
 </div>
 <div class="flow">
-  <div class="step">Grande flexibilidade de schema / mídias / documentos</div><div class="arrow">→</div><div class="step">NoSQL ou armazenamento distribuído</div>
+<div class="step">Grande flexibilidade de schema / mídias / documentos</div><div class="arrow responsive-arrow">→</div><div class="step">NoSQL ou armazenamento distribuído</div>
 </div>
-<table><tr><th>Tecnologia</th><th>Tipo</th><th>Boa para</th></tr>
+<div aria-label="Tabela de exemplo, deslize horizontalmente se necessário" class="scroll-table" role="region" tabindex="0"><table><tr><th>Tecnologia</th><th>Tipo</th><th>Boa para</th></tr>
 <tr><td>PostgreSQL</td><td>Relacional</td><td>transações, integridade, SQL robusto</td></tr>
 <tr><td>MySQL</td><td>Relacional</td><td>aplicações web, simplicidade</td></tr>
 <tr><td>MongoDB</td><td>Documento</td><td>dados flexíveis em JSON/BSON</td></tr>
 <tr><td>Redis</td><td>Chave-valor</td><td>cache, altíssima velocidade</td></tr>
-<tr><td>Neo4j</td><td>Grafo</td><td>redes, conexões, recomendações</td></tr></table>
+<tr><td>Neo4j</td><td>Grafo</td><td>redes, conexões, recomendações</td></tr></table></div>
 <div class="callout warn"><strong>Erro comum:</strong> achar que NoSQL é “melhor”. Não existe melhor absoluto; existe tecnologia mais adequada ao problema.</div>
-<details><summary>Exercício rápido</summary><p>Qual tecnologia parece mais adequada para: 1) folha de pagamento? 2) feed com posts, imagens e vídeos? 3) cache de sessão?</p><p><strong>Resposta:</strong> 1) relacional; 2) documento/objeto; 3) Redis.</p></details>
-
-    </section>
-    
-    <section class="module" id="m4">
-      <header>
-        <div>
-          <div class="kicker">Módulo 05 • Modelagem</div>
-          <h3>Modelagem conceitual, lógica e física</h3>
-          <p class="summary">Os três níveis de modelagem e o que muda em cada um.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m4"> Marcar como estudado</label>
-      </header>
-      
+<div class="practice" data-module="3"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="Acesso rápido por chave." data-key="q3_0"><fieldset><legend>1. Redis é associado principalmente a:</legend><label class="choice"><input name="q3_0" required="" type="radio" value="0"/> <span>A. Chave-valor</span></label><label class="choice"><input name="q3_0" required="" type="radio" value="1"/> <span>B. Grafo</span></label><label class="choice"><input name="q3_0" required="" type="radio" value="2"/> <span>C. Planilha</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Grafos representam nós e arestas." data-key="q3_1"><fieldset><legend>2. Neo4j favorece:</legend><label class="choice"><input name="q3_1" required="" type="radio" value="0"/> <span>A. Travessias de relacionamentos</span></label><label class="choice"><input name="q3_1" required="" type="radio" value="1"/> <span>B. Normalizar planilhas</span></label><label class="choice"><input name="q3_1" required="" type="radio" value="2"/> <span>C. Armazenar vídeos brutos</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="É um banco embutido." data-key="q3_2"><fieldset><legend>3. SQLite exige servidor separado?</legend><label class="choice"><input name="q3_2" required="" type="radio" value="0"/> <span>A. Sim</span></label><label class="choice"><input name="q3_2" required="" type="radio" value="1"/> <span>B. Não</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a3_0"><label for="a3_0"><strong>1. Compare PostgreSQL e Redis para um sistema de pedidos e sessões.</strong></label><textarea id="a3_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a3_1"><label for="a3_1"><strong>2. Explique por que um grafo pode ser útil para encontrar amigos de amigos.</strong></label><textarea id="a3_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: escolher a tecnologia é escolher compromissos</h4><p>Um banco relacional costuma oferecer schema mais rígido, integridade forte e linguagem SQL madura. Isso favorece cenários em que erros custam caro, como pagamentos, cadastros centrais e sistemas corporativos. Tecnologias NoSQL, por sua vez, costumam aceitar maior flexibilidade de estrutura e podem ser mais convenientes em cenários com grande variabilidade de dados ou altíssima escala.</p><p>O ponto central é: a escolha não é ideológica. Ela depende do tipo de consulta, da necessidade de consistência, da previsibilidade da estrutura e do volume esperado de leitura e escrita.</p></div><div class="lesson-nav"><a href="#m2">← Anterior</a><a href="#m4">Próximo →</a></div></section>
+<section class="module" id="m4">
+<div class="deep"><h4>Da conversa ao esquema</h4><p>A modelagem começa com perguntas ao negócio: o que cadastrar? Um pedido pode existir sem cliente? Um produto pode pertencer a várias categorias? As respostas viram regras. No nível conceitual, desenhamos os conceitos e seus vínculos, sem escolher um SGBD. No lógico relacional, transformamos conceitos em relações, identificadores, referências e regras. No físico, escolhemos tipos concretos, índices e configurações do SGBD.</p><div class="flow"><div class="step">Requisitos</div><span class="arrow responsive-arrow">→</span><div class="step">MER conceitual</div><span class="arrow responsive-arrow">→</span><div class="step">Esquema lógico</div><span class="arrow responsive-arrow">→</span><div class="step">CREATE TABLE</div><span class="arrow responsive-arrow">→</span><div class="step">Banco</div></div><p>Exemplo: uma biblioteca empresta livros a usuários. É necessário distinguir o título Livro do Exemplar físico, pois um título pode ter várias cópias. No lógico, EMPRESTIMO referencia USUARIO e EXEMPLAR. No físico, podemos definir datas como DATE e identificadores como INTEGER. O modelo conceitual pode indicar identificadores, sem precisar definir uma PRIMARY KEY em SQL. Um modelo físico não é apenas um desenho: deve ser implementável.</p><h5>Conceitual</h5><p>Representa o negócio: entidades, atributos, relacionamentos e cardinalidades. Independente do SGBD; pode identificar atributos identificadores.</p><h5>Lógico</h5><p>Traduz o modelo para um paradigma, por exemplo relacional: tabelas, chaves, dependências e normalização.</p><h5>Físico</h5><p>Implementação em um SGBD: tipos concretos, índices, particionamento e DDL.</p><h5>Fluxo</h5><p>Requisitos → modelo conceitual → modelo lógico → implementação física. Revisões podem acontecer em todas as etapas.</p></div><header>
+<div>
+<div class="kicker">Módulo 05 • Modelagem</div>
+<h3>Modelagem conceitual, lógica e física</h3>
+<p class="summary">Os três níveis de modelagem e o que muda em cada um.</p>
+</div>
+<label class="mark"><input class="done" data-id="m4" type="checkbox"/> Marcar como estudado</label>
+</header>
 <div class="diagram-row">
-  <div class="box"><strong>Conceitual</strong><br><small>Entidades, atributos, relacionamentos</small></div>
-  <div class="arrow">→</div>
-  <div class="box"><strong>Lógico</strong><br><small>Tabelas, PK, FK, normalização</small></div>
-  <div class="arrow">→</div>
-  <div class="box"><strong>Físico</strong><br><small>VARCHAR(100), índices, partições</small></div>
+<div class="box"><strong>Conceitual</strong><br/><small>Entidades, atributos, relacionamentos</small></div>
+<div class="arrow responsive-arrow">→</div>
+<div class="box"><strong>Lógico</strong><br/><small>Tabelas, PK, FK, normalização</small></div>
+<div class="arrow responsive-arrow">→</div>
+<div class="box"><strong>Físico</strong><br/><small>VARCHAR(100), índices, partições</small></div>
 </div>
 <p><strong>Conceitual:</strong> foca no negócio. Ex.: Cliente faz Pedido.</p>
 <p><strong>Lógico:</strong> transforma isso em tabelas e chaves. Ex.: CLIENTE(id), PEDIDO(id, cliente_id).</p>
 <p><strong>Físico:</strong> define a implementação no SGBD. Ex.: <code>id SERIAL PRIMARY KEY</code>, <code>email VARCHAR(255) UNIQUE</code>.</p>
 <div class="callout info"><strong>Macete:</strong> Conceitual = o que existe no negócio; Lógico = como organizar; Físico = como implementar.</div>
-<details><summary>Exercício rápido</summary><p>Em qual nível aparece <code>DECIMAL(10,2)</code>?</p><p><strong>Resposta:</strong> modelo físico.</p></details>
-
-    </section>
-    
-    <section class="module" id="m5">
-      <header>
-        <div>
-          <div class="kicker">Módulo 06 • Modelagem</div>
-          <h3>MER: entidades, atributos, relacionamentos e cardinalidade</h3>
-          <p class="summary">Ler e montar diagramas entidade-relacionamento.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m5"> Marcar como estudado</label>
-      </header>
-      
+<div class="practice" data-module="4"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="É independente da tecnologia." data-key="q4_0"><fieldset><legend>1. Maior abstração?</legend><label class="choice"><input name="q4_0" required="" type="radio" value="0"/> <span>A. Físico</span></label><label class="choice"><input name="q4_0" required="" type="radio" value="1"/> <span>B. Lógico</span></label><label class="choice"><input name="q4_0" required="" type="radio" value="2"/> <span>C. Conceitual</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="São decisões de implementação." data-key="q4_1"><fieldset><legend>2. Índices e tipos concretos pertencem principalmente ao:</legend><label class="choice"><input name="q4_1" required="" type="radio" value="0"/> <span>A. Requisitos</span></label><label class="choice"><input name="q4_1" required="" type="radio" value="1"/> <span>B. Conceitual</span></label><label class="choice"><input name="q4_1" required="" type="radio" value="2"/> <span>C. Físico</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="É a estrutura relacional." data-key="q4_2"><fieldset><legend>3. Conversão em tabelas e FKs é:</legend><label class="choice"><input name="q4_2" required="" type="radio" value="0"/> <span>A. OLAP</span></label><label class="choice"><input name="q4_2" required="" type="radio" value="1"/> <span>B. Modelo lógico relacional</span></label><label class="choice"><input name="q4_2" required="" type="radio" value="2"/> <span>C. Modelo conceitual apenas</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a4_0"><label for="a4_0"><strong>1. Modele conceitualmente um salão de beleza e descreva como avançaria aos níveis lógico e físico.</strong></label><textarea id="a4_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a4_1"><label for="a4_1"><strong>2. Explique por que Livro e Exemplar podem precisar ser entidades distintas.</strong></label><textarea id="a4_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: por que existem três níveis de modelagem?</h4><p>Separar conceitual, lógico e físico evita misturar negócio com tecnologia cedo demais. No modelo conceitual, a pergunta é “quais elementos do mundo real existem e como se relacionam?”. No lógico, a pergunta vira “como isso será organizado em estruturas de dados?”. Já no físico, a preocupação é “como esse desenho será implementado neste SGBD específico?”.</p><p>Essa divisão ajuda a conversar melhor com diferentes públicos: usuário de negócio, analista e profissional técnico.</p></div><div class="lesson-nav"><a href="#m3">← Anterior</a><a href="#m5">Próximo →</a></div></section>
+<section class="module" id="m5">
+<div class="deep"><h4>Lendo um diagrama sem decorar símbolos</h4><p>Uma entidade representa um tipo de objeto relevante; uma instância é um objeto específico. Atributos podem ser simples, compostos (endereço), multivalorados (telefones) ou derivados (idade calculada pela data de nascimento). Um relacionamento expressa um fato entre entidades. A cardinalidade mínima indica obrigatoriedade; a máxima limita quantos vínculos são possíveis. A posição dos rótulos varia entre notações: confirme a convenção da ferramenta e leia a regra de negócio em voz alta.</p><div class="flow"><div class="step">Cliente (1)</div><span class="arrow responsive-arrow">→</span><div class="step">Pedido (N)</div><span class="arrow responsive-arrow">→</span><div class="step">Item de pedido (N)</div></div><p>Em uma loja, um cliente pode ter zero ou muitos pedidos; cada pedido deve ter exatamente um cliente. Em um curso, alunos e disciplinas podem se relacionar N:N. Uma entidade fraca depende de outra para sua identificação, como uma linha numerada dentro de um pedido. No MER estendido, especialização divide Pessoa em tipos como Funcionário e Associado; generalização reúne tipos em um conceito comum. A especialização pode ser total ou parcial, disjunta ou sobreposta. Agregação permite tratar um relacionamento como uma unidade em outro relacionamento.</p><h5>Entidade e atributo</h5><p>Entidade representa algo identificável (Cliente). Atributo descreve a entidade (nome). Relacionamento associa entidades (realiza).</p><h5>Tipos de atributos</h5><p>Simples, composto (endereço), multivalorado (telefone), derivado (idade a partir da data de nascimento) e identificador.</p><h5>Cardinalidade</h5><p>(0,1) opcional até um; (1,1) exatamente um; (0,N) opcional muitos; (1,N) ao menos um. Leia sempre a convenção do diagrama: algumas notações colocam a multiplicidade no extremo oposto.</p><h5>Relacionamentos</h5><p>1:1, 1:N e N:N. Entidade fraca depende de uma entidade proprietária para sua identificação, como item numerado dentro de pedido.</p></div><header>
+<div>
+<div class="kicker">Módulo 06 • Modelagem</div>
+<h3>MER: entidades, atributos, relacionamentos e cardinalidade</h3>
+<p class="summary">Ler e montar diagramas entidade-relacionamento.</p>
+</div>
+<label class="mark"><input class="done" data-id="m5" type="checkbox"/> Marcar como estudado</label>
+</header>
 <p><strong>Entidade</strong> é algo sobre o qual queremos guardar dados. Ex.: Cliente, Produto.</p>
 <p><strong>Atributo</strong> é uma característica da entidade. Ex.: nome, preço.</p>
 <p><strong>Relacionamento</strong> liga entidades. Ex.: Cliente faz Pedido.</p>
 <div class="diagram-sample">
-  <div class="entity"><strong>CLIENTE</strong><br>id, nome, email</div>
-  <div class="diamond">faz</div>
-  <div class="entity"><strong>PEDIDO</strong><br>id, data, valor</div>
+<div class="entity"><strong>CLIENTE</strong><br/>id, nome, email</div>
+<div class="diamond">faz</div>
+<div class="entity"><strong>PEDIDO</strong><br/>id, data, valor</div>
 </div>
 <h4>Cardinalidade</h4>
-<table><tr><th>Notação</th><th>Leitura</th></tr>
+<div aria-label="Tabela de exemplo, deslize horizontalmente se necessário" class="scroll-table" role="region" tabindex="0"><table><tr><th>Notação</th><th>Leitura</th></tr>
 <tr><td>(1,1)</td><td>exatamente um</td></tr>
 <tr><td>(0,1)</td><td>zero ou um</td></tr>
 <tr><td>(1,n)</td><td>um ou muitos</td></tr>
-<tr><td>(0,n)</td><td>zero ou muitos</td></tr></table>
+<tr><td>(0,n)</td><td>zero ou muitos</td></tr></table></div>
 <div class="diagram-row">
-  <div class="entity narrow"><strong>DEPARTAMENTO</strong><br>1</div>
-  <div class="arrow">→</div>
-  <div class="entity narrow"><strong>FUNCIONÁRIO</strong><br>N</div>
+<div class="entity narrow"><strong>DEPARTAMENTO</strong><br/>1</div>
+<div class="arrow responsive-arrow">→</div>
+<div class="entity narrow"><strong>FUNCIONÁRIO</strong><br/>N</div>
 </div>
 <p><strong>Leitura:</strong> um departamento pode ter muitos funcionários; cada funcionário pertence a um departamento (ou zero/um, dependendo da regra).</p>
-<div class="callout warn"><strong>Erro comum:</strong> inverter a leitura da cardinalidade. Sempre leia cada lado olhando para a outra entidade.</div>
-<details><summary>Exercício rápido</summary><p>Se “Aluno cursa Disciplina” e um aluno pode cursar várias disciplinas e uma disciplina pode ter vários alunos, qual a cardinalidade?</p><p><strong>Resposta:</strong> N:N.</p></details>
-
-    </section>
-    
-    <section class="module" id="m6">
-      <header>
-        <div>
-          <div class="kicker">Módulo 07 • Integridade</div>
-          <h3>Chaves e constraints</h3>
-          <p class="summary">PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK e DEFAULT.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m6"> Marcar como estudado</label>
-      </header>
-      
-        <div class="mini-grid">
-          <div class="mini-card"><h4>PRIMARY KEY</h4><p>Identifica unicamente um registro. Não aceita duplicidade nem NULL.</p></div>
-          <div class="mini-card"><h4>FOREIGN KEY</h4><p>Conecta tabelas e garante integridade referencial.</p></div>
-          <div class="mini-card"><h4>UNIQUE</h4><p>Impede duplicidade de um atributo que não é necessariamente a chave principal.</p></div>
-          <div class="mini-card"><h4>NOT NULL</h4><p>Campo obrigatório.</p></div>
-          <div class="mini-card"><h4>CHECK</h4><p>Valida uma condição.</p></div>
-          <div class="mini-card"><h4>DEFAULT</h4><p>Define valor padrão.</p></div>
-        </div>
-        <pre>CREATE TABLE cliente (
+<div class="callout warn"><strong>Erro comum:</strong> inverter a leitura da cardinalidade. Confirme a convenção do diagrama: a posição dos rótulos varia entre notações.</div>
+<div class="practice" data-module="5"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="Mínimo zero, máximo um." data-key="q5_0"><fieldset><legend>1. (0,1) significa:</legend><label class="choice"><input name="q5_0" required="" type="radio" value="0"/> <span>A. Exatamente um</span></label><label class="choice"><input name="q5_0" required="" type="radio" value="1"/> <span>B. Um ou muitos</span></label><label class="choice"><input name="q5_0" required="" type="radio" value="2"/> <span>C. Zero ou um</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="Ambos podem participar de várias associações." data-key="q5_1"><fieldset><legend>2. Aluno e Disciplina normalmente são:</legend><label class="choice"><input name="q5_1" required="" type="radio" value="0"/> <span>A. 1:1</span></label><label class="choice"><input name="q5_1" required="" type="radio" value="1"/> <span>B. N:N</span></label><label class="choice"><input name="q5_1" required="" type="radio" value="2"/> <span>C. Sem relação</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Pode ser calculada a partir de outro atributo." data-key="q5_2"><fieldset><legend>3. Idade calculada pela data de nascimento é:</legend><label class="choice"><input name="q5_2" required="" type="radio" value="0"/> <span>A. Derivada</span></label><label class="choice"><input name="q5_2" required="" type="radio" value="1"/> <span>B. Multivalorada</span></label><label class="choice"><input name="q5_2" required="" type="radio" value="2"/> <span>C. Chave estrangeira</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a5_0"><label for="a5_0"><strong>1. Desenhe ou descreva o MER de uma clínica com médicos, pacientes e consultas, incluindo cardinalidades mínimas e máximas.</strong></label><textarea id="a5_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a5_1"><label for="a5_1"><strong>2. Crie um exemplo de especialização e explique se é total ou parcial e se pode haver sobreposição.</strong></label><textarea id="a5_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: ler cardinalidade como uma frase</h4><p>Muita gente se perde em cardinalidade porque tenta decorar símbolos sem transformar a notação em linguagem natural. O segredo é sempre ler assim: “para uma ocorrência desta entidade, quantas ocorrências da outra são permitidas?”.</p><ul><li><strong>1:N</strong> — um cliente pode fazer muitos pedidos.</li><li><strong>N:N</strong> — um aluno pode cursar muitas disciplinas, e cada disciplina pode ter muitos alunos.</li><li><strong>0,1</strong> — um funcionário pode ou não ter um estacionamento reservado.</li></ul><p>Quando a leitura vira frase, a modelagem deixa de parecer abstrata.</p></div><div class="lesson-nav"><a href="#m4">← Anterior</a><a href="#m6">Próximo →</a></div></section>
+<section class="module" id="m6">
+<div class="deep"><h4>Identidade e regras de validade</h4><p>Uma chave candidata é um conjunto mínimo de atributos capaz de identificar cada linha. Uma delas é escolhida como chave primária; as demais podem ser chaves alternativas. Uma chave composta usa várias colunas. Uma superchave identifica linhas, mas pode conter atributos desnecessários. Uma FK referencia uma chave elegível de outra tabela (ou da mesma tabela). Ela não precisa ser única, porque muitos pedidos podem apontar para o mesmo cliente.</p><div class="flow"><div class="step">Pedido.cliente_id</div><span class="arrow responsive-arrow">→</span><div class="step">Cliente.id</div><span class="arrow responsive-arrow">→</span><div class="step">Registro existente</div></div><p>Integridade de entidade exige identificação válida; integridade referencial impede referências inválidas; integridade de domínio restringe os valores permitidos. NOT NULL não impede texto vazio. CHECK rejeita condições falsas, mas pode aceitar resultado desconhecido por NULL; combine com NOT NULL se necessário. UNIQUE evita repetição, com regras de NULL variando por SGBD. DEFAULT fornece um valor quando omitido, mas não valida o valor informado. Uma chave artificial, como id numérico, pode ser estável mesmo quando o e-mail muda.</p><h5>Chaves</h5><p>Superchave identifica uma linha; candidata é superchave mínima; primária é a candidata escolhida; alternativa é candidata não escolhida. Chave composta tem mais de um atributo.</p><h5>PK e UNIQUE</h5><p>PK não admite NULL nem duplicidade, uma por tabela. UNIQUE impede duplicidade, pode existir várias vezes e o tratamento de NULL depende do SGBD.</p><h5>FK</h5><p>Referencia uma chave elegível da tabela pai. Pode repetir e, se não houver NOT NULL, pode aceitar NULL. Integridade referencial evita referências inválidas.</p><h5>NOT NULL, CHECK, DEFAULT</h5><p>NOT NULL exige valor; CHECK valida condição (NULL pode passar); DEFAULT fornece valor quando omitido, não é restrição de integridade em sentido estrito.</p><h5>Integridade</h5><p>Entidade: PK válida; domínio: valores permitidos; referencial: FK válida; regras de negócio: restrições adicionais. ON DELETE CASCADE, RESTRICT e SET NULL têm efeitos distintos.</p></div><header>
+<div>
+<div class="kicker">Módulo 07 • Integridade</div>
+<h3>Chaves e constraints</h3>
+<p class="summary">PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK e DEFAULT.</p>
+</div>
+<label class="mark"><input class="done" data-id="m6" type="checkbox"/> Marcar como estudado</label>
+</header>
+<div class="mini-grid">
+<div class="mini-card"><h4>PRIMARY KEY</h4><p>Identifica unicamente um registro. Não aceita duplicidade nem NULL.</p></div>
+<div class="mini-card"><h4>FOREIGN KEY</h4><p>Conecta tabelas e garante integridade referencial.</p></div>
+<div class="mini-card"><h4>UNIQUE</h4><p>Impede duplicidade de um atributo que não é necessariamente a chave principal.</p></div>
+<div class="mini-card"><h4>NOT NULL</h4><p>Campo obrigatório.</p></div>
+<div class="mini-card"><h4>CHECK</h4><p>Valida uma condição.</p></div>
+<div class="mini-card"><h4>DEFAULT</h4><p>Define valor padrão.</p></div>
+</div>
+<pre>CREATE TABLE cliente (
   id SERIAL PRIMARY KEY,
   nome VARCHAR(100) NOT NULL,
   email VARCHAR(255) UNIQUE NOT NULL,
   idade INT CHECK (idade &gt;= 18),
   status VARCHAR(20) DEFAULT 'ATIVO'
 );</pre>
-        <div class="callout info"><strong>Diferença importante:</strong> PRIMARY KEY é a identidade oficial do registro. UNIQUE só garante exclusividade.</div>
-        <div class="callout warn"><strong>Pegadinha:</strong> <code>CHECK (idade &gt;= 18)</code> sozinho não impede NULL. Se quiser obrigatório, use <code>NOT NULL</code> também.</div>
-        <details><summary>Exercício rápido</summary><p>Qual constraint você usaria para impedir e-mails repetidos?</p><p><strong>Resposta:</strong> UNIQUE.</p></details>
-
-    </section>
-    
-    <section class="module" id="m7">
-      <header>
-        <div>
-          <div class="kicker">Módulo 08 • Integridade</div>
-          <h3>Integridade e conversão do MER em tabelas</h3>
-          <p class="summary">Como o diagrama vira tabela e onde nasce a chave estrangeira.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m7"> Marcar como estudado</label>
-      </header>
-      
-        <p>Ao converter um MER para o modelo relacional, a regra clássica é:</p>
-        <div class="flow vertical">
-          <div class="step">Entidade</div><div class="arrow">↓</div><div class="step">Tabela</div>
-          <div class="arrow">↓</div><div class="step">Atributo</div><div class="arrow">↓</div><div class="step">Coluna</div>
-        </div>
-        <h4>Como a FK aparece?</h4>
-        <table><tr><th>Relacionamento</th><th>Transformação</th></tr>
-        <tr><td>1:N</td><td>A PK do lado 1 vai como FK para o lado N.</td></tr>
-        <tr><td>N:N</td><td>Cria-se uma tabela associativa com duas FKs.</td></tr>
-        <tr><td>1:1</td><td>Uma das tabelas recebe a FK (às vezes com UNIQUE).</td></tr></table>
-        <div class="diagram-row">
-          <div class="entity"><strong>DEPARTAMENTO</strong><br>numero (PK)</div>
-          <div class="arrow">1 → N</div>
-          <div class="entity"><strong>FUNCIONARIO</strong><br>cpf (PK), numero_depto (FK)</div>
-        </div>
-        <div class="diagram-row">
-          <div class="entity"><strong>FUNCIONARIO</strong><br>cpf</div>
-          <div class="diamond">trabalha_em</div>
-          <div class="entity"><strong>PROJETO</strong><br>codigo</div>
-        </div>
-        <pre>TRABALHA_EM (
+<div class="callout info"><strong>Diferença importante:</strong> PRIMARY KEY é a identidade oficial do registro. UNIQUE só garante exclusividade.</div>
+<div class="callout warn"><strong>Pegadinha:</strong> <code>CHECK (idade &gt;= 18)</code> sozinho não impede NULL. Se quiser obrigatório, use <code>NOT NULL</code> também.</div>
+<div class="practice" data-module="6"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="A tabela filha referencia a tabela pai." data-key="q6_0"><fieldset><legend>1. FK fica no lado N de um 1:N?</legend><label class="choice"><input name="q6_0" required="" type="radio" value="0"/> <span>A. Sim</span></label><label class="choice"><input name="q6_0" required="" type="radio" value="1"/> <span>B. Não</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="CHECK não rejeita resultado desconhecido; use NOT NULL." data-key="q6_1"><fieldset><legend>2. CHECK idade &gt;= 18 sozinho impede NULL?</legend><label class="choice"><input name="q6_1" required="" type="radio" value="0"/> <span>A. Não</span></label><label class="choice"><input name="q6_1" required="" type="radio" value="1"/> <span>B. Sim</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="CASCADE propaga a exclusão." data-key="q6_2"><fieldset><legend>3. Qual ação remove filhos quando pai é excluído?</legend><label class="choice"><input name="q6_2" required="" type="radio" value="0"/> <span>A. DEFAULT</span></label><label class="choice"><input name="q6_2" required="" type="radio" value="1"/> <span>B. SET NULL</span></label><label class="choice"><input name="q6_2" required="" type="radio" value="2"/> <span>C. CASCADE</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a6_0"><label for="a6_0"><strong>1. Defina as constraints de uma tabela de produtos com SKU exclusivo, preço positivo e nome obrigatório.</strong></label><textarea id="a6_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a6_1"><label for="a6_1"><strong>2. Explique a diferença entre chave candidata, primária, alternativa e estrangeira.</strong></label><textarea id="a6_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: integridade é proteção contra dados ruins</h4><p>Constraints existem para impedir que o banco aceite dados inconsistentes. Elas reduzem dependência de validações externas e ajudam a garantir qualidade mesmo quando vários sistemas escrevem no mesmo banco.</p><p>Pense nelas como “regras de fronteira”. Se um valor chega fora da regra, o banco recusa. Isso evita situações como pedidos sem cliente válido, valores negativos indevidos, e-mails duplicados ou campos obrigatórios vazios.</p></div><div class="lesson-nav"><a href="#m5">← Anterior</a><a href="#m7">Próximo →</a></div></section>
+<section class="module" id="m7">
+<div class="deep"><h4>Transformando relações em tabelas</h4><p>No relacionamento 1:N, a FK fica no lado N; se a participação desse lado é obrigatória, a FK deve ser NOT NULL. Em 1:1, uma FK com UNIQUE impede vários registros de apontarem para o mesmo registro; a escolha do lado depende das regras de negócio. Em N:N, uma tabela associativa representa cada vínculo e pode guardar atributos próprios, como nota e data da matrícula. Se o vínculo puder ocorrer várias vezes, a chave deverá distinguir essas ocorrências.</p><div class="flow"><div class="step">Aluno</div><span class="arrow responsive-arrow">→</span><div class="step">Matrícula (aluno_id, disciplina_id, semestre) ← Disciplina</div></div><p>Um atributo multivalorado vira uma tabela própria com FK para a entidade de origem. Um atributo composto pode ser dividido em colunas úteis. Uma entidade fraca pode ter PK composta pela chave da entidade proprietária e seu identificador parcial. ON DELETE RESTRICT/NO ACTION pode impedir a exclusão de um pai referenciado; CASCADE pode apagar os filhos; SET NULL exige que a FK aceite nulos. A escolha deve representar o negócio, não apenas evitar mensagens de erro.</p><h5>1:N</h5><p>PK do lado 1 vira FK no lado N. A obrigatoriedade do vínculo pode exigir NOT NULL.</p><h5>1:1</h5><p>FK em uma das tabelas com UNIQUE; escolha o lado de participação obrigatória quando fizer sentido.</p><h5>N:N</h5><p>Crie tabela associativa com as duas FKs e atributos do relacionamento. A combinação pode ser PK se houver um vínculo por par.</p><h5>Multivalorados e compostos</h5><p>Telefone multivalorado vira tabela filha; endereço composto pode virar colunas rua, número e CEP.</p><h5>EER</h5><p>Especialização divide superclasse em subclasses; generalização agrupa subclasses. Uma estratégia é tabela para superclasse e tabelas de subclasse com PK que também é FK.</p></div><header>
+<div>
+<div class="kicker">Módulo 08 • Integridade</div>
+<h3>Integridade e conversão do MER em tabelas</h3>
+<p class="summary">Como o diagrama vira tabela e onde nasce a chave estrangeira.</p>
+</div>
+<label class="mark"><input class="done" data-id="m7" type="checkbox"/> Marcar como estudado</label>
+</header>
+<p>Ao converter um MER para o modelo relacional, a regra clássica é:</p>
+<div class="flow vertical">
+<div class="step">Entidade</div><div class="arrow">↓</div><div class="step">Tabela</div>
+<div class="arrow">↓</div><div class="step">Atributo</div><div class="arrow">↓</div><div class="step">Coluna</div>
+</div>
+<h4>Como a FK aparece?</h4>
+<div aria-label="Tabela de exemplo, deslize horizontalmente se necessário" class="scroll-table" role="region" tabindex="0"><table><tr><th>Relacionamento</th><th>Transformação</th></tr>
+<tr><td>1:N</td><td>A PK do lado 1 vai como FK para o lado N.</td></tr>
+<tr><td>N:N</td><td>Cria-se uma tabela associativa com duas FKs.</td></tr>
+<tr><td>1:1</td><td>Uma das tabelas recebe a FK (às vezes com UNIQUE).</td></tr></table></div>
+<div class="diagram-row">
+<div class="entity"><strong>DEPARTAMENTO</strong><br/>numero (PK)</div>
+<div class="arrow">1 → N</div>
+<div class="entity"><strong>FUNCIONARIO</strong><br/>cpf (PK), numero_depto (FK)</div>
+</div>
+<div class="diagram-row">
+<div class="entity"><strong>FUNCIONARIO</strong><br/>cpf</div>
+<div class="diamond">trabalha_em</div>
+<div class="entity"><strong>PROJETO</strong><br/>codigo</div>
+</div>
+<pre>TRABALHA_EM (
   cpf_funcionario FK,
   codigo_projeto FK,
   horas_semanais,
   data_inicio
 )</pre>
-        <details><summary>Exercício rápido</summary><p>Em um relacionamento Pedido (1) — ItensPedido (N), onde fica a FK?</p><p><strong>Resposta:</strong> na tabela ItensPedido.</p></details>
-
-    </section>
-    
-    <section class="module" id="m8">
-      <header>
-        <div>
-          <div class="kicker">Módulo 09 • Normalização</div>
-          <h3>Normalização: 1FN, 2FN e 3FN</h3>
-          <p class="summary">Aprender a detectar redundância e corrigi-la.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m8"> Marcar como estudado</label>
-      </header>
-      
-        <p>Normalizar é organizar os dados para reduzir redundância e evitar inconsistências.</p>
-        <h4>1FN — um valor por campo</h4>
-        <div class="compare"><div><strong>Errado</strong><pre>CLIENTE
+<div class="practice" data-module="7"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="A associação precisa representar pares." data-key="q7_0"><fieldset><legend>1. N:N vira:</legend><label class="choice"><input name="q7_0" required="" type="radio" value="0"/> <span>A. Tabela associativa</span></label><label class="choice"><input name="q7_0" required="" type="radio" value="1"/> <span>B. Uma coluna CSV</span></label><label class="choice"><input name="q7_0" required="" type="radio" value="2"/> <span>C. Uma FK em qualquer tabela</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="Parte do geral para específico." data-key="q7_1"><fieldset><legend>2. Dividir Pessoa em Funcionário e Associado é:</legend><label class="choice"><input name="q7_1" required="" type="radio" value="0"/> <span>A. Generalização</span></label><label class="choice"><input name="q7_1" required="" type="radio" value="1"/> <span>B. Especialização</span></label><label class="choice"><input name="q7_1" required="" type="radio" value="2"/> <span>C. Agregação</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="UNIQUE limita a uma ocorrência do vínculo." data-key="q7_2"><fieldset><legend>3. FK UNIQUE é típica de:</legend><label class="choice"><input name="q7_2" required="" type="radio" value="0"/> <span>A. N:N</span></label><label class="choice"><input name="q7_2" required="" type="radio" value="1"/> <span>B. Multivalorado</span></label><label class="choice"><input name="q7_2" required="" type="radio" value="2"/> <span>C. 1:1</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a7_0"><label for="a7_0"><strong>1. Converta um MER de autores e livros N:N para tabelas, incluindo ordem de autoria.</strong></label><textarea id="a7_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a7_1"><label for="a7_1"><strong>2. Explique o que pode acontecer ao excluir um cliente que possui pedidos e compare duas políticas de FK.</strong></label><textarea id="a7_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: do diagrama para a tabela</h4><p>A conversão do MER para tabelas é um passo importantíssimo porque mostra que o desenho não é decorativo: ele é um mapa de implementação. Ao entender onde nasce a chave estrangeira e por que certas relações viram tabelas associativas, o estudante começa a perceber a lógica por trás da estrutura relacional.</p><p>Esse entendimento também ajuda muito em SQL, porque JOIN nada mais é do que a exploração prática dessas relações entre tabelas.</p></div><div class="lesson-nav"><a href="#m6">← Anterior</a><a href="#m8">Próximo →</a></div></section>
+<section class="module" id="m8">
+<div class="deep"><h4>Dependência funcional e anomalias</h4><p>A dependência X → Y significa que, para qualquer valor de X, existe apenas um valor correspondente de Y nas linhas válidas. Ela é uma regra do negócio, não uma coincidência de uma amostra. Se o código da categoria determina seu nome, repetir o nome em cada produto causa anomalias: atualizar vários registros, não poder cadastrar categoria sem produto, ou perder a categoria ao apagar o último produto.</p><div class="flow"><div class="step">Tabela redundante</div><span class="arrow responsive-arrow">→</span><div class="step">Identificar dependências</div><span class="arrow responsive-arrow">→</span><div class="step">Separar relações</div><span class="arrow responsive-arrow">→</span><div class="step">Reconectar por FK</div></div><p>1FN elimina grupos repetitivos e valores não atômicos na modelagem relacional clássica. 2FN elimina dependência parcial de atributos não primos em qualquer chave candidata composta. 3FN elimina dependências transitivas problemáticas: formalmente, para toda dependência não trivial X → A, X deve ser superchave ou A deve ser atributo primo. No caso usual de uma única PK, isso significa evitar que um atributo não chave determine outro não chave. As decomposições devem permitir reconstruir os dados sem inventar linhas e idealmente preservar as dependências.</p><h5>Dependência funcional</h5><p>X → Y significa que um mesmo valor de X determina um único valor de Y, segundo as regras do negócio.</p><h5>Anomalias</h5><p>Atualização: mudar o nome de uma categoria em várias linhas. Inserção: não cadastrar categoria sem produto. Exclusão: apagar último produto e perder categoria.</p><h5>1FN</h5><p>Valores atômicos e sem grupos repetitivos. Separe listas de telefones em tabela própria.</p><h5>2FN</h5><p>Estar na 1FN e eliminar dependência parcial de atributo não primo em relação a qualquer chave candidata. Ex.: (pedido, produto) → quantidade, mas produto → nome_produto.</p><h5>3FN</h5><p>Para cada dependência funcional não trivial X → A, X é superchave ou A é atributo primo. No caso típico, elimina dependência transitiva entre atributos não chave: produto → categoria_id → categoria_nome.</p></div><header>
+<div>
+<div class="kicker">Módulo 09 • Normalização</div>
+<h3>Normalização: 1FN, 2FN e 3FN</h3>
+<p class="summary">Aprender a detectar redundância e corrigi-la.</p>
+</div>
+<label class="mark"><input class="done" data-id="m8" type="checkbox"/> Marcar como estudado</label>
+</header>
+<p>Normalizar é organizar os dados para reduzir redundância e evitar inconsistências.</p>
+<h4>1FN — um valor por campo</h4>
+<div class="compare"><div><strong>Errado</strong><pre>CLIENTE
 id | nome | telefones
 1  | Ana  | 9999, 8888</pre></div><div><strong>Certo</strong><pre>CLIENTE(id,nome)
 CLIENTE_TELEFONE(cliente_id, telefone)</pre></div></div>
-        <h4>2FN — depender da chave inteira</h4>
-        <div class="compare"><div><strong>Errado</strong><pre>ITEM_PEDIDO
+<h4>2FN — depender da chave inteira</h4>
+<div class="compare"><div><strong>Errado</strong><pre>ITEM_PEDIDO
 (id_pedido, id_produto, nome_produto, quantidade)</pre></div><div><strong>Certo</strong><pre>PRODUTO(id_produto, nome_produto)
 ITEM_PEDIDO(id_pedido, id_produto, quantidade)</pre></div></div>
-        <h4>3FN — sem dependência transitiva</h4>
-        <div class="compare"><div><strong>Errado</strong><pre>PRODUTO
+<h4>3FN — sem dependência transitiva</h4>
+<div class="compare"><div><strong>Errado</strong><pre>PRODUTO
 cod_produto, nome_produto, cod_categoria, nome_categoria</pre></div><div><strong>Certo</strong><pre>PRODUTO(cod_produto, nome_produto, cod_categoria)
 CATEGORIA(cod_categoria, nome_categoria)</pre></div></div>
-        <div class="callout info"><strong>Macete:</strong> 1FN = atomicidade; 2FN = depende da chave toda; 3FN = não depende de atributo não chave.</div>
-        <details><summary>Exercício rápido</summary><p>Se uma célula guarda “SP, RJ, MG”, qual forma normal está sendo violada?</p><p><strong>Resposta:</strong> 1FN.</p></details>
-
-    </section>
-    
-    <section class="module" id="m9">
-      <header>
-        <div>
-          <div class="kicker">Módulo 10 • Normalização</div>
-          <h3>BCNF, 4FN, 5FN e visão prática</h3>
-          <p class="summary">Uma visão introdutória das formas normais mais avançadas, sem complicar demais.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m9"> Marcar como estudado</label>
-      </header>
-      
+<div class="callout info"><strong>Macete:</strong> 1FN = atomicidade; 2FN = depende da chave toda; 3FN = não depende de atributo não chave.</div>
+<div class="practice" data-module="8"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="Há múltiplos valores no campo." data-key="q8_0"><fieldset><legend>1. Telefones separados por vírgulas violam, na abordagem clássica:</legend><label class="choice"><input name="q8_0" required="" type="radio" value="0"/> <span>A. 1FN</span></label><label class="choice"><input name="q8_0" required="" type="radio" value="1"/> <span>B. 2FN apenas</span></label><label class="choice"><input name="q8_0" required="" type="radio" value="2"/> <span>C. 3FN apenas</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="O atributo depende só de parte da chave candidata." data-key="q8_1"><fieldset><legend>2. Dependência parcial é alvo de:</legend><label class="choice"><input name="q8_1" required="" type="radio" value="0"/> <span>A. 2FN</span></label><label class="choice"><input name="q8_1" required="" type="radio" value="1"/> <span>B. 4FN</span></label><label class="choice"><input name="q8_1" required="" type="radio" value="2"/> <span>C. 3FN</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="É o exemplo clássico de violação da 3FN." data-key="q8_2"><fieldset><legend>3. Produto → categoria → nome_categoria indica:</legend><label class="choice"><input name="q8_2" required="" type="radio" value="0"/> <span>A. Chave composta</span></label><label class="choice"><input name="q8_2" required="" type="radio" value="1"/> <span>B. Dependência transitiva</span></label><label class="choice"><input name="q8_2" required="" type="radio" value="2"/> <span>C. Partição de rede</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="3FN pressupõe as anteriores." data-key="q8_3"><fieldset><legend>4. As formas normais são cumulativas?</legend><label class="choice"><input name="q8_3" required="" type="radio" value="0"/> <span>A. Não</span></label><label class="choice"><input name="q8_3" required="" type="radio" value="1"/> <span>B. Sim</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a8_0"><label for="a8_0"><strong>1. Normalize uma tabela Venda(pedido_id, produto_id, nome_produto, quantidade, categoria_id, nome_categoria), supondo PK composta por pedido_id e produto_id. Declare as dependências.</strong></label><textarea id="a8_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a8_1"><label for="a8_1"><strong>2. Dê um exemplo de anomalia de inserção, atualização e exclusão em uma tabela de funcionários e departamentos.</strong></label><textarea id="a8_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: por que normalizar?</h4><p>Normalização serve para combater três problemas clássicos: repetição desnecessária, risco de inconsistência e dificuldade de manutenção. Se um mesmo dado aparece em vários lugares, qualquer alteração passa a exigir atualizações múltiplas. Isso abre espaço para erro.</p><p>Ao normalizar, o banco fica mais limpo, mais coerente e geralmente mais fácil de manter. O objetivo não é “dividir por dividir”, mas organizar cada fato no lugar certo.</p></div><div class="lesson-nav"><a href="#m7">← Anterior</a><a href="#m9">Próximo →</a></div></section>
+<section class="module" id="m9">
+<div class="deep"><h4>Quando a terceira forma não basta</h4><p>BCNF é mais exigente que 3FN: em toda dependência funcional não trivial, o determinante precisa ser uma superchave. Por exemplo, suponha que cada professor ensine uma única disciplina e que cada aluno tenha um professor por disciplina. Em Matricula(aluno, disciplina, professor), as chaves candidatas são (aluno, disciplina) e (aluno, professor), mas professor determina disciplina sem ser superchave. A relação pode satisfazer 3FN e não BCNF.</p><div class="flow"><div class="step">Dependências funcionais</div><span class="arrow responsive-arrow">→</span><div class="step">BCNF | Fatos multivalorados independentes</div><span class="arrow responsive-arrow">→</span><div class="step">4FN | Dependências de junção</div><span class="arrow responsive-arrow">→</span><div class="step">5FN</div></div><p>Na 4FN, conjuntos independentes como idiomas e certificações de um professor não devem gerar todas as combinações em uma tabela. Separe ProfessorIdioma e ProfessorCertificacao. Na 5FN, o problema envolve relações que podem ser reconstruídas por junções de projeções menores sob regras específicas; não basta simplesmente separar qualquer tabela de três colunas. Desnormalização é uma decisão consciente para certos acessos, com custo de redundância e mecanismos para manter a consistência.</p><h5>BCNF</h5><p>Todo determinante de uma dependência funcional não trivial deve ser superchave. É mais rigorosa que a 3FN.</p><h5>4FN</h5><p>Trata dependências multivaloradas independentes. Ex.: aluno possui idiomas e esportes independentes; não é necessário armazenar todas as combinações.</p><h5>5FN</h5><p>Trata dependências de junção não triviais, em que a decomposição em relações menores preserva exatamente os fatos originais.</p><h5>Decomposição</h5><p>Busque junção sem perda e, quando possível, preservação das dependências. Não divida tabelas arbitrariamente.</p><h5>Desnormalização</h5><p>Redundância intencional por necessidade medida de desempenho, especialmente em leitura analítica. Exige controle de atualização e consistência.</p></div><header>
+<div>
+<div class="kicker">Módulo 10 • Normalização</div>
+<h3>BCNF, 4FN, 5FN e visão prática</h3>
+<p class="summary">Uma visão introdutória das formas normais mais avançadas, sem complicar demais.</p>
+</div>
+<label class="mark"><input class="done" data-id="m9" type="checkbox"/> Marcar como estudado</label>
+</header>
 <p>Na maioria dos cursos introdutórios, 1FN, 2FN e 3FN já resolvem boa parte dos problemas. As demais existem para casos mais específicos.</p>
 <ul>
-  <li><strong>BCNF:</strong> todo determinante deve ser superchave.</li>
-  <li><strong>4FN:</strong> remove dependências multivaloradas independentes.</li>
-  <li><strong>5FN:</strong> trata dependências de junção complexas.</li>
+<li><strong>BCNF:</strong> todo determinante deve ser superchave.</li>
+<li><strong>4FN:</strong> remove dependências multivaloradas independentes.</li>
+<li><strong>5FN:</strong> trata dependências de junção complexas.</li>
 </ul>
 <div class="callout warn"><strong>Importante:</strong> para iniciante, o foco principal é saber reconhecer quando existem redundância, atualização em vários lugares e risco de inconsistência.</div>
-<details><summary>Exemplo intuitivo de 4FN</summary><p>Se um professor possui vários idiomas e várias certificações, e esses conjuntos são independentes, misturar tudo numa única tabela pode gerar combinações artificiais. A solução é decompor em tabelas separadas.</p></details>
-
-    </section>
-    
-    <section class="module" id="m10">
-      <header>
-        <div>
-          <div class="kicker">Módulo 11 • SQL</div>
-          <h3>SQL x linguagens de programação + tipos de dados</h3>
-          <p class="summary">Entender a lógica declarativa do SQL e os tipos de dados mais usados.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m10"> Marcar como estudado</label>
-      </header>
-      
-        <p><strong>SQL é declarativa</strong>: você diz o que quer.</p>
-        <p><strong>Linguagens convencionais</strong> (Python, Java, C etc.) costumam ser mais imperativas: você descreve o passo a passo.</p>
-        <div class="compare"><div><strong>SQL</strong><pre>SELECT nome
+<div class="practice" data-module="9"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="1" data-explanation="Essa é a regra de BCNF para dependências não triviais." data-key="q9_0"><fieldset><legend>1. BCNF exige:</legend><label class="choice"><input name="q9_0" required="" type="radio" value="0"/> <span>A. Toda coluna ser PK</span></label><label class="choice"><input name="q9_0" required="" type="radio" value="1"/> <span>B. Todo determinante ser superchave</span></label><label class="choice"><input name="q9_0" required="" type="radio" value="2"/> <span>C. Nenhum JOIN</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Especialmente fatos multivalorados independentes." data-key="q9_1"><fieldset><legend>2. 4FN trata:</legend><label class="choice"><input name="q9_1" required="" type="radio" value="0"/> <span>A. Dependência multivalorada</span></label><label class="choice"><input name="q9_1" required="" type="radio" value="1"/> <span>B. Tipos SQL</span></label><label class="choice"><input name="q9_1" required="" type="radio" value="2"/> <span>C. Índice B-tree</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="É um trade-off que exige manutenção." data-key="q9_2"><fieldset><legend>3. Desnormalização deve ser:</legend><label class="choice"><input name="q9_2" required="" type="radio" value="0"/> <span>A. Sempre proibida</span></label><label class="choice"><input name="q9_2" required="" type="radio" value="1"/> <span>B. Sempre aplicada</span></label><label class="choice"><input name="q9_2" required="" type="radio" value="2"/> <span>C. Intencional e justificada</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a9_0"><label for="a9_0"><strong>1. Explique por que idiomas e certificações independentes podem produzir redundância e proponha uma decomposição.</strong></label><textarea id="a9_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a9_1"><label for="a9_1"><strong>2. Quando faria sentido considerar desnormalização? Quais riscos precisariam ser controlados?</strong></label><textarea id="a9_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: quando formas normais avançadas entram em cena?</h4><p>BCNF, 4FN e 5FN normalmente aparecem quando a modelagem já está mais madura e os padrões de dependência começam a ficar mais sutis. Para o nível introdutório, o essencial é entender que elas refinam o mesmo objetivo das formas anteriores: reduzir anomalias e garantir que a estrutura represente os fatos com o mínimo de redundância indevida.</p><p>Mesmo sem dominar tecnicamente todas as provas formais, reconhecer que existem cenários mais complexos já ajuda a entender por que modelagem de dados é uma disciplina profunda.</p></div><div class="lesson-nav"><a href="#m8">← Anterior</a><a href="#m10">Próximo →</a></div></section>
+<section class="module" id="m10">
+<div class="deep"><h4>Escolhendo tipos e representando ausência</h4><p>SQL é declarativa: descreve o resultado desejado e o SGBD decide como obtê-lo. Uma linguagem imperativa descreve uma sequência de operações. SQL também possui extensões procedurais em alguns SGBDs. Tipos definem quais valores e operações são adequados para cada coluna. INTEGER guarda inteiros; DECIMAL(p,s) usa precisão total p e escala s, por exemplo DECIMAL(10,2) admite até oito dígitos antes da vírgula. FLOAT representa aproximações binárias, inadequadas para muitos cálculos monetários.</p><div class="flow"><div class="step">Regra de negócio</div><span class="arrow responsive-arrow">→</span><div class="step">Domínio</div><span class="arrow responsive-arrow">→</span><div class="step">Tipo de dado</div><span class="arrow responsive-arrow">→</span><div class="step">Constraint</div></div><p>CHAR é de tamanho fixo, VARCHAR tem comprimento variável, TEXT atende textos longos conforme o SGBD. DATE guarda datas; TIMESTAMP representa data e hora, com semântica de fuso dependente do tipo e do SGBD. BOOLEAN representa verdadeiro/falso. CPF e CEP geralmente são texto: zeros iniciais importam e não se fazem somas com eles. NULL representa ausência ou desconhecimento; não é zero nem texto vazio. Use IS NULL, não = NULL. SQLite possui afinidade de tipos e não impõe todos os limites como PostgreSQL ou MySQL.</p><h5>Inteiros</h5><p>SMALLINT, INTEGER e BIGINT armazenam números inteiros com faixas distintas. Use para quantidades e identificadores numéricos.</p><h5>Decimais e ponto flutuante</h5><p>DECIMAL(10,2) ou NUMERIC(10,2) representa até 10 dígitos, 2 após a vírgula. Prefira decimal exato para dinheiro. FLOAT/REAL são aproximados.</p><h5>Texto</h5><p>CHAR(n) tem tamanho fixo; VARCHAR(n) variável com limite; TEXT para textos longos. CPF, CEP e telefone são textos, pois zeros iniciais importam e não fazemos contas com eles.</p><h5>Data e hora</h5><p>DATE guarda data; TIME guarda hora; TIMESTAMP combina data e hora. PostgreSQL tem TIMESTAMPTZ; MySQL tem DATETIME e TIMESTAMP, com comportamentos distintos de fuso.</p><h5>Booleanos e binários</h5><p>BOOLEAN é lógico; no MySQL é um sinônimo de TINYINT(1). BYTEA no PostgreSQL e BLOB no MySQL guardam bytes. Para mídia grande, armazenamento externo pode ser preferível.</p><h5>Diferenças entre motores</h5><p>SQLite possui tipagem dinâmica e não impõe a precisão de DECIMAL(10,2) como PostgreSQL ou MySQL. Para dinheiro exato no laboratório SQLite, considere inteiros em centavos.</p></div><header>
+<div>
+<div class="kicker">Módulo 11 • SQL</div>
+<h3>SQL x linguagens de programação + tipos de dados</h3>
+<p class="summary">Entender a lógica declarativa do SQL e os tipos de dados mais usados.</p>
+</div>
+<label class="mark"><input class="done" data-id="m10" type="checkbox"/> Marcar como estudado</label>
+</header>
+<p><strong>SQL é declarativa</strong>: você diz o que quer.</p>
+<p><strong>Linguagens convencionais</strong> (Python, Java, C etc.) costumam ser mais imperativas: você descreve o passo a passo.</p>
+<div class="compare"><div><strong>SQL</strong><pre>SELECT nome
 FROM cliente
 WHERE cidade = 'São Paulo';</pre></div><div><strong>Programação convencional</strong><pre>para cada cliente:
   se cidade == 'São Paulo':
     mostrar nome</pre></div></div>
-        <h4>Tipos de dados comuns</h4>
-        <table><tr><th>Tipo</th><th>Uso</th><th>Exemplo</th></tr>
-        <tr><td>INT / INTEGER</td><td>números inteiros</td><td>10</td></tr>
-        <tr><td>DECIMAL(10,2)</td><td>valores monetários</td><td>199.90</td></tr>
-        <tr><td>VARCHAR(100)</td><td>texto variável</td><td>nome</td></tr>
-        <tr><td>CHAR(2)</td><td>texto fixo</td><td>UF</td></tr>
-        <tr><td>DATE</td><td>datas</td><td>2026-12-14</td></tr>
-        <tr><td>BOOLEAN</td><td>verdadeiro/falso</td><td>TRUE</td></tr></table>
-        <div class="callout warn"><strong>Erro comum:</strong> usar FLOAT para dinheiro. O mais seguro costuma ser DECIMAL.</div>
-        <details><summary>Exercício rápido</summary><p>Qual tipo é mais adequado para armazenar preço? E e-mail?</p><p><strong>Resposta:</strong> preço → DECIMAL; e-mail → VARCHAR.</p></details>
-
-    </section>
-    
-    <section class="module" id="m11">
-      <header>
-        <div>
-          <div class="kicker">Módulo 12 • SQL</div>
-          <h3>DML, DDL, DQL, TCL e DCL</h3>
-          <p class="summary">As famílias de comandos SQL e a função de cada uma.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m11"> Marcar como estudado</label>
-      </header>
-      
-<table><tr><th>Categoria</th><th>Função</th><th>Comandos</th></tr>
+<h4>Tipos de dados comuns</h4>
+<div aria-label="Tabela de exemplo, deslize horizontalmente se necessário" class="scroll-table" role="region" tabindex="0"><table><tr><th>Tipo</th><th>Uso</th><th>Exemplo</th></tr>
+<tr><td>INT / INTEGER</td><td>números inteiros</td><td>10</td></tr>
+<tr><td>DECIMAL(10,2)</td><td>valores monetários</td><td>199.90</td></tr>
+<tr><td>VARCHAR(100)</td><td>texto variável</td><td>nome</td></tr>
+<tr><td>CHAR(2)</td><td>texto fixo</td><td>UF</td></tr>
+<tr><td>DATE</td><td>datas</td><td>2026-12-14</td></tr>
+<tr><td>BOOLEAN</td><td>verdadeiro/falso</td><td>TRUE</td></tr></table></div>
+<div class="callout warn"><strong>Erro comum:</strong> usar FLOAT para dinheiro. O mais seguro costuma ser DECIMAL.</div>
+<div class="practice" data-module="10"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="Decimal exato evita erros de representação binária." data-key="q10_0"><fieldset><legend>1. Melhor tipo para dinheiro em PostgreSQL?</legend><label class="choice"><input name="q10_0" required="" type="radio" value="0"/> <span>A. VARCHAR</span></label><label class="choice"><input name="q10_0" required="" type="radio" value="1"/> <span>B. FLOAT</span></label><label class="choice"><input name="q10_0" required="" type="radio" value="2"/> <span>C. DECIMAL</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="Pode começar com zero." data-key="q10_1"><fieldset><legend>2. CEP deve ser:</legend><label class="choice"><input name="q10_1" required="" type="radio" value="0"/> <span>A. FLOAT</span></label><label class="choice"><input name="q10_1" required="" type="radio" value="1"/> <span>B. DATE</span></label><label class="choice"><input name="q10_1" required="" type="radio" value="2"/> <span>C. Texto</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="Precisão total 10 menos escala 2." data-key="q10_2"><fieldset><legend>3. DECIMAL(10,2) permite quantos dígitos inteiros?</legend><label class="choice"><input name="q10_2" required="" type="radio" value="0"/> <span>A. 10</span></label><label class="choice"><input name="q10_2" required="" type="radio" value="1"/> <span>B. 2</span></label><label class="choice"><input name="q10_2" required="" type="radio" value="2"/> <span>C. 8</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="DATE não guarda hora." data-key="q10_3"><fieldset><legend>4. Qual tipo representa somente uma data?</legend><label class="choice"><input name="q10_3" required="" type="radio" value="0"/> <span>A. DATE</span></label><label class="choice"><input name="q10_3" required="" type="radio" value="1"/> <span>B. BOOLEAN</span></label><label class="choice"><input name="q10_3" required="" type="radio" value="2"/> <span>C. TIME</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="SQLite usa afinidades de tipo." data-key="q10_4"><fieldset><legend>5. SQLite aplica a escala DECIMAL como PostgreSQL?</legend><label class="choice"><input name="q10_4" required="" type="radio" value="0"/> <span>A. Sim</span></label><label class="choice"><input name="q10_4" required="" type="radio" value="1"/> <span>B. Não</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a10_0"><label for="a10_0"><strong>1. Escolha tipos para CPF, preço, quantidade, data de nascimento, descrição e status ativo. Justifique.</strong></label><textarea id="a10_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a10_1"><label for="a10_1"><strong>2. Explique a diferença entre NULL, zero e string vazia e como buscar valores nulos.</strong></label><textarea id="a10_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: a lógica declarativa do SQL</h4><p>SQL ensina uma forma diferente de pensar. Em vez de escrever passo a passo como percorrer estruturas, a pessoa declara o resultado desejado, e o SGBD decide como obtê-lo. Isso explica por que compreender bem SELECT, filtros, relacionamentos e agrupamentos é mais importante do que decorar sintaxe isolada.</p><p>Os tipos de dados também são uma parte conceitual importante, porque ajudam a preservar significado: preço não é igual a quantidade; data não é igual a texto; identificador não é igual a descrição.</p></div><div class="lesson-nav"><a href="#m9">← Anterior</a><a href="#m11">Próximo →</a></div></section>
+<section class="module" id="m11">
+<div class="deep"><h4>Estrutura, dados e permissões</h4><p>CREATE TABLE cria uma estrutura vazia. ALTER TABLE modifica sua definição e DROP TABLE remove a estrutura. INSERT adiciona linhas; UPDATE altera linhas existentes; DELETE remove linhas. SELECT recupera dados: alguns materiais incluem SELECT em DML e outros o separam como DQL. CRUD é uma classificação das operações da aplicação: criar registros, ler, atualizar e excluir. Não confunda criar um registro com criar uma tabela.</p><div class="flow"><div class="step">CREATE TABLE</div><span class="arrow responsive-arrow">→</span><div class="step">INSERT</div><span class="arrow responsive-arrow">→</span><div class="step">SELECT</div><span class="arrow responsive-arrow">→</span><div class="step">UPDATE</div><span class="arrow responsive-arrow">→</span><div class="step">DELETE</div></div><p>COMMIT confirma alterações de uma transação, ROLLBACK desfaz alterações não confirmadas. GRANT concede privilégios e REVOKE os retira, com sintaxe e suporte variando por SGBD. TRUNCATE remove todas as linhas e tem comportamento transacional dependente do banco; DROP remove a tabela. DDL pode provocar commit implícito em alguns sistemas. Para estudar, execute comandos destrutivos somente em banco de teste.</p></div><header>
+<div>
+<div class="kicker">Módulo 12 • SQL</div>
+<h3>DML, DDL, DQL, TCL e DCL</h3>
+<p class="summary">As famílias de comandos SQL e a função de cada uma.</p>
+</div>
+<label class="mark"><input class="done" data-id="m11" type="checkbox"/> Marcar como estudado</label>
+</header>
+<div aria-label="Tabela de exemplo, deslize horizontalmente se necessário" class="scroll-table" role="region" tabindex="0"><table><tr><th>Categoria</th><th>Função</th><th>Comandos</th></tr>
 <tr><td>DDL</td><td>definir estrutura</td><td>CREATE, ALTER, DROP</td></tr>
 <tr><td>DML</td><td>manipular dados</td><td>INSERT, UPDATE, DELETE</td></tr>
 <tr><td>DQL</td><td>consultar dados</td><td>SELECT</td></tr>
 <tr><td>TCL</td><td>controlar transação</td><td>COMMIT, ROLLBACK</td></tr>
-<tr><td>DCL</td><td>controlar permissões</td><td>GRANT, REVOKE</td></tr></table>
+<tr><td>DCL</td><td>controlar permissões</td><td>GRANT, REVOKE</td></tr></table></div>
 <div class="flow">
-  <div class="step">Criar tabela</div><div class="arrow">→</div><div class="step">Inserir dados</div><div class="arrow">→</div><div class="step">Consultar</div><div class="arrow">→</div><div class="step">Atualizar / Excluir</div>
+<div class="step">Criar tabela</div><div class="arrow responsive-arrow">→</div><div class="step">Inserir dados</div><div class="arrow responsive-arrow">→</div><div class="step">Consultar</div><div class="arrow responsive-arrow">→</div><div class="step">Atualizar / Excluir</div>
 </div>
-<details><summary>Exercício rápido</summary><p>Se você precisa alterar o preço de produtos da categoria “Eletrônicos”, qual comando usa?</p><p><strong>Resposta:</strong> UPDATE com SET e WHERE.</p></details>
-
-    </section>
-    
-    <section class="module" id="m12">
-      <header>
-        <div>
-          <div class="kicker">Módulo 13 • SQL</div>
-          <h3>SELECT, filtros, ordenação, agregação e JOINs</h3>
-          <p class="summary">O coração da consulta SQL.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m12"> Marcar como estudado</label>
-      </header>
-      
-        <pre>SELECT coluna1, coluna2
+<div class="practice" data-module="11"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="CREATE TABLE pertence à DDL." data-key="q11_0"><fieldset><legend>1. Qual comando cria uma tabela?</legend><label class="choice"><input name="q11_0" required="" type="radio" value="0"/> <span>A. CREATE TABLE</span></label><label class="choice"><input name="q11_0" required="" type="radio" value="1"/> <span>B. SELECT</span></label><label class="choice"><input name="q11_0" required="" type="radio" value="2"/> <span>C. INSERT</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="COMMIT confirma a transação." data-key="q11_1"><fieldset><legend>2. Qual comando confirma uma transação?</legend><label class="choice"><input name="q11_1" required="" type="radio" value="0"/> <span>A. GRANT</span></label><label class="choice"><input name="q11_1" required="" type="radio" value="1"/> <span>B. COMMIT</span></label><label class="choice"><input name="q11_1" required="" type="radio" value="2"/> <span>C. ROLLBACK</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a11_0"><label for="a11_0"><strong>1. Classifique CREATE TABLE, INSERT, SELECT, GRANT e ROLLBACK e explique cada função.</strong></label><textarea id="a11_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a11_1"><label for="a11_1"><strong>2. Explique a diferença entre DELETE, TRUNCATE e DROP.</strong></label><textarea id="a11_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: famílias de comandos e ciclo de vida dos dados</h4><p>As categorias DDL, DML, DQL, TCL e DCL mostram que SQL não serve apenas para consultar dados. Ela também define estrutura, controla transações e administra permissões. Em outras palavras, SQL participa de quase todo o ciclo de vida do banco.</p><p>Esse panorama geral ajuda muito o iniciante a não achar que “SQL é só SELECT”.</p></div><div class="lesson-nav"><a href="#m10">← Anterior</a><a href="#m12">Próximo →</a></div></section>
+<section class="module" id="m12">
+<div class="deep"><h4>Como construir uma consulta</h4><p>Comece identificando a tabela no FROM. Use WHERE para filtrar linhas, SELECT para escolher colunas, ORDER BY para ordenar, e LIMIT para limitar resultados em dialetos que o suportam. AND exige condições simultâneas; OR aceita qualquer uma delas. Parênteses evitam ambiguidades. LIKE busca padrões, IN testa um conjunto e BETWEEN inclui os limites. Sem ORDER BY, não há garantia de ordenação.</p><div class="flow"><div class="step">FROM/JOIN</div><span class="arrow responsive-arrow">→</span><div class="step">WHERE</div><span class="arrow responsive-arrow">→</span><div class="step">GROUP BY</div><span class="arrow responsive-arrow">→</span><div class="step">HAVING</div><span class="arrow responsive-arrow">→</span><div class="step">SELECT</div><span class="arrow responsive-arrow">→</span><div class="step">ORDER BY</div><span class="arrow responsive-arrow">→</span><div class="step">LIMIT</div></div><p>COUNT(*) conta linhas; COUNT(coluna) ignora NULL; SUM, AVG, MIN e MAX agregam valores. GROUP BY forma grupos; HAVING filtra grupos. INNER JOIN retorna combinações que satisfazem a condição; LEFT JOIN preserva linhas da tabela esquerda sem correspondência, preenchendo colunas da direita com NULL. Um JOIN pode multiplicar linhas se houver várias correspondências. Para contar pedidos de cada cliente, inclusive os sem pedidos, agrupe por c.id e c.nome e use COUNT(p.id) após LEFT JOIN. Nunca confunda DISTINCT com uma correção automática para junções incorretas.</p><h5>DDL</h5><p>CREATE, ALTER, DROP definem estrutura; TRUNCATE é normalmente classificado como DDL.</p><h5>DML e DQL</h5><p>INSERT, UPDATE, DELETE manipulam dados. SELECT consulta dados, frequentemente classificado como DQL, embora algumas classificações o incluam em DML.</p><h5>DCL e TCL</h5><p>GRANT e REVOKE controlam permissões; COMMIT, ROLLBACK e SAVEPOINT controlam transações.</p><h5>Consultas</h5><p>WHERE filtra linhas; JOIN combina relações; GROUP BY agrupa; HAVING filtra grupos; ORDER BY ordena.</p><h5>Cuidado</h5><p>UPDATE e DELETE sem WHERE afetam todas as linhas. Teste a condição com SELECT antes de alterar dados.</p><h5>SQL declarativa</h5><p>SQL descreve o resultado desejado; o otimizador escolhe o plano de execução. Em Python ou C, normalmente descrevemos etapas, loops e condições. SQL também possui extensões procedurais, como PL/pgSQL.</p><h5>CRUD</h5><p>Create = INSERT; Read = SELECT; Update = UPDATE; Delete = DELETE. CREATE TABLE é DDL, não o Create do CRUD.</p><h5>INSERT</h5><p>INSERT INTO produto (id,nome,categoria_id,preco) VALUES (5,'Cabo',10,25);</p><h5>SELECT</h5><p>SELECT nome, preco FROM produto WHERE preco BETWEEN 50 AND 200 ORDER BY preco;</p><h5>DELETE</h5><p>DELETE FROM produto WHERE id=5; A exclusão pode ser bloqueada por uma FK.</p><h5>NULL</h5><p>Use IS NULL ou IS NOT NULL, não = NULL. COUNT(coluna) ignora nulos; COUNT(*) conta linhas.</p></div><header>
+<div>
+<div class="kicker">Módulo 13 • SQL</div>
+<h3>SELECT, filtros, ordenação, agregação e JOINs</h3>
+<p class="summary">O coração da consulta SQL.</p>
+</div>
+<label class="mark"><input class="done" data-id="m12" type="checkbox"/> Marcar como estudado</label>
+</header>
+<pre>SELECT coluna1, coluna2
 FROM tabela
 WHERE condição
 GROUP BY coluna
 HAVING condição_de_grupo
 ORDER BY coluna;</pre>
-        <div class="flow">
-          <div class="step">FROM</div><div class="arrow">→</div><div class="step">WHERE</div><div class="arrow">→</div><div class="step">GROUP BY</div><div class="arrow">→</div><div class="step">HAVING</div><div class="arrow">→</div><div class="step">ORDER BY</div>
-        </div>
-        <h4>JOIN intuitivo</h4>
-        <div class="diagram-row">
-          <div class="entity"><strong>CLIENTE</strong><br>id, nome</div>
-          <div class="arrow">JOIN por cliente_id</div>
-          <div class="entity"><strong>PEDIDO</strong><br>id, cliente_id, valor</div>
-        </div>
-        <pre>SELECT c.nome, p.valor
+<div class="flow">
+<div class="step">FROM</div><div class="arrow responsive-arrow">→</div><div class="step">WHERE</div><div class="arrow responsive-arrow">→</div><div class="step">GROUP BY</div><div class="arrow responsive-arrow">→</div><div class="step">HAVING</div><div class="arrow responsive-arrow">→</div><div class="step">ORDER BY</div>
+</div>
+<h4>JOIN intuitivo</h4>
+<div class="diagram-row">
+<div class="entity"><strong>CLIENTE</strong><br/>id, nome</div>
+<div class="arrow">JOIN por cliente_id</div>
+<div class="entity"><strong>PEDIDO</strong><br/>id, cliente_id, valor</div>
+</div>
+<pre>SELECT c.nome, p.valor
 FROM cliente c
 JOIN pedido p ON p.cliente_id = c.id;</pre>
-        <div class="callout info"><strong>WHERE x HAVING:</strong> WHERE filtra linhas antes do agrupamento. HAVING filtra grupos depois do GROUP BY.</div>
-        <details><summary>Exercício rápido</summary><p>Monte uma consulta que mostre o nome do cliente e a quantidade de pedidos dele.</p><p><strong>Exemplo:</strong></p><pre>SELECT c.nome, COUNT(*)
-FROM cliente c
-JOIN pedido p ON p.cliente_id = c.id
-GROUP BY c.nome;</pre></details>
-
-    </section>
-    
-    <section class="module" id="m13">
-      <header>
-        <div>
-          <div class="kicker">Módulo 14 • SQL</div>
-          <h3>INSERT, UPDATE, DELETE e transações</h3>
-          <p class="summary">Manipular dados com segurança e entender COMMIT/ROLLBACK.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m13"> Marcar como estudado</label>
-      </header>
-      
-        <div class="compare"><div><strong>INSERT</strong><pre>INSERT INTO cliente(nome,email)
+<div class="callout info"><strong>WHERE x HAVING:</strong> WHERE filtra linhas antes do agrupamento. HAVING filtra grupos depois do GROUP BY.</div>
+<div class="practice" data-module="12"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="UPDATE usa SET e opcionalmente WHERE." data-key="q12_0"><fieldset><legend>1. Alterar dados existentes:</legend><label class="choice"><input name="q12_0" required="" type="radio" value="0"/> <span>A. INSERT</span></label><label class="choice"><input name="q12_0" required="" type="radio" value="1"/> <span>B. CREATE</span></label><label class="choice"><input name="q12_0" required="" type="radio" value="2"/> <span>C. UPDATE</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="HAVING atua sobre grupos." data-key="q12_1"><fieldset><legend>2. Filtrar grupos após agregação:</legend><label class="choice"><input name="q12_1" required="" type="radio" value="0"/> <span>A. HAVING</span></label><label class="choice"><input name="q12_1" required="" type="radio" value="1"/> <span>B. ORDER BY</span></label><label class="choice"><input name="q12_1" required="" type="radio" value="2"/> <span>C. WHERE</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="ROLLBACK desfaz alterações ainda não confirmadas." data-key="q12_2"><fieldset><legend>3. Desfazer uma transação:</legend><label class="choice"><input name="q12_2" required="" type="radio" value="0"/> <span>A. COMMIT</span></label><label class="choice"><input name="q12_2" required="" type="radio" value="1"/> <span>B. ROLLBACK</span></label><label class="choice"><input name="q12_2" required="" type="radio" value="2"/> <span>C. GRANT</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="Você especifica o resultado; o SGBD escolhe como obtê-lo." data-key="q12_3"><fieldset><legend>4. SQL é predominantemente:</legend><label class="choice"><input name="q12_3" required="" type="radio" value="0"/> <span>A. Uma linguagem de marcação</span></label><label class="choice"><input name="q12_3" required="" type="radio" value="1"/> <span>B. Imperativa apenas</span></label><label class="choice"><input name="q12_3" required="" type="radio" value="2"/> <span>C. Declarativa</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="DELETE remove registros; DROP remove a estrutura." data-key="q12_4"><fieldset><legend>5. Qual comando remove linhas?</legend><label class="choice"><input name="q12_4" required="" type="radio" value="0"/> <span>A. DROP TABLE</span></label><label class="choice"><input name="q12_4" required="" type="radio" value="1"/> <span>B. ALTER</span></label><label class="choice"><input name="q12_4" required="" type="radio" value="2"/> <span>C. DELETE</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="NULL requer IS NULL." data-key="q12_5"><fieldset><legend>6. Qual filtro encontra valores nulos?</legend><label class="choice"><input name="q12_5" required="" type="radio" value="0"/> <span>A. = NULL</span></label><label class="choice"><input name="q12_5" required="" type="radio" value="1"/> <span>B. IS NULL</span></label><label class="choice"><input name="q12_5" required="" type="radio" value="2"/> <span>C. LIKE NULL</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a12_0"><label for="a12_0"><strong>1. Escreva SQL para listar clientes e o número de pedidos de cada um, inclusive quem não comprou.</strong></label><textarea id="a12_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a12_1"><label for="a12_1"><strong>2. Escreva uma consulta que mostre categorias com valor médio de produtos acima de 100. Explique WHERE e HAVING.</strong></label><textarea id="a12_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: consultar é combinar, filtrar e resumir</h4><p>Grande parte do valor de um banco de dados aparece no momento da consulta. Aprender SELECT de verdade envolve dominar três ideias: escolher colunas, restringir linhas e combinar tabelas. Depois disso entram agrupamentos, funções agregadas e ordenação.</p><p>JOIN, por sua vez, é um ponto de virada: é quando as tabelas deixam de parecer entidades isoladas e passam a funcionar como um sistema conectado.</p></div><div class="lesson-nav"><a href="#m11">← Anterior</a><a href="#m13">Próximo →</a></div></section>
+<section class="module" id="m13">
+<div class="deep"><h4>Manipulando registros sem acidentes</h4><p>INSERT deve indicar as colunas para deixar claro o destino de cada valor. UPDATE usa SET para determinar novos valores; WHERE decide quais linhas serão afetadas. DELETE também usa WHERE. Antes de alterar ou excluir, execute um SELECT com o mesmo filtro para conferir o conjunto. Uma transação agrupa operações que devem ser tratadas como uma unidade; o aplicativo deve verificar erros e resultados e decidir entre confirmar e desfazer.</p><div class="flow"><div class="step">SELECT de conferência</div><span class="arrow responsive-arrow">→</span><div class="step">BEGIN</div><span class="arrow responsive-arrow">→</span><div class="step">Alteração</div><span class="arrow responsive-arrow">→</span><div class="step">Validar resultado</div><span class="arrow responsive-arrow">→</span><div class="step">COMMIT ou ROLLBACK</div></div><p>Em uma transferência, não basta executar dois UPDATEs: confirme que ambas as contas existem, que o saldo permite o débito e que as operações ocorreram dentro da mesma transação com controle adequado de concorrência. Autocommit pode confirmar cada comando separadamente quando não existe uma transação explícita. SAVEPOINT cria um ponto de retorno dentro da transação. Nunca concatene entradas de usuários em SQL; use parâmetros para prevenir injeção.</p></div><header>
+<div>
+<div class="kicker">Módulo 14 • SQL</div>
+<h3>INSERT, UPDATE, DELETE e transações</h3>
+<p class="summary">Manipular dados com segurança e entender COMMIT/ROLLBACK.</p>
+</div>
+<label class="mark"><input class="done" data-id="m13" type="checkbox"/> Marcar como estudado</label>
+</header>
+<div class="compare"><div><strong>INSERT</strong><pre>INSERT INTO cliente(nome,email)
 VALUES ('Ana','ana@email.com');</pre></div><div><strong>UPDATE</strong><pre>UPDATE produto
 SET preco = preco * 1.10
 WHERE categoria = 'Eletrônicos';</pre></div></div>
-        <div class="compare"><div><strong>DELETE</strong><pre>DELETE FROM cliente
+<div class="compare"><div><strong>DELETE</strong><pre>DELETE FROM cliente
 WHERE id = 10;</pre></div><div><strong>Transação</strong><pre>BEGIN;
 UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
 UPDATE conta SET saldo = saldo + 100 WHERE id = 2;
 COMMIT;</pre></div></div>
-        <div class="callout warn"><strong>Perigo clássico:</strong> esquecer o WHERE no UPDATE ou DELETE.</div>
-        <div class="flow">
-          <div class="step">BEGIN</div><div class="arrow">→</div><div class="step">Executa comandos</div><div class="arrow">→</div><div class="step">Deu certo?</div><div class="arrow">→</div><div class="step">COMMIT ou ROLLBACK</div>
-        </div>
-        <details><summary>Exercício rápido</summary><p>O que acontece se ocorrer erro após debitar uma conta e antes de creditar a outra?</p><p><strong>Resposta:</strong> em uma transação, faz-se ROLLBACK para desfazer tudo.</p></details>
-
-    </section>
-    
-    <section class="module" id="m14">
-      <header>
-        <div>
-          <div class="kicker">Módulo 15 • Arquitetura</div>
-          <h3>ACID, CAP, índices e partições</h3>
-          <p class="summary">Consistência transacional, sistemas distribuídos e desempenho.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m14"> Marcar como estudado</label>
-      </header>
-      
+<div class="callout warn"><strong>Perigo clássico:</strong> esquecer o WHERE no UPDATE ou DELETE.</div>
+<div class="flow">
+<div class="step">BEGIN</div><div class="arrow responsive-arrow">→</div><div class="step">Executa comandos</div><div class="arrow responsive-arrow">→</div><div class="step">Deu certo?</div><div class="arrow responsive-arrow">→</div><div class="step">COMMIT ou ROLLBACK</div>
+</div>
+<div class="practice" data-module="13"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="WHERE determina as linhas afetadas." data-key="q13_0"><fieldset><legend>1. Qual cláusula delimita as linhas de um UPDATE?</legend><label class="choice"><input name="q13_0" required="" type="radio" value="0"/> <span>A. ORDER BY</span></label><label class="choice"><input name="q13_0" required="" type="radio" value="1"/> <span>B. VALUES</span></label><label class="choice"><input name="q13_0" required="" type="radio" value="2"/> <span>C. WHERE</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="ROLLBACK desfaz alterações pendentes." data-key="q13_1"><fieldset><legend>2. Qual comando desfaz uma transação ainda não confirmada?</legend><label class="choice"><input name="q13_1" required="" type="radio" value="0"/> <span>A. ROLLBACK</span></label><label class="choice"><input name="q13_1" required="" type="radio" value="1"/> <span>B. INSERT</span></label><label class="choice"><input name="q13_1" required="" type="radio" value="2"/> <span>C. COMMIT</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a13_0"><label for="a13_0"><strong>1. Escreva um UPDATE de aumento de 10% somente para eletrônicos e a consulta de conferência anterior.</strong></label><textarea id="a13_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a13_1"><label for="a13_1"><strong>2. Descreva passo a passo como registrar uma compra e baixar o estoque numa transação, incluindo tratamento de falha.</strong></label><textarea id="a13_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: manipular dados com responsabilidade</h4><p>INSERT, UPDATE e DELETE parecem simples, mas têm impacto direto sobre a integridade do banco. Por isso, bons hábitos como filtrar corretamente, revisar condições e usar transações são fundamentais.</p><p>Transações mostram que banco de dados não é só armazenamento: é também um mecanismo de segurança lógica para preservar consistência durante operações críticas.</p></div><div class="lesson-nav"><a href="#m12">← Anterior</a><a href="#m14">Próximo →</a></div></section>
+<section class="module" id="m14">
+<div class="deep"><h4>Confiabilidade e desempenho são problemas distintos</h4><p>ACID descreve transações: atomicidade é tudo ou nada; consistência preserva invariantes; isolamento controla interferências entre operações concorrentes; durabilidade preserva commits diante de falhas previstas pelo sistema. Isolamento tem níveis diferentes e pode exigir repetição de transações. CAP trata de sistemas distribuídos: diante de uma partição de rede, não se pode garantir ao mesmo tempo consistência forte no sentido de leitura linearizável e disponibilidade de todas as requisições a nós operacionais.</p><div class="flow"><div class="step">Falha de rede</div><span class="arrow responsive-arrow">→</span><div class="step">CP: pode recusar requisições | AP: pode retornar dados desatualizados</div></div><p>Consistência eventual significa que, sem novas atualizações e com comunicação restabelecida, réplicas tendem a convergir. Não confunda partição de rede com partição de tabela. Um índice B-tree é uma estrutura auxiliar que permite localizar faixas e valores; ocupa espaço e exige manutenção nas escritas. Um índice composto em (ano, cliente_id) pode favorecer certos filtros conforme o SGBD. Particionamento divide dados por intervalo, lista ou hash; partition pruning elimina partes irrelevantes quando o filtro permite. EXPLAIN ajuda a examinar o plano, sem presumir que um índice sempre será usado.</p><h5>ACID</h5><p>Atomicidade: tudo ou nada; Consistência: regras válidas; Isolamento: controle de concorrência; Durabilidade: confirmação persiste após falhas.</p><h5>Transações</h5><p>BEGIN inicia, COMMIT confirma, ROLLBACK desfaz. Níveis de isolamento controlam anomalias como leitura suja e não repetível.</p><h5>CAP</h5><p>Em uma partição de rede, um sistema distribuído não pode garantir simultaneamente consistência forte (linearizabilidade) e disponibilidade de todas as requisições a nós operacionais.</p><h5>CP e AP</h5><p>CP pode recusar requisições para manter consistência; AP responde mesmo quando réplicas podem divergir. Consistência eventual significa convergência se cessarem novas atualizações e houver comunicação.</p><h5>Distinção</h5><p>C de ACID significa preservar invariantes; C de CAP é uma garantia de visibilidade/ordenação das operações distribuídas. Partição de rede não é particionamento de tabela.</p><h5>Índice</h5><p>Estrutura auxiliar para localizar registros. B-tree é comum para igualdade e intervalos. Pode beneficiar filtros, joins e ordenação, mas custa espaço e manutenção de escrita.</p><h5>Partição de tabela</h5><p>Divide dados por range, list ou hash. Partition pruning evita ler partições irrelevantes quando a consulta permite.</p><h5>Integridade avançada</h5><p>Restrições declarativas são preferíveis quando suficientes. Triggers podem aplicar regras complexas, mas adicionam efeitos indiretos. Transações e controle de concorrência evitam inconsistências.</p><h5>Plano de execução</h5><p>EXPLAIN ajuda a verificar se o otimizador usa índice ou varredura. Um índice não é garantia de uso.</p><h5>Boas práticas</h5><p>Indexe conforme consultas reais. No PostgreSQL, UNIQUE cria índice único automaticamente. Não duplique índices sem necessidade.</p></div><header>
+<div>
+<div class="kicker">Módulo 15 • Arquitetura</div>
+<h3>ACID, CAP, índices e partições</h3>
+<p class="summary">Consistência transacional, sistemas distribuídos e desempenho.</p>
+</div>
+<label class="mark"><input class="done" data-id="m14" type="checkbox"/> Marcar como estudado</label>
+</header>
 <h4>ACID</h4>
 <div class="mini-grid">
-  <div class="mini-card"><h4>Atomicidade</h4><p>Tudo ou nada.</p></div>
-  <div class="mini-card"><h4>Consistência</h4><p>Respeita as regras do banco.</p></div>
-  <div class="mini-card"><h4>Isolamento</h4><p>Transações não se atrapalham.</p></div>
-  <div class="mini-card"><h4>Durabilidade</h4><p>Confirmou? Ficou salvo.</p></div>
+<div class="mini-card"><h4>Atomicidade</h4><p>Tudo ou nada.</p></div>
+<div class="mini-card"><h4>Consistência</h4><p>Respeita as regras do banco.</p></div>
+<div class="mini-card"><h4>Isolamento</h4><p>Transações não se atrapalham.</p></div>
+<div class="mini-card"><h4>Durabilidade</h4><p>Confirmou? Ficou salvo.</p></div>
 </div>
 <h4>CAP</h4>
 <p>Em sistemas distribuídos, quando existe partição de rede, normalmente escolhe-se entre <strong>consistência</strong> e <strong>disponibilidade</strong>.</p>
@@ -479,73 +425,65 @@ COMMIT;</pre></div></div>
 <h4>Partição</h4>
 <p>Divide uma tabela grande em partes menores, como vendas por ano ou mês.</p>
 <div class="diagram-row">
-  <div class="box">Tabela enorme</div><div class="arrow">→</div><div class="box">Partição 2025</div><div class="box">Partição 2026</div><div class="box">Partição 2027</div>
+<div class="box">Tabela enorme</div><div class="arrow responsive-arrow">→</div><div class="box">Partição 2025</div><div class="box">Partição 2026</div><div class="box">Partição 2027</div>
 </div>
 <div class="callout info"><strong>Resumo:</strong> índice ajuda a encontrar; partição ajuda a reduzir onde procurar.</div>
-<details><summary>Exercício rápido</summary><p>Qual recurso melhora consultas por e-mail em uma tabela de clientes muito acessada?</p><p><strong>Resposta:</strong> um índice na coluna e-mail.</p></details>
-
-    </section>
-    
-    <section class="module" id="m15">
-      <header>
-        <div>
-          <div class="kicker">Módulo 16 • Prática</div>
-          <h3>Ética, LGPD, Workbench e pgAdmin</h3>
-          <p class="summary">Uso responsável dos dados e ferramentas para treinar SQL.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m15"> Marcar como estudado</label>
-      </header>
-      
+<div class="practice" data-module="14"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="A transação é indivisível." data-key="q14_0"><fieldset><legend>1. Tudo ou nada é:</legend><label class="choice"><input name="q14_0" required="" type="radio" value="0"/> <span>A. Disponibilidade</span></label><label class="choice"><input name="q14_0" required="" type="radio" value="1"/> <span>B. Durabilidade</span></label><label class="choice"><input name="q14_0" required="" type="radio" value="2"/> <span>C. Atomicidade</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="A impossibilidade simultânea surge na partição." data-key="q14_1"><fieldset><legend>2. Durante partição de rede, CAP exige escolher entre:</legend><label class="choice"><input name="q14_1" required="" type="radio" value="0"/> <span>A. C e A</span></label><label class="choice"><input name="q14_1" required="" type="radio" value="1"/> <span>B. A e D</span></label><label class="choice"><input name="q14_1" required="" type="radio" value="2"/> <span>C. SQL e NoSQL</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="É persistência da confirmação." data-key="q14_2"><fieldset><legend>3. COMMIT confirmado que sobrevive a falha é:</legend><label class="choice"><input name="q14_2" required="" type="radio" value="0"/> <span>A. Durabilidade</span></label><label class="choice"><input name="q14_2" required="" type="radio" value="1"/> <span>B. Isolamento</span></label><label class="choice"><input name="q14_2" required="" type="radio" value="2"/> <span>C. Atomicidade</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Reduz o volume examinado." data-key="q14_3"><fieldset><legend>4. Partition pruning é:</legend><label class="choice"><input name="q14_3" required="" type="radio" value="0"/> <span>A. Ignorar partições irrelevantes</span></label><label class="choice"><input name="q14_3" required="" type="radio" value="1"/> <span>B. Reverter transação</span></label><label class="choice"><input name="q14_3" required="" type="radio" value="2"/> <span>C. Apagar índices</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="Precisam ser atualizados." data-key="q14_4"><fieldset><legend>5. Índices podem tornar escrita:</legend><label class="choice"><input name="q14_4" required="" type="radio" value="0"/> <span>A. Sempre gratuita</span></label><label class="choice"><input name="q14_4" required="" type="radio" value="1"/> <span>B. Impossível</span></label><label class="choice"><input name="q14_4" required="" type="radio" value="2"/> <span>C. Mais cara</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="A restrição é implementada por índice único." data-key="q14_5"><fieldset><legend>6. UNIQUE no PostgreSQL:</legend><label class="choice"><input name="q14_5" required="" type="radio" value="0"/> <span>A. É uma FK</span></label><label class="choice"><input name="q14_5" required="" type="radio" value="1"/> <span>B. Cria automaticamente índice único</span></label><label class="choice"><input name="q14_5" required="" type="radio" value="2"/> <span>C. Não impede repetição</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a14_0"><label for="a14_0"><strong>1. Explique ACID com o exemplo de uma compra que precisa reduzir estoque e registrar pagamento.</strong></label><textarea id="a14_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a14_1"><label for="a14_1"><strong>2. Compare índice, particionamento de tabela e partição de rede usando exemplos diferentes.</strong></label><textarea id="a14_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: confiabilidade e desempenho</h4><p>ACID ajuda a entender como os bancos relacionais tratam transações com segurança. CAP ajuda a pensar sistemas distribuídos e os compromissos entre consistência e disponibilidade. Índices e partições entram quando o foco passa a ser desempenho em volume maior.</p><p>Esses temas mostram uma evolução natural dos estudos: primeiro aprende-se a modelar e consultar; depois aprende-se a garantir que isso continue funcionando bem em cenários mais exigentes.</p></div><div class="lesson-nav"><a href="#m13">← Anterior</a><a href="#m15">Próximo →</a></div></section>
+<section class="module" id="m15">
+<div class="deep"><h4>Do modelo à documentação e à operação</h4><p>Dados pessoais exigem cuidado desde a concepção. Finalidade define o propósito; necessidade limita o tratamento ao mínimo pertinente; transparência informa o titular. Dados biométricos vinculados a uma pessoa são sensíveis; salário e endereço são pessoais, mas não automaticamente sensíveis na classificação legal. Segurança inclui controle de acesso, backups, criptografia quando adequada e registro de operações. Consentimento não é a única base legal. Utilize dados fictícios nos exercícios.</p><div class="flow"><div class="step">Requisitos</div><span class="arrow responsive-arrow">→</span><div class="step">BR Modelo/DB Designer</div><span class="arrow responsive-arrow">→</span><div class="step">Dicionário</div><span class="arrow responsive-arrow">→</span><div class="step">SGBD</div><span class="arrow responsive-arrow">→</span><div class="step">Consultas</div><span class="arrow responsive-arrow">→</span><div class="step">Validação</div></div><p>BR Modelo e DB Designer são ferramentas para representar modelos; MySQL Workbench e pgAdmin são clientes de administração e SQL para MySQL e PostgreSQL respectivamente. O servidor deve estar instalado ou acessível; no cliente configure host, porta, usuário e senha, selecione o banco de teste e abra o editor. Um dicionário documenta coluna, tipo, significado, nulabilidade, chave, domínio e exemplo. UML usa classes, atributos e associações; DDD orienta o software pelas regras e linguagem do negócio, sem exigir uma tabela para cada classe. Testes de integridade, revisão de acessos e migrações fazem parte da manutenção.</p><h5>Ética</h5><p>Privacidade, autonomia, beneficência e não maleficência orientam escolhas responsáveis. Não se confundem com a lista formal de princípios da LGPD.</p><h5>LGPD</h5><p>A Lei 13.709/2018 prevê princípios como finalidade, adequação, necessidade, transparência, segurança, prevenção e não discriminação. Necessidade significa limitar o tratamento ao mínimo necessário.</p><h5>Dados pessoais e sensíveis</h5><p>Nome, CPF e endereço são dados pessoais. Biometria vinculada a uma pessoa e dados de saúde são exemplos de dados pessoais sensíveis. Salário não é automaticamente dado sensível na definição legal.</p><h5>Controles tecnológicos</h5><p>Controle de acesso por papel, criptografia, auditoria, backups, retenção e descarte. Consentimento é uma das bases legais, não a única.</p><h5>BR Modelo e DB Designer</h5><p>Ferramentas de modelagem ajudam a desenhar entidades e relacionamentos e traduzir modelos. Recursos e telas variam por versão; não confunda desenho com implementação executada.</p><h5>Dicionário de dados</h5><p>Documente tabela, atributo, significado, tipo, tamanho, nulabilidade, PK/FK, domínio, regra, origem e sensibilidade.</p><h5>UML e MER</h5><p>Classe descreve estado e comportamento; entidade do MER descreve dados e relações. Multiplicidades correspondem a cardinalidades; métodos não viram colunas.</p><h5>DDD</h5><p>O domínio do negócio orienta o código e a persistência. Entidades têm identidade; value objects são definidos por valores; agregados delimitam consistência; repositories abstraem persistência; bounded contexts delimitam significado.</p><h5>Boas práticas e tendências</h5><p>Versione migrações, teste restrições e restauração de backup, documente decisões. Modelos híbridos e dados distribuídos não eliminam a necessidade de modelagem.</p><h5>Cliente versus servidor</h5><p>Workbench é uma interface para MySQL; pgAdmin é uma interface para PostgreSQL. Instalar apenas a interface não instala necessariamente o servidor.</p><h5>MySQL Workbench</h5><p>Instale MySQL Server e Workbench pelos canais oficiais. Configure usuário e senha no servidor local. No Workbench crie uma conexão Standard TCP/IP para localhost, porta padrão 3306, teste e abra o editor SQL.</p><h5>pgAdmin</h5><p>Instale PostgreSQL e pgAdmin pelos canais oficiais. Registre um servidor em pgAdmin: host localhost, porta padrão 5432, maintenance database postgres e usuário configurado. Crie um banco de treino e abra Query Tool.</p><h5>Executar scripts</h5><p>Abra ou cole o SQL no editor, selecione o banco correto, execute e confira resultados e mensagens. Comece por CREATE TABLE, INSERT e SELECT. Use apenas uma base de estudo.</p><h5>Transações</h5><p>Confira o modo autocommit. Para praticar alterações reversíveis, inicie uma transação explicitamente e use ROLLBACK. No MySQL certos comandos DDL fazem commit implícito.</p><h5>Instalação e dialetos</h5><p>Downloads oficiais: https://dev.mysql.com/downloads/ e https://www.postgresql.org/download/ e https://www.pgadmin.org/download/. Nomes de menus podem variar por versão. O script SQLite do laboratório não é diretamente portátil: PRAGMA é específico de SQLite.</p></div><header>
+<div>
+<div class="kicker">Módulo 16 • Prática</div>
+<h3>Ética, LGPD, Workbench e pgAdmin</h3>
+<p class="summary">Uso responsável dos dados e ferramentas para treinar SQL.</p>
+</div>
+<label class="mark"><input class="done" data-id="m15" type="checkbox"/> Marcar como estudado</label>
+</header>
 <h4>LGPD e ética</h4>
 <ul>
-  <li><strong>Finalidade:</strong> o dado deve ter um propósito claro.</li>
-  <li><strong>Necessidade / minimização:</strong> colete só o necessário.</li>
-  <li><strong>Transparência:</strong> explique o uso dos dados.</li>
-  <li><strong>Segurança:</strong> proteja o dado.</li>
+<li><strong>Finalidade:</strong> o dado deve ter um propósito claro.</li>
+<li><strong>Necessidade / minimização:</strong> colete só o necessário.</li>
+<li><strong>Transparência:</strong> explique o uso dos dados.</li>
+<li><strong>Segurança:</strong> proteja o dado.</li>
 </ul>
 <h4>MySQL Workbench e pgAdmin</h4>
 <div class="flow vertical">
-  <div class="step">Instalar o SGBD</div><div class="arrow">↓</div>
-  <div class="step">Criar conexão</div><div class="arrow">↓</div>
-  <div class="step">Abrir editor SQL</div><div class="arrow">↓</div>
-  <div class="step">Executar script CREATE TABLE</div><div class="arrow">↓</div>
-  <div class="step">Executar INSERT / SELECT</div>
+<div class="step">Instalar o SGBD</div><div class="arrow">↓</div>
+<div class="step">Criar conexão</div><div class="arrow">↓</div>
+<div class="step">Abrir editor SQL</div><div class="arrow">↓</div>
+<div class="step">Executar script CREATE TABLE</div><div class="arrow">↓</div>
+<div class="step">Executar INSERT / SELECT</div>
 </div>
 <div class="callout warn"><strong>Decisão prática:</strong> para quem está começando, o mais importante é aprender a lógica do SQL. A ferramenta muda, mas os comandos continuam muito parecidos.</div>
-<details><summary>Exercício rápido</summary><p>Na LGPD, qual princípio corresponde à ideia de coletar apenas o necessário?</p><p><strong>Resposta:</strong> Necessidade / minimização.</p></details>
-
-    </section>
-    
-    <section class="module" id="m16">
-      <header>
-        <div>
-          <div class="kicker">Módulo 17 • Projeto</div>
-          <h3>Projeto guiado: e-commerce completo</h3>
-          <p class="summary">Fechar o ciclo com um mini projeto do começo ao fim.</p>
-        </div>
-        <label class="mark"><input type="checkbox" class="done" data-id="m16"> Marcar como estudado</label>
-      </header>
-      
-        <p>Neste projeto, a ideia é sair do conceito abstrato e montar um banco simples de e-commerce.</p>
-        <div class="flow vertical">
-          <div class="step">1. Identificar entidades</div><div class="arrow">↓</div>
-          <div class="step">2. Definir atributos</div><div class="arrow">↓</div>
-          <div class="step">3. Definir relacionamentos</div><div class="arrow">↓</div>
-          <div class="step">4. Converter para tabelas</div><div class="arrow">↓</div>
-          <div class="step">5. Aplicar chaves e constraints</div><div class="arrow">↓</div>
-          <div class="step">6. Inserir dados</div><div class="arrow">↓</div>
-          <div class="step">7. Consultar com SQL</div>
-        </div>
-        <h4>Entidades sugeridas</h4>
-        <div class="mini-grid">
-          <div class="mini-card"><h4>CLIENTE</h4><p>id, nome, email</p></div>
-          <div class="mini-card"><h4>PRODUTO</h4><p>id, nome, preco, categoria_id</p></div>
-          <div class="mini-card"><h4>CATEGORIA</h4><p>id, nome</p></div>
-          <div class="mini-card"><h4>PEDIDO</h4><p>id, cliente_id, data</p></div>
-          <div class="mini-card"><h4>ITEM_PEDIDO</h4><p>pedido_id, produto_id, quantidade</p></div>
-          <div class="mini-card"><h4>PAGAMENTO</h4><p>id, pedido_id, valor, status</p></div>
-        </div>
-        <pre>CREATE TABLE categoria (
+<div class="practice" data-module="15"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="2" data-explanation="Necessidade é o nome formal na LGPD." data-key="q15_0"><fieldset><legend>1. Coletar somente o necessário corresponde a:</legend><label class="choice"><input name="q15_0" required="" type="radio" value="0"/> <span>A. Beneficência</span></label><label class="choice"><input name="q15_0" required="" type="radio" value="1"/> <span>B. Transparência</span></label><label class="choice"><input name="q15_0" required="" type="radio" value="2"/> <span>C. Necessidade</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="Biometria vinculada a pessoa natural é sensível." data-key="q15_1"><fieldset><legend>2. Qual é dado sensível na LGPD?</legend><label class="choice"><input name="q15_1" required="" type="radio" value="0"/> <span>A. Código de pedido</span></label><label class="choice"><input name="q15_1" required="" type="radio" value="1"/> <span>B. CEP</span></label><label class="choice"><input name="q15_1" required="" type="radio" value="2"/> <span>C. Biometria vinculada à pessoa</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Existem outras bases legais." data-key="q15_2"><fieldset><legend>3. Consentimento é a única base legal?</legend><label class="choice"><input name="q15_2" required="" type="radio" value="0"/> <span>A. Não</span></label><label class="choice"><input name="q15_2" required="" type="radio" value="1"/> <span>B. Sim</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="O domínio orienta as decisões." data-key="q15_3"><fieldset><legend>4. DDD é orientado por:</legend><label class="choice"><input name="q15_3" required="" type="radio" value="0"/> <span>A. Somente tabelas</span></label><label class="choice"><input name="q15_3" required="" type="radio" value="1"/> <span>B. Regras do negócio</span></label><label class="choice"><input name="q15_3" required="" type="radio" value="2"/> <span>C. Disco físico</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="Comportamento não é um atributo persistido automaticamente." data-key="q15_4"><fieldset><legend>5. Métodos de uma classe UML viram automaticamente colunas?</legend><label class="choice"><input name="q15_4" required="" type="radio" value="0"/> <span>A. Sim</span></label><label class="choice"><input name="q15_4" required="" type="radio" value="1"/> <span>B. Não</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="É documentação semântica e técnica." data-key="q15_5"><fieldset><legend>6. Dicionário de dados descreve:</legend><label class="choice"><input name="q15_5" required="" type="radio" value="0"/> <span>A. Somente nomes de tabelas</span></label><label class="choice"><input name="q15_5" required="" type="radio" value="1"/> <span>B. Senhas reais dos usuários</span></label><label class="choice"><input name="q15_5" required="" type="radio" value="2"/> <span>C. Significados, tipos e regras</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="É a interface para MySQL." data-key="q15_6"><fieldset><legend>7. Workbench é usado principalmente com:</legend><label class="choice"><input name="q15_6" required="" type="radio" value="0"/> <span>A. Redis</span></label><label class="choice"><input name="q15_6" required="" type="radio" value="1"/> <span>B. PostgreSQL</span></label><label class="choice"><input name="q15_6" required="" type="radio" value="2"/> <span>C. MySQL</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="É uma ferramenta para PostgreSQL." data-key="q15_7"><fieldset><legend>8. pgAdmin administra:</legend><label class="choice"><input name="q15_7" required="" type="radio" value="0"/> <span>A. MongoDB</span></label><label class="choice"><input name="q15_7" required="" type="radio" value="1"/> <span>B. PostgreSQL</span></label><label class="choice"><input name="q15_7" required="" type="radio" value="2"/> <span>C. SQLite</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="5432 é a porta padrão." data-key="q15_8"><fieldset><legend>9. Porta padrão do PostgreSQL?</legend><label class="choice"><input name="q15_8" required="" type="radio" value="0"/> <span>A. 80</span></label><label class="choice"><input name="q15_8" required="" type="radio" value="1"/> <span>B. 3306</span></label><label class="choice"><input name="q15_8" required="" type="radio" value="2"/> <span>C. 5432</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="1" data-explanation="São componentes distintos." data-key="q15_9"><fieldset><legend>10. Instalar o cliente sempre instala o servidor?</legend><label class="choice"><input name="q15_9" required="" type="radio" value="0"/> <span>A. Sim</span></label><label class="choice"><input name="q15_9" required="" type="radio" value="1"/> <span>B. Não</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Confirme as linhas afetadas." data-key="q15_10"><fieldset><legend>11. Antes de UPDATE em massa, o ideal é:</legend><label class="choice"><input name="q15_10" required="" type="radio" value="0"/> <span>A. Testar o WHERE com SELECT</span></label><label class="choice"><input name="q15_10" required="" type="radio" value="1"/> <span>B. Ignorar a conexão</span></label><label class="choice"><input name="q15_10" required="" type="radio" value="2"/> <span>C. Apagar a tabela</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a15_0"><label for="a15_0"><strong>1. Monte um dicionário de dados de cinco campos para uma tabela Cliente.</strong></label><textarea id="a15_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a15_1"><label for="a15_1"><strong>2. Explique a diferença entre SGBD, ferramenta de modelagem e cliente SQL; dê um exemplo de cada.</strong></label><textarea id="a15_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a15_2"><label for="a15_2"><strong>3. Proponha medidas de privacidade para um cadastro de alunos, identificando dados que não deveriam ser coletados.</strong></label><textarea id="a15_2" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: ética e ferramenta também fazem parte da formação</h4><p>Aprender banco de dados não é só saber desenhar tabelas ou escrever SQL. Também envolve entender responsabilidade no uso dos dados e ter familiaridade com o ambiente em que esses comandos são executados.</p><p>Workbench e pgAdmin entram como ferramentas para treinar, testar consultas, visualizar objetos e ganhar autonomia prática. LGPD entra para lembrar que dados representam pessoas, contextos e riscos reais.</p></div><div class="lesson-nav"><a href="#m14">← Anterior</a><a href="#m16">Próximo →</a></div></section>
+<section class="module" id="m16">
+<div class="deep"><h4>Projeto completo: da necessidade ao teste</h4><p>Imagine uma loja que vende produtos, cadastra clientes, recebe pedidos e registra pagamentos. Um pedido possui itens; cada item indica produto, quantidade e preço praticado no momento da compra. Guardar o preço histórico evita que uma mudança no catálogo altere o valor de uma compra antiga. A categoria agrupa produtos, e o pagamento pode ter mais de uma tentativa por pedido. Antes de desenhar, declare as regras de cardinalidade e obrigatoriedade.</p><div class="flow"><div class="step">Requisitos</div><span class="arrow responsive-arrow">→</span><div class="step">Entidades</div><span class="arrow responsive-arrow">→</span><div class="step">Cardinalidades</div><span class="arrow responsive-arrow">→</span><div class="step">Tabelas e FKs</div><span class="arrow responsive-arrow">→</span><div class="step">Dados de teste</div><span class="arrow responsive-arrow">→</span><div class="step">Consultas</div><span class="arrow responsive-arrow">→</span><div class="step">Revisão</div></div><p>Implemente primeiro as tabelas referenciadas, como Cliente e Categoria, depois Produto e Pedido, por último ItemPedido e Pagamento. Teste cadastro válido e inválido, preço negativo, e-mail duplicado e FK inexistente. Valide consultas de total por pedido usando GROUP BY pedido.id e preço histórico do item. Documente as escolhas no dicionário. Em produção, estoque, pagamento externo e concorrência exigem regras adicionais; o laboratório é um ambiente didático, não um sistema comercial completo.</p><h5>Requisitos</h5><p>Cliente realiza pedidos; pedido tem itens; produto pertence a categoria; cliente pode ter vários telefones. Pagamentos devem ser confiáveis.</p><h5>Modelo conceitual</h5><p>Cliente 1:N Pedido; Pedido N:N Produto por Item; Categoria 1:N Produto; Cliente 1:N Telefone.</p><h5>Modelo lógico</h5><p>CLIENTE, CLIENTE_TELEFONE, CATEGORIA, PRODUTO, PEDIDO, ITEM_PEDIDO. Defina chaves e dependências.</p><h5>Implementação</h5><p>Use PK, FK, UNIQUE, NOT NULL, CHECK e tipos. Crie dados de teste, consultas, testes de falha e índices conforme uso.</p><h5>Critérios de entrega</h5><p>Diagrama, dicionário, SQL de criação, dados de teste, três consultas, testes de integridade e justificativa de arquitetura.</p></div><header>
+<div>
+<div class="kicker">Módulo 17 • Projeto</div>
+<h3>Projeto guiado: e-commerce completo</h3>
+<p class="summary">Fechar o ciclo com um mini projeto do começo ao fim.</p>
+</div>
+<label class="mark"><input class="done" data-id="m16" type="checkbox"/> Marcar como estudado</label>
+</header>
+<p>Neste projeto, a ideia é sair do conceito abstrato e montar um banco simples de e-commerce.</p>
+<div class="flow vertical">
+<div class="step">1. Identificar entidades</div><div class="arrow">↓</div>
+<div class="step">2. Definir atributos</div><div class="arrow">↓</div>
+<div class="step">3. Definir relacionamentos</div><div class="arrow">↓</div>
+<div class="step">4. Converter para tabelas</div><div class="arrow">↓</div>
+<div class="step">5. Aplicar chaves e constraints</div><div class="arrow">↓</div>
+<div class="step">6. Inserir dados</div><div class="arrow">↓</div>
+<div class="step">7. Consultar com SQL</div>
+</div>
+<h4>Entidades sugeridas</h4>
+<div class="mini-grid">
+<div class="mini-card"><h4>CLIENTE</h4><p>id, nome, email</p></div>
+<div class="mini-card"><h4>PRODUTO</h4><p>id, nome, preco, categoria_id</p></div>
+<div class="mini-card"><h4>CATEGORIA</h4><p>id, nome</p></div>
+<div class="mini-card"><h4>PEDIDO</h4><p>id, cliente_id, data</p></div>
+<div class="mini-card"><h4>ITEM_PEDIDO</h4><p>pedido_id, produto_id, quantidade</p></div>
+<div class="mini-card"><h4>PAGAMENTO</h4><p>id, pedido_id, valor, status</p></div>
+</div>
+<pre>CREATE TABLE categoria (
   id INTEGER PRIMARY KEY,
   nome VARCHAR(100) UNIQUE NOT NULL
 );
@@ -556,31 +494,8 @@ CREATE TABLE produto (
   preco DECIMAL(10,2) CHECK (preco &gt; 0),
   categoria_id INTEGER REFERENCES categoria(id)
 );</pre>
-        <details><summary>Desafio final</summary><p>Monte uma consulta que mostre o nome do cliente, a data do pedido e o total gasto por pedido.</p><p><strong>Exemplo:</strong></p><pre>SELECT c.nome, p.data_pedido, SUM(i.quantidade * pr.preco) AS total
-FROM cliente c
-JOIN pedido p ON p.cliente_id = c.id
-JOIN item_pedido i ON i.pedido_id = p.id
-JOIN produto pr ON pr.id = i.produto_id
-GROUP BY c.nome, p.data_pedido;</pre></details>
-
-    </section>
-    
-  <section class="module" id="roteiro">
-    <header><div><div class="kicker">Roteiro final</div><h3>Plano de estudo sugerido em 7 etapas</h3><p class="summary">Para quem quiser uma ordem prática e segura, esta costuma funcionar muito bem.</p></div></header>
-    <div class="checklist">
-      <div class="todo"><strong>Etapa 1</strong><br>Fundamentos: módulos 1 a 4.</div>
-      <div class="todo"><strong>Etapa 2</strong><br>Modelagem: módulos 5 a 8.</div>
-      <div class="todo"><strong>Etapa 3</strong><br>Normalização: módulos 9 e 10.</div>
-      <div class="todo"><strong>Etapa 4</strong><br>SQL básico: módulos 11 e 12.</div>
-      <div class="todo"><strong>Etapa 5</strong><br>SQL aplicado: módulo 13.</div>
-      <div class="todo"><strong>Etapa 6</strong><br>ACID, CAP, índices e partições: módulo 14.</div>
-      <div class="todo"><strong>Etapa 7</strong><br>Ferramentas, LGPD e projeto final: módulos 15 a 17.</div>
-    </div>
-    <div class="callout ok"><strong>Dica de ouro:</strong> depois de cada módulo, tente explicar em voz alta o assunto com palavras simples. Se conseguir explicar, é sinal de que realmente entendeu.</div>
-  </section>
-  <footer>
-    DB Academy • Fundamentos, modelagem de dados e SQL.
-  </footer>
+<div class="practice" data-module="16"><h4>Pratique o que aprendeu</h4><p>Escolha uma alternativa e envie para conferir a correção.</p><form class="question" data-correct="0" data-explanation="É um fato da venda realizada." data-key="q16_0"><fieldset><legend>1. Preço histórico do item deve mudar junto com preço atual do produto?</legend><label class="choice"><input name="q16_0" required="" type="radio" value="0"/> <span>A. Não</span></label><label class="choice"><input name="q16_0" required="" type="radio" value="1"/> <span>B. Sim</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="2" data-explanation="Mantém atomicidade e flexibilidade." data-key="q16_1"><fieldset><legend>2. Telefone multivalorado vira:</legend><label class="choice"><input name="q16_1" required="" type="radio" value="0"/> <span>A. CSV</span></label><label class="choice"><input name="q16_1" required="" type="radio" value="1"/> <span>B. Campo duplicado</span></label><label class="choice"><input name="q16_1" required="" type="radio" value="2"/> <span>C. Tabela filha</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><form class="question" data-correct="0" data-explanation="Soma o valor de cada item." data-key="q16_2"><fieldset><legend>3. Qual consulta totaliza um pedido?</legend><label class="choice"><input name="q16_2" required="" type="radio" value="0"/> <span>A. SUM(quantidade * preco_unitario)</span></label><label class="choice"><input name="q16_2" required="" type="radio" value="1"/> <span>B. DROP TABLE</span></label><label class="choice"><input name="q16_2" required="" type="radio" value="2"/> <span>C. COUNT(nome) apenas</span></label></fieldset><button type="submit">Enviar resposta</button><div aria-live="polite" class="feedback"></div></form><h4>Atividades abertas</h4><p>Escreva sua resposta com suas próprias palavras. Use o botão para copiar a atividade e solicitar uma avaliação no ChatGPT. Não há gabarito exibido.</p><div class="openq" data-key="a16_0"><label for="a16_0"><strong>1. Crie o modelo lógico completo do e-commerce com PKs, FKs e cardinalidades, explicando suas escolhas.</strong></label><textarea id="a16_0" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a16_1"><label for="a16_1"><strong>2. Escreva SQL para criar Pedido e ItemPedido e calcular o total histórico de cada pedido.</strong></label><textarea id="a16_1" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div><div class="openq" data-key="a16_2"><label for="a16_2"><strong>3. Crie cinco casos de teste de integridade e descreva os resultados esperados.</strong></label><textarea id="a16_2" placeholder="Escreva sua resposta aqui..."></textarea><button class="copy" type="button">Copiar pergunta + resposta para avaliação</button> <a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ChatGPT</a><div aria-live="polite" class="feedback"></div></div></div><div class="deep-dive"><h4>Aprofundando: o projeto final como integração de tudo</h4><p>O projeto de e-commerce é importante porque obriga a integrar conceitos que, estudados separadamente, podem parecer desconectados. Nele aparecem entidades, relacionamentos, chaves, normalização, constraints e SQL trabalhando juntos.</p><p>Quando a pessoa consegue sair do enunciado, pensar o negócio, modelar a solução e consultar os dados, ela deixa de estar apenas revisando teoria e passa a realmente construir repertório.</p></div><div class="lesson-nav"><a href="#m15">← Anterior</a></div></section>
+<footer>Plataforma de estudo desenvolvida para fortalecer a base conceitual, a prática em SQL e a compreensão progressiva de banco de dados.</footer>
 </main>
 <script>
 const buttons=[...document.querySelectorAll('nav button')];
@@ -596,7 +511,7 @@ function refresh(){
   document.getElementById('progressFill').style.width=((done/total)*100)+'%';
   document.getElementById('progressText').textContent=`${done} de ${total} módulos concluídos`;
 }
-checks.forEach(ch=>ch.addEventListener('change',()=>{saved[ch.dataset.id]=ch.checked;localStorage.setItem(storageKey,JSON.stringify(saved));refresh();}));
+checks.forEach(ch=>ch.addEventListener('change',()=>{saved[ch.dataset.id]=ch.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(e){}refresh();}));
 refresh();
 const sections=[...document.querySelectorAll('.module')];
 window.addEventListener('scroll',()=>{
@@ -604,4 +519,9 @@ window.addEventListener('scroll',()=>{
   sections.forEach(sec=>{const r=sec.getBoundingClientRect(); if(r.top<=120) current=sec.id;});
   buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===current));
 });
-</script></body></html>
+</script><script>
+(()=>{let state={};try{state=JSON.parse(localStorage.getItem('dbacademy-practice')||'{}')}catch(e){};const save=()=>{try{localStorage.setItem('dbacademy-practice',JSON.stringify(state))}catch(e){}};
+function mark(f,v){const correct=Number(f.dataset.correct);const options=[...f.querySelectorAll('.choice')];options.forEach((o,i)=>{o.classList.toggle('correct',i===correct);o.classList.toggle('incorrect',i===v&&v!==correct)});f.querySelector('.feedback').textContent=(v===correct?'Correto! ':'Ainda não. Resposta correta: '+String.fromCharCode(65+correct)+'. ')+f.dataset.explanation;}
+document.querySelectorAll('.question').forEach(f=>{const k=f.dataset.key;if(Number.isInteger(state[k])){const r=f.querySelector('input[value="'+state[k]+'"]');if(r){r.checked=true;mark(f,state[k]);}}f.addEventListener('change',()=>{f.querySelectorAll('.choice').forEach(o=>o.classList.remove('correct','incorrect'));f.querySelector('.feedback').textContent='';});f.addEventListener('submit',e=>{e.preventDefault();const r=f.querySelector('input:checked');if(!r)return;state[k]=Number(r.value);save();mark(f,state[k]);});});
+document.querySelectorAll('.openq').forEach(o=>{const k=o.dataset.key,t=o.querySelector('textarea'),f=o.querySelector('.feedback');t.value=state[k]||'';t.addEventListener('input',()=>{state[k]=t.value;save();});o.querySelector('.copy').addEventListener('click',async()=>{if(!t.value.trim()){f.textContent='Escreva uma resposta antes de copiar.';t.focus();return;}const message='Sou iniciante em banco de dados. Avalie minha resposta à atividade abaixo. Dê uma nota de 0 a 10, indique o que está correto, explique erros e lacunas de forma didática, e proponha uma pergunta de reforço. Não invente requisitos. Se houver SQL, considere o dialeto informado ou explicite sua hipótese.\n\nPERGUNTA: '+o.querySelector('label').innerText+'\n\nMINHA RESPOSTA:\n'+t.value;try{await navigator.clipboard.writeText(message);f.textContent='Copiado! Cole no ChatGPT para solicitar a avaliação.';}catch(e){const temp=document.createElement('textarea');temp.value=message;temp.style.position='fixed';temp.style.left='-9999px';document.body.appendChild(temp);temp.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}temp.remove();if(ok){f.textContent='Copiado! Cole no ChatGPT.';}else{f.textContent='Selecione e copie o texto abaixo manualmente.';const manual=document.createElement('textarea');manual.value=message;manual.readOnly=true;f.appendChild(manual);manual.select();}}});});})();
+</script><script>(()=>{const side=document.querySelector('aside'), toggle=document.getElementById('menu-toggle'), nav=document.getElementById('module-nav');function close(){side.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰ Módulos'}toggle.addEventListener('click',()=>{if(side.classList.contains('menu-open'))close();else{side.classList.add('menu-open');toggle.setAttribute('aria-expanded','true');toggle.textContent='✕ Fechar'}});nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{close();requestAnimationFrame(()=>document.getElementById(b.dataset.target).scrollIntoView({block:'start'}))}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();toggle.focus()}});document.addEventListener('click',e=>{if(!side.contains(e.target))close()});let pending=false;function update(){pending=false;let current=document.querySelector('.module');document.querySelectorAll('.module').forEach(m=>{if(m.getBoundingClientRect().top<=110)current=m});document.getElementById('mobile-current').textContent=current.querySelector('h3').textContent}window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});update();})();</script></body></html>
