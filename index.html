@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB Academy | Dã</title><style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#1a2a44;--muted:#60708c;--line:#dbe3ef;--accent:#2e62d5;--nav:#162843;--soft:#eef3ff;--info:#eaf3ff;--warn:#fff5e7;--ok:#e8f7ee;--shadow:0 10px 25px rgba(23,40,66,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}code{background:#f1f4fa;padding:2px 5px;border-radius:5px}pre{background:#13243d;color:#eaf1ff;padding:14px 16px;border-radius:14px;overflow:auto;font:14px/1.55 Consolas,monospace}a{color:inherit}
+aside{position:fixed;inset:0 auto 0 0;width:290px;background:var(--nav);color:#ecf2ff;padding:22px 16px;overflow:auto}aside h1{margin:0;font-size:26px;line-height:1.1}aside .sub{color:#a8b9d8;font-size:13px;margin-top:6px}nav{margin-top:18px}.navgroup{margin:16px 0 6px;font-size:11px;color:#99abd0;letter-spacing:1.8px;text-transform:uppercase}nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#d8e3fb;padding:8px 10px;border-radius:10px;margin:4px 0;cursor:pointer;font:600 13px/1.3 inherit}nav button:hover,nav button.active{background:#28436f;color:#fff}
+main{margin-left:290px;padding:28px 42px 60px;max-width:1400px}header.top{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:18px}.hero{background:linear-gradient(120deg,#18325a,#2f60cf);color:#fff;border-radius:24px;padding:34px 34px 28px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#dce7ff}.hero h2{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:8px 0 14px;letter-spacing:-1.5px}.hero p{max-width:760px;color:#e2ebff;margin:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:30px;line-height:1.1}.stat span{color:var(--muted);font-size:14px}
+.progress-card,.module{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.progress-card{padding:18px 22px;margin:20px 0}.bar{height:10px;background:#dfe7f5;border-radius:10px;overflow:hidden;margin:10px 0 8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5a88ff,#2e62d5);width:0;transition:width .25s}
+.module{padding:24px 26px;margin:18px 0}.module header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:10px}.kicker{display:inline-block;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;margin-bottom:8px}.module h3{margin:0 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.7px}.summary{color:var(--muted);margin:0 0 10px}.mark{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px}
+.callout{padding:14px 16px;border-radius:14px;margin:14px 0;border:1px solid var(--line)}.callout.info{background:var(--info)}.callout.warn{background:var(--warn)}.callout.ok{background:var(--ok)}
+.flow,.diagram-row,.mini-grid,.compare,.diagram-sample{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin:14px 0}.flow.vertical{flex-direction:column;align-items:flex-start}.step,.box,.entity,.diamond,.mini-card{background:#f8fbff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.step,.box,.entity{min-width:130px}.arrow{align-self:center;font-weight:900;color:var(--accent);font-size:22px;padding:6px 2px}.entity{min-width:190px;text-align:center;background:#fff}.entity.narrow{min-width:150px}.diamond{transform:rotate(45deg);width:86px;height:86px;display:flex;align-items:center;justify-content:center;background:#f6f9ff;text-align:center}.diamond span,.diamond{font-weight:700}.diamond{font-size:14px}.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mini-card h4{margin:0 0 8px;font-size:16px}.mini-card p{margin:0;color:var(--muted)}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compare > div{background:#fafcff;border:1px solid var(--line);border-radius:14px;padding:14px}
+table{width:100%;border-collapse:collapse;margin:14px 0;border:1px solid var(--line);overflow:hidden;border-radius:14px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f2f6ff}tr:last-child td{border-bottom:0}
+details{margin:14px 0;background:#fbfcff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}summary{cursor:pointer;font-weight:800;color:var(--accent)}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.todo{background:#fafcff;border:1px dashed #bfd0ef;border-radius:14px;padding:14px}
+footer{padding:30px 0 10px;color:var(--muted);font-size:14px}
+@media(max-width:1100px){.stats,.mini-grid,.compare,.checklist{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){aside{position:static;width:auto;height:auto}main{margin-left:0;padding:18px}.stats,.mini-grid,.compare,.checklist{grid-template-columns:1fr}.hero,.module,.progress-card{padding:20px}.module header{flex-direction:column}}
+</style></head><body>
+<aside>
+  <h1>DB Academy<br>Dã</h1>
+  <div class="sub">Teoria • exemplos • diagramas • exercícios</div>
+  <nav>
+<div class="navgroup">Comece aqui</div><button data-target="m0">Como usar a plataforma</button><div class="navgroup">Fundamentos</div><button data-target="m1">Dado, informação, conhecimento e sabedoria</button><button data-target="m2">Dados estruturados, semiestruturados e não estruturados</button><div class="navgroup">Panorama</div><button data-target="m3">Bancos relacionais, NoSQL e SGBDs</button><div class="navgroup">Modelagem</div><button data-target="m4">Modelagem conceitual, lógica e física</button><button data-target="m5">MER: entidades, atributos, relacionamentos e cardinalidade</button><div class="navgroup">Integridade</div><button data-target="m6">Chaves e constraints</button><button data-target="m7">Integridade e conversão do MER em tabelas</button><div class="navgroup">Normalização</div><button data-target="m8">Normalização: 1FN, 2FN e 3FN</button><button data-target="m9">BCNF, 4FN, 5FN e visão prática</button><div class="navgroup">SQL</div><button data-target="m10">SQL x linguagens de programação + tipos de dados</button><button data-target="m11">DML, DDL, DQL, TCL e DCL</button><button data-target="m12">SELECT, filtros, ordenação, agregação e JOINs</button><button data-target="m13">INSERT, UPDATE, DELETE e transações</button><div class="navgroup">Arquitetura</div><button data-target="m14">ACID, CAP, índices e partições</button><div class="navgroup">Prática</div><button data-target="m15">Ética, LGPD, Workbench e pgAdmin</button><div class="navgroup">Projeto</div><button data-target="m16">Projeto guiado: e-commerce completo</button>
+  </nav>
+</aside>
+<main>
+  <header class="top"><div>Plataforma de estudos de banco de dados</div><div>Banco de dados do zero ao projeto prático</div></header>
+  <section class="hero">
+    <div class="eyebrow">plataforma completa de estudo</div>
+    <h2>Banco de dados explicado do zero, com linguagem clara e progressiva.</h2>
+    <p>Aprenda os fundamentos de banco de dados e avance até a prática com explicações passo a passo, diagramas, exemplos e exercícios. Desenvolva uma base sólida em modelagem de dados, normalização e SQL.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><strong>17</strong><span>módulos</span></div>
+    <div class="stat"><strong>Iniciante</strong><span>linguagem acessível</span></div>
+    <div class="stat"><strong>Visual</strong><span>fluxos, quadros e desenhos</span></div>
+    <div class="stat"><strong>Projeto</strong><span>e-commerce completo no final</span></div>
+  </section>
+  <section class="progress-card">
+    <h3 style="margin:0 0 6px">Acompanhar progresso</h3>
+    <p style="margin:0;color:var(--muted)">Marque os módulos já estudados. O navegador salva localmente.</p>
+    <div class="bar"><i id="progressFill"></i></div>
+    <div id="progressText">0 de 17 módulos concluídos</div>
+  </section>
+
+    <section class="module" id="m0">
+      <header>
+        <div>
+          <div class="kicker">Módulo 01 • Comece aqui</div>
+          <h3>Como usar a plataforma</h3>
+          <p class="summary">Um guia rápido para estudar do zero, sem se perder.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m0"> Marcar como estudado</label>
+      </header>
+      
+<p>Para quem está começando, a melhor forma de estudar banco de dados é seguir sempre a mesma ordem:</p>
+<div class="flow">
+  <div class="step">1. Entender o conceito</div><div class="arrow">→</div>
+  <div class="step">2. Ver um exemplo</div><div class="arrow">→</div>
+  <div class="step">3. Ver um exemplo errado</div><div class="arrow">→</div>
+  <div class="step">4. Praticar</div><div class="arrow">→</div>
+  <div class="step">5. Explicar com as próprias palavras</div>
+</div>
+<div class="callout info"><strong>Ordem sugerida:</strong> Modelagem → Chaves → Normalização → SQL → Integridade → Banco relacional x NoSQL.</div>
+<div class="mini-grid">
+  <div class="mini-card"><h4>Teoria</h4><p>Leia primeiro a explicação curta e a analogia. Não pule isso.</p></div>
+  <div class="mini-card"><h4>Visual</h4><p>Olhe o desenho ou fluxo. Banco de dados costuma ficar muito mais claro quando você “vê”.</p></div>
+  <div class="mini-card"><h4>Prática</h4><p>Depois tente responder os exercícios sem olhar a solução.</p></div>
+</div>
+<details><summary>Exercício rápido</summary><p><strong>Pergunta:</strong> por que estudar direto SQL sem entender modelagem costuma dar ruim?</p><p><strong>Resposta esperada:</strong> porque a pessoa até aprende comandos, mas não entende bem como os dados devem ser organizados, relacionados e validados.</p></details>
+
+    </section>
+    
+    <section class="module" id="m1">
+      <header>
+        <div>
+          <div class="kicker">Módulo 02 • Fundamentos</div>
+          <h3>Dado, informação, conhecimento e sabedoria</h3>
+          <p class="summary">A base conceitual: o que é dado, o que é informação e por que isso importa.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m1"> Marcar como estudado</label>
+      </header>
+      
+<p><strong>Dado</strong> é um registro bruto. Sozinho, ele diz pouco.</p>
+<p><strong>Informação</strong> é o dado organizado e contextualizado.</p>
+<p><strong>Conhecimento</strong> é a interpretação dessa informação.</p>
+<p><strong>Sabedoria</strong> é usar esse conhecimento para decidir algo.</p>
+<div class="diagram-row">
+  <div class="box">Dado<br><small>R$ 350, CEP 03110-000</small></div>
+  <div class="arrow">→</div>
+  <div class="box">Informação<br><small>vendas maiores na Zona Leste</small></div>
+  <div class="arrow">→</div>
+  <div class="box">Conhecimento<br><small>há demanda concentrada</small></div>
+  <div class="arrow">→</div>
+  <div class="box">Decisão<br><small>abrir CD mais próximo</small></div>
+</div>
+<div class="callout warn"><strong>Erro comum:</strong> achar que dado e informação são a mesma coisa. Não são. A informação já traz significado.</div>
+<table><tr><th>Situação</th><th>Exemplo</th><th>Classificação</th></tr>
+<tr><td>"10"</td><td>um número solto</td><td>Dado</td></tr>
+<tr><td>"10 vendas no dia"</td><td>número contextualizado</td><td>Informação</td></tr>
+<tr><td>"vendas caem às segundas"</td><td>padrão percebido</td><td>Conhecimento</td></tr></table>
+<details><summary>Exercício rápido</summary><p>Transforme o dado bruto <em>"produto 10, valor 500, CEP 04567-000"</em> em uma informação útil.</p><p><strong>Exemplo de resposta:</strong> “O produto 10 teve venda de R$ 500 para a região do CEP 04567-000.”</p></details>
+
+    </section>
+    
+    <section class="module" id="m2">
+      <header>
+        <div>
+          <div class="kicker">Módulo 03 • Fundamentos</div>
+          <h3>Dados estruturados, semiestruturados e não estruturados</h3>
+          <p class="summary">Entender o formato dos dados ajuda a escolher a tecnologia certa.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m2"> Marcar como estudado</label>
+      </header>
+      
+<div class="mini-grid">
+  <div class="mini-card"><h4>Estruturados</h4><p>Têm formato fixo. Ex.: tabela de clientes com colunas id, nome, email.</p></div>
+  <div class="mini-card"><h4>Semiestruturados</h4><p>Têm organização, mas flexível. Ex.: JSON, XML.</p></div>
+  <div class="mini-card"><h4>Não estruturados</h4><p>Não seguem modelo tabular. Ex.: vídeo, imagem, áudio, texto livre.</p></div>
+</div>
+<div class="diagram-row">
+  <div class="entity narrow"><strong>Tabela</strong><br>id | nome | email</div>
+  <div class="entity narrow"><strong>JSON</strong><br>{"nome":"Ana","tags":[...]}</div>
+  <div class="entity narrow"><strong>Arquivo</strong><br>foto.jpg / video.mp4</div>
+</div>
+<p><strong>Regra prática:</strong> quanto mais previsível é a estrutura, mais sentido faz um banco relacional. Quanto mais variável, mais faz sentido considerar NoSQL ou armazenamento de objetos.</p>
+<div class="callout info"><strong>Exemplo real:</strong> pagamentos de assinaturas pedem estrutura rígida; postagens de rede social pedem flexibilidade para texto, imagem e vídeo.</div>
+<details><summary>Exercício rápido</summary><p>Classifique: planilha de notas, documento JSON de pedido e arquivo MP4.</p><p><strong>Resposta:</strong> estruturado, semiestruturado, não estruturado.</p></details>
+
+    </section>
+    
+    <section class="module" id="m3">
+      <header>
+        <div>
+          <div class="kicker">Módulo 04 • Panorama</div>
+          <h3>Bancos relacionais, NoSQL e SGBDs</h3>
+          <p class="summary">Quando usar PostgreSQL, MySQL, MongoDB, Redis, Neo4j e afins.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m3"> Marcar como estudado</label>
+      </header>
+      
+<p><strong>Banco relacional</strong> organiza os dados em tabelas relacionadas por chaves.</p>
+<p><strong>NoSQL</strong> é um grupo amplo: documentos, chave-valor, grafos, colunar etc.</p>
+<div class="flow">
+  <div class="step">Dados bem estruturados + integridade forte</div><div class="arrow">→</div><div class="step">Relacional</div>
+</div>
+<div class="flow">
+  <div class="step">Grande flexibilidade de schema / mídias / documentos</div><div class="arrow">→</div><div class="step">NoSQL ou armazenamento distribuído</div>
+</div>
+<table><tr><th>Tecnologia</th><th>Tipo</th><th>Boa para</th></tr>
+<tr><td>PostgreSQL</td><td>Relacional</td><td>transações, integridade, SQL robusto</td></tr>
+<tr><td>MySQL</td><td>Relacional</td><td>aplicações web, simplicidade</td></tr>
+<tr><td>MongoDB</td><td>Documento</td><td>dados flexíveis em JSON/BSON</td></tr>
+<tr><td>Redis</td><td>Chave-valor</td><td>cache, altíssima velocidade</td></tr>
+<tr><td>Neo4j</td><td>Grafo</td><td>redes, conexões, recomendações</td></tr></table>
+<div class="callout warn"><strong>Erro comum:</strong> achar que NoSQL é “melhor”. Não existe melhor absoluto; existe tecnologia mais adequada ao problema.</div>
+<details><summary>Exercício rápido</summary><p>Qual tecnologia parece mais adequada para: 1) folha de pagamento? 2) feed com posts, imagens e vídeos? 3) cache de sessão?</p><p><strong>Resposta:</strong> 1) relacional; 2) documento/objeto; 3) Redis.</p></details>
+
+    </section>
+    
+    <section class="module" id="m4">
+      <header>
+        <div>
+          <div class="kicker">Módulo 05 • Modelagem</div>
+          <h3>Modelagem conceitual, lógica e física</h3>
+          <p class="summary">Os três níveis de modelagem e o que muda em cada um.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m4"> Marcar como estudado</label>
+      </header>
+      
+<div class="diagram-row">
+  <div class="box"><strong>Conceitual</strong><br><small>Entidades, atributos, relacionamentos</small></div>
+  <div class="arrow">→</div>
+  <div class="box"><strong>Lógico</strong><br><small>Tabelas, PK, FK, normalização</small></div>
+  <div class="arrow">→</div>
+  <div class="box"><strong>Físico</strong><br><small>VARCHAR(100), índices, partições</small></div>
+</div>
+<p><strong>Conceitual:</strong> foca no negócio. Ex.: Cliente faz Pedido.</p>
+<p><strong>Lógico:</strong> transforma isso em tabelas e chaves. Ex.: CLIENTE(id), PEDIDO(id, cliente_id).</p>
+<p><strong>Físico:</strong> define a implementação no SGBD. Ex.: <code>id SERIAL PRIMARY KEY</code>, <code>email VARCHAR(255) UNIQUE</code>.</p>
+<div class="callout info"><strong>Macete:</strong> Conceitual = o que existe no negócio; Lógico = como organizar; Físico = como implementar.</div>
+<details><summary>Exercício rápido</summary><p>Em qual nível aparece <code>DECIMAL(10,2)</code>?</p><p><strong>Resposta:</strong> modelo físico.</p></details>
+
+    </section>
+    
+    <section class="module" id="m5">
+      <header>
+        <div>
+          <div class="kicker">Módulo 06 • Modelagem</div>
+          <h3>MER: entidades, atributos, relacionamentos e cardinalidade</h3>
+          <p class="summary">Ler e montar diagramas entidade-relacionamento.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m5"> Marcar como estudado</label>
+      </header>
+      
+<p><strong>Entidade</strong> é algo sobre o qual queremos guardar dados. Ex.: Cliente, Produto.</p>
+<p><strong>Atributo</strong> é uma característica da entidade. Ex.: nome, preço.</p>
+<p><strong>Relacionamento</strong> liga entidades. Ex.: Cliente faz Pedido.</p>
+<div class="diagram-sample">
+  <div class="entity"><strong>CLIENTE</strong><br>id, nome, email</div>
+  <div class="diamond">faz</div>
+  <div class="entity"><strong>PEDIDO</strong><br>id, data, valor</div>
+</div>
+<h4>Cardinalidade</h4>
+<table><tr><th>Notação</th><th>Leitura</th></tr>
+<tr><td>(1,1)</td><td>exatamente um</td></tr>
+<tr><td>(0,1)</td><td>zero ou um</td></tr>
+<tr><td>(1,n)</td><td>um ou muitos</td></tr>
+<tr><td>(0,n)</td><td>zero ou muitos</td></tr></table>
+<div class="diagram-row">
+  <div class="entity narrow"><strong>DEPARTAMENTO</strong><br>1</div>
+  <div class="arrow">→</div>
+  <div class="entity narrow"><strong>FUNCIONÁRIO</strong><br>N</div>
+</div>
+<p><strong>Leitura:</strong> um departamento pode ter muitos funcionários; cada funcionário pertence a um departamento (ou zero/um, dependendo da regra).</p>
+<div class="callout warn"><strong>Erro comum:</strong> inverter a leitura da cardinalidade. Sempre leia cada lado olhando para a outra entidade.</div>
+<details><summary>Exercício rápido</summary><p>Se “Aluno cursa Disciplina” e um aluno pode cursar várias disciplinas e uma disciplina pode ter vários alunos, qual a cardinalidade?</p><p><strong>Resposta:</strong> N:N.</p></details>
+
+    </section>
+    
+    <section class="module" id="m6">
+      <header>
+        <div>
+          <div class="kicker">Módulo 07 • Integridade</div>
+          <h3>Chaves e constraints</h3>
+          <p class="summary">PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK e DEFAULT.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m6"> Marcar como estudado</label>
+      </header>
+      
+        <div class="mini-grid">
+          <div class="mini-card"><h4>PRIMARY KEY</h4><p>Identifica unicamente um registro. Não aceita duplicidade nem NULL.</p></div>
+          <div class="mini-card"><h4>FOREIGN KEY</h4><p>Conecta tabelas e garante integridade referencial.</p></div>
+          <div class="mini-card"><h4>UNIQUE</h4><p>Impede duplicidade de um atributo que não é necessariamente a chave principal.</p></div>
+          <div class="mini-card"><h4>NOT NULL</h4><p>Campo obrigatório.</p></div>
+          <div class="mini-card"><h4>CHECK</h4><p>Valida uma condição.</p></div>
+          <div class="mini-card"><h4>DEFAULT</h4><p>Define valor padrão.</p></div>
+        </div>
+        <pre>CREATE TABLE cliente (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  idade INT CHECK (idade &gt;= 18),
+  status VARCHAR(20) DEFAULT 'ATIVO'
+);</pre>
+        <div class="callout info"><strong>Diferença importante:</strong> PRIMARY KEY é a identidade oficial do registro. UNIQUE só garante exclusividade.</div>
+        <div class="callout warn"><strong>Pegadinha:</strong> <code>CHECK (idade &gt;= 18)</code> sozinho não impede NULL. Se quiser obrigatório, use <code>NOT NULL</code> também.</div>
+        <details><summary>Exercício rápido</summary><p>Qual constraint você usaria para impedir e-mails repetidos?</p><p><strong>Resposta:</strong> UNIQUE.</p></details>
+
+    </section>
+    
+    <section class="module" id="m7">
+      <header>
+        <div>
+          <div class="kicker">Módulo 08 • Integridade</div>
+          <h3>Integridade e conversão do MER em tabelas</h3>
+          <p class="summary">Como o diagrama vira tabela e onde nasce a chave estrangeira.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m7"> Marcar como estudado</label>
+      </header>
+      
+        <p>Ao converter um MER para o modelo relacional, a regra clássica é:</p>
+        <div class="flow vertical">
+          <div class="step">Entidade</div><div class="arrow">↓</div><div class="step">Tabela</div>
+          <div class="arrow">↓</div><div class="step">Atributo</div><div class="arrow">↓</div><div class="step">Coluna</div>
+        </div>
+        <h4>Como a FK aparece?</h4>
+        <table><tr><th>Relacionamento</th><th>Transformação</th></tr>
+        <tr><td>1:N</td><td>A PK do lado 1 vai como FK para o lado N.</td></tr>
+        <tr><td>N:N</td><td>Cria-se uma tabela associativa com duas FKs.</td></tr>
+        <tr><td>1:1</td><td>Uma das tabelas recebe a FK (às vezes com UNIQUE).</td></tr></table>
+        <div class="diagram-row">
+          <div class="entity"><strong>DEPARTAMENTO</strong><br>numero (PK)</div>
+          <div class="arrow">1 → N</div>
+          <div class="entity"><strong>FUNCIONARIO</strong><br>cpf (PK), numero_depto (FK)</div>
+        </div>
+        <div class="diagram-row">
+          <div class="entity"><strong>FUNCIONARIO</strong><br>cpf</div>
+          <div class="diamond">trabalha_em</div>
+          <div class="entity"><strong>PROJETO</strong><br>codigo</div>
+        </div>
+        <pre>TRABALHA_EM (
+  cpf_funcionario FK,
+  codigo_projeto FK,
+  horas_semanais,
+  data_inicio
+)</pre>
+        <details><summary>Exercício rápido</summary><p>Em um relacionamento Pedido (1) — ItensPedido (N), onde fica a FK?</p><p><strong>Resposta:</strong> na tabela ItensPedido.</p></details>
+
+    </section>
+    
+    <section class="module" id="m8">
+      <header>
+        <div>
+          <div class="kicker">Módulo 09 • Normalização</div>
+          <h3>Normalização: 1FN, 2FN e 3FN</h3>
+          <p class="summary">Aprender a detectar redundância e corrigi-la.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m8"> Marcar como estudado</label>
+      </header>
+      
+        <p>Normalizar é organizar os dados para reduzir redundância e evitar inconsistências.</p>
+        <h4>1FN — um valor por campo</h4>
+        <div class="compare"><div><strong>Errado</strong><pre>CLIENTE
+id | nome | telefones
+1  | Ana  | 9999, 8888</pre></div><div><strong>Certo</strong><pre>CLIENTE(id,nome)
+CLIENTE_TELEFONE(cliente_id, telefone)</pre></div></div>
+        <h4>2FN — depender da chave inteira</h4>
+        <div class="compare"><div><strong>Errado</strong><pre>ITEM_PEDIDO
+(id_pedido, id_produto, nome_produto, quantidade)</pre></div><div><strong>Certo</strong><pre>PRODUTO(id_produto, nome_produto)
+ITEM_PEDIDO(id_pedido, id_produto, quantidade)</pre></div></div>
+        <h4>3FN — sem dependência transitiva</h4>
+        <div class="compare"><div><strong>Errado</strong><pre>PRODUTO
+cod_produto, nome_produto, cod_categoria, nome_categoria</pre></div><div><strong>Certo</strong><pre>PRODUTO(cod_produto, nome_produto, cod_categoria)
+CATEGORIA(cod_categoria, nome_categoria)</pre></div></div>
+        <div class="callout info"><strong>Macete:</strong> 1FN = atomicidade; 2FN = depende da chave toda; 3FN = não depende de atributo não chave.</div>
+        <details><summary>Exercício rápido</summary><p>Se uma célula guarda “SP, RJ, MG”, qual forma normal está sendo violada?</p><p><strong>Resposta:</strong> 1FN.</p></details>
+
+    </section>
+    
+    <section class="module" id="m9">
+      <header>
+        <div>
+          <div class="kicker">Módulo 10 • Normalização</div>
+          <h3>BCNF, 4FN, 5FN e visão prática</h3>
+          <p class="summary">Uma visão introdutória das formas normais mais avançadas, sem complicar demais.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m9"> Marcar como estudado</label>
+      </header>
+      
+<p>Na maioria dos cursos introdutórios, 1FN, 2FN e 3FN já resolvem boa parte dos problemas. As demais existem para casos mais específicos.</p>
+<ul>
+  <li><strong>BCNF:</strong> todo determinante deve ser superchave.</li>
+  <li><strong>4FN:</strong> remove dependências multivaloradas independentes.</li>
+  <li><strong>5FN:</strong> trata dependências de junção complexas.</li>
+</ul>
+<div class="callout warn"><strong>Importante:</strong> para iniciante, o foco principal é saber reconhecer quando existem redundância, atualização em vários lugares e risco de inconsistência.</div>
+<details><summary>Exemplo intuitivo de 4FN</summary><p>Se um professor possui vários idiomas e várias certificações, e esses conjuntos são independentes, misturar tudo numa única tabela pode gerar combinações artificiais. A solução é decompor em tabelas separadas.</p></details>
+
+    </section>
+    
+    <section class="module" id="m10">
+      <header>
+        <div>
+          <div class="kicker">Módulo 11 • SQL</div>
+          <h3>SQL x linguagens de programação + tipos de dados</h3>
+          <p class="summary">Entender a lógica declarativa do SQL e os tipos de dados mais usados.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m10"> Marcar como estudado</label>
+      </header>
+      
+        <p><strong>SQL é declarativa</strong>: você diz o que quer.</p>
+        <p><strong>Linguagens convencionais</strong> (Python, Java, C etc.) costumam ser mais imperativas: você descreve o passo a passo.</p>
+        <div class="compare"><div><strong>SQL</strong><pre>SELECT nome
+FROM cliente
+WHERE cidade = 'São Paulo';</pre></div><div><strong>Programação convencional</strong><pre>para cada cliente:
+  se cidade == 'São Paulo':
+    mostrar nome</pre></div></div>
+        <h4>Tipos de dados comuns</h4>
+        <table><tr><th>Tipo</th><th>Uso</th><th>Exemplo</th></tr>
+        <tr><td>INT / INTEGER</td><td>números inteiros</td><td>10</td></tr>
+        <tr><td>DECIMAL(10,2)</td><td>valores monetários</td><td>199.90</td></tr>
+        <tr><td>VARCHAR(100)</td><td>texto variável</td><td>nome</td></tr>
+        <tr><td>CHAR(2)</td><td>texto fixo</td><td>UF</td></tr>
+        <tr><td>DATE</td><td>datas</td><td>2026-12-14</td></tr>
+        <tr><td>BOOLEAN</td><td>verdadeiro/falso</td><td>TRUE</td></tr></table>
+        <div class="callout warn"><strong>Erro comum:</strong> usar FLOAT para dinheiro. O mais seguro costuma ser DECIMAL.</div>
+        <details><summary>Exercício rápido</summary><p>Qual tipo é mais adequado para armazenar preço? E e-mail?</p><p><strong>Resposta:</strong> preço → DECIMAL; e-mail → VARCHAR.</p></details>
+
+    </section>
+    
+    <section class="module" id="m11">
+      <header>
+        <div>
+          <div class="kicker">Módulo 12 • SQL</div>
+          <h3>DML, DDL, DQL, TCL e DCL</h3>
+          <p class="summary">As famílias de comandos SQL e a função de cada uma.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m11"> Marcar como estudado</label>
+      </header>
+      
+<table><tr><th>Categoria</th><th>Função</th><th>Comandos</th></tr>
+<tr><td>DDL</td><td>definir estrutura</td><td>CREATE, ALTER, DROP</td></tr>
+<tr><td>DML</td><td>manipular dados</td><td>INSERT, UPDATE, DELETE</td></tr>
+<tr><td>DQL</td><td>consultar dados</td><td>SELECT</td></tr>
+<tr><td>TCL</td><td>controlar transação</td><td>COMMIT, ROLLBACK</td></tr>
+<tr><td>DCL</td><td>controlar permissões</td><td>GRANT, REVOKE</td></tr></table>
+<div class="flow">
+  <div class="step">Criar tabela</div><div class="arrow">→</div><div class="step">Inserir dados</div><div class="arrow">→</div><div class="step">Consultar</div><div class="arrow">→</div><div class="step">Atualizar / Excluir</div>
+</div>
+<details><summary>Exercício rápido</summary><p>Se você precisa alterar o preço de produtos da categoria “Eletrônicos”, qual comando usa?</p><p><strong>Resposta:</strong> UPDATE com SET e WHERE.</p></details>
+
+    </section>
+    
+    <section class="module" id="m12">
+      <header>
+        <div>
+          <div class="kicker">Módulo 13 • SQL</div>
+          <h3>SELECT, filtros, ordenação, agregação e JOINs</h3>
+          <p class="summary">O coração da consulta SQL.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m12"> Marcar como estudado</label>
+      </header>
+      
+        <pre>SELECT coluna1, coluna2
+FROM tabela
+WHERE condição
+GROUP BY coluna
+HAVING condição_de_grupo
+ORDER BY coluna;</pre>
+        <div class="flow">
+          <div class="step">FROM</div><div class="arrow">→</div><div class="step">WHERE</div><div class="arrow">→</div><div class="step">GROUP BY</div><div class="arrow">→</div><div class="step">HAVING</div><div class="arrow">→</div><div class="step">ORDER BY</div>
+        </div>
+        <h4>JOIN intuitivo</h4>
+        <div class="diagram-row">
+          <div class="entity"><strong>CLIENTE</strong><br>id, nome</div>
+          <div class="arrow">JOIN por cliente_id</div>
+          <div class="entity"><strong>PEDIDO</strong><br>id, cliente_id, valor</div>
+        </div>
+        <pre>SELECT c.nome, p.valor
+FROM cliente c
+JOIN pedido p ON p.cliente_id = c.id;</pre>
+        <div class="callout info"><strong>WHERE x HAVING:</strong> WHERE filtra linhas antes do agrupamento. HAVING filtra grupos depois do GROUP BY.</div>
+        <details><summary>Exercício rápido</summary><p>Monte uma consulta que mostre o nome do cliente e a quantidade de pedidos dele.</p><p><strong>Exemplo:</strong></p><pre>SELECT c.nome, COUNT(*)
+FROM cliente c
+JOIN pedido p ON p.cliente_id = c.id
+GROUP BY c.nome;</pre></details>
+
+    </section>
+    
+    <section class="module" id="m13">
+      <header>
+        <div>
+          <div class="kicker">Módulo 14 • SQL</div>
+          <h3>INSERT, UPDATE, DELETE e transações</h3>
+          <p class="summary">Manipular dados com segurança e entender COMMIT/ROLLBACK.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m13"> Marcar como estudado</label>
+      </header>
+      
+        <div class="compare"><div><strong>INSERT</strong><pre>INSERT INTO cliente(nome,email)
+VALUES ('Ana','ana@email.com');</pre></div><div><strong>UPDATE</strong><pre>UPDATE produto
+SET preco = preco * 1.10
+WHERE categoria = 'Eletrônicos';</pre></div></div>
+        <div class="compare"><div><strong>DELETE</strong><pre>DELETE FROM cliente
+WHERE id = 10;</pre></div><div><strong>Transação</strong><pre>BEGIN;
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+UPDATE conta SET saldo = saldo + 100 WHERE id = 2;
+COMMIT;</pre></div></div>
+        <div class="callout warn"><strong>Perigo clássico:</strong> esquecer o WHERE no UPDATE ou DELETE.</div>
+        <div class="flow">
+          <div class="step">BEGIN</div><div class="arrow">→</div><div class="step">Executa comandos</div><div class="arrow">→</div><div class="step">Deu certo?</div><div class="arrow">→</div><div class="step">COMMIT ou ROLLBACK</div>
+        </div>
+        <details><summary>Exercício rápido</summary><p>O que acontece se ocorrer erro após debitar uma conta e antes de creditar a outra?</p><p><strong>Resposta:</strong> em uma transação, faz-se ROLLBACK para desfazer tudo.</p></details>
+
+    </section>
+    
+    <section class="module" id="m14">
+      <header>
+        <div>
+          <div class="kicker">Módulo 15 • Arquitetura</div>
+          <h3>ACID, CAP, índices e partições</h3>
+          <p class="summary">Consistência transacional, sistemas distribuídos e desempenho.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m14"> Marcar como estudado</label>
+      </header>
+      
+<h4>ACID</h4>
+<div class="mini-grid">
+  <div class="mini-card"><h4>Atomicidade</h4><p>Tudo ou nada.</p></div>
+  <div class="mini-card"><h4>Consistência</h4><p>Respeita as regras do banco.</p></div>
+  <div class="mini-card"><h4>Isolamento</h4><p>Transações não se atrapalham.</p></div>
+  <div class="mini-card"><h4>Durabilidade</h4><p>Confirmou? Ficou salvo.</p></div>
+</div>
+<h4>CAP</h4>
+<p>Em sistemas distribuídos, quando existe partição de rede, normalmente escolhe-se entre <strong>consistência</strong> e <strong>disponibilidade</strong>.</p>
+<h4>Índice</h4>
+<p>É como o índice de um livro: ajuda a localizar registros mais rápido.</p>
+<h4>Partição</h4>
+<p>Divide uma tabela grande em partes menores, como vendas por ano ou mês.</p>
+<div class="diagram-row">
+  <div class="box">Tabela enorme</div><div class="arrow">→</div><div class="box">Partição 2025</div><div class="box">Partição 2026</div><div class="box">Partição 2027</div>
+</div>
+<div class="callout info"><strong>Resumo:</strong> índice ajuda a encontrar; partição ajuda a reduzir onde procurar.</div>
+<details><summary>Exercício rápido</summary><p>Qual recurso melhora consultas por e-mail em uma tabela de clientes muito acessada?</p><p><strong>Resposta:</strong> um índice na coluna e-mail.</p></details>
+
+    </section>
+    
+    <section class="module" id="m15">
+      <header>
+        <div>
+          <div class="kicker">Módulo 16 • Prática</div>
+          <h3>Ética, LGPD, Workbench e pgAdmin</h3>
+          <p class="summary">Uso responsável dos dados e ferramentas para treinar SQL.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m15"> Marcar como estudado</label>
+      </header>
+      
+<h4>LGPD e ética</h4>
+<ul>
+  <li><strong>Finalidade:</strong> o dado deve ter um propósito claro.</li>
+  <li><strong>Necessidade / minimização:</strong> colete só o necessário.</li>
+  <li><strong>Transparência:</strong> explique o uso dos dados.</li>
+  <li><strong>Segurança:</strong> proteja o dado.</li>
+</ul>
+<h4>MySQL Workbench e pgAdmin</h4>
+<div class="flow vertical">
+  <div class="step">Instalar o SGBD</div><div class="arrow">↓</div>
+  <div class="step">Criar conexão</div><div class="arrow">↓</div>
+  <div class="step">Abrir editor SQL</div><div class="arrow">↓</div>
+  <div class="step">Executar script CREATE TABLE</div><div class="arrow">↓</div>
+  <div class="step">Executar INSERT / SELECT</div>
+</div>
+<div class="callout warn"><strong>Decisão prática:</strong> para quem está começando, o mais importante é aprender a lógica do SQL. A ferramenta muda, mas os comandos continuam muito parecidos.</div>
+<details><summary>Exercício rápido</summary><p>Na LGPD, qual princípio corresponde à ideia de coletar apenas o necessário?</p><p><strong>Resposta:</strong> Necessidade / minimização.</p></details>
+
+    </section>
+    
+    <section class="module" id="m16">
+      <header>
+        <div>
+          <div class="kicker">Módulo 17 • Projeto</div>
+          <h3>Projeto guiado: e-commerce completo</h3>
+          <p class="summary">Fechar o ciclo com um mini projeto do começo ao fim.</p>
+        </div>
+        <label class="mark"><input type="checkbox" class="done" data-id="m16"> Marcar como estudado</label>
+      </header>
+      
+        <p>Neste projeto, a ideia é sair do conceito abstrato e montar um banco simples de e-commerce.</p>
+        <div class="flow vertical">
+          <div class="step">1. Identificar entidades</div><div class="arrow">↓</div>
+          <div class="step">2. Definir atributos</div><div class="arrow">↓</div>
+          <div class="step">3. Definir relacionamentos</div><div class="arrow">↓</div>
+          <div class="step">4. Converter para tabelas</div><div class="arrow">↓</div>
+          <div class="step">5. Aplicar chaves e constraints</div><div class="arrow">↓</div>
+          <div class="step">6. Inserir dados</div><div class="arrow">↓</div>
+          <div class="step">7. Consultar com SQL</div>
+        </div>
+        <h4>Entidades sugeridas</h4>
+        <div class="mini-grid">
+          <div class="mini-card"><h4>CLIENTE</h4><p>id, nome, email</p></div>
+          <div class="mini-card"><h4>PRODUTO</h4><p>id, nome, preco, categoria_id</p></div>
+          <div class="mini-card"><h4>CATEGORIA</h4><p>id, nome</p></div>
+          <div class="mini-card"><h4>PEDIDO</h4><p>id, cliente_id, data</p></div>
+          <div class="mini-card"><h4>ITEM_PEDIDO</h4><p>pedido_id, produto_id, quantidade</p></div>
+          <div class="mini-card"><h4>PAGAMENTO</h4><p>id, pedido_id, valor, status</p></div>
+        </div>
+        <pre>CREATE TABLE categoria (
+  id INTEGER PRIMARY KEY,
+  nome VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE produto (
+  id INTEGER PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  preco DECIMAL(10,2) CHECK (preco &gt; 0),
+  categoria_id INTEGER REFERENCES categoria(id)
+);</pre>
+        <details><summary>Desafio final</summary><p>Monte uma consulta que mostre o nome do cliente, a data do pedido e o total gasto por pedido.</p><p><strong>Exemplo:</strong></p><pre>SELECT c.nome, p.data_pedido, SUM(i.quantidade * pr.preco) AS total
+FROM cliente c
+JOIN pedido p ON p.cliente_id = c.id
+JOIN item_pedido i ON i.pedido_id = p.id
+JOIN produto pr ON pr.id = i.produto_id
+GROUP BY c.nome, p.data_pedido;</pre></details>
+
+    </section>
+    
+  <section class="module" id="roteiro">
+    <header><div><div class="kicker">Roteiro final</div><h3>Plano de estudo sugerido em 7 etapas</h3><p class="summary">Para quem quiser uma ordem prática e segura, esta costuma funcionar muito bem.</p></div></header>
+    <div class="checklist">
+      <div class="todo"><strong>Etapa 1</strong><br>Fundamentos: módulos 1 a 4.</div>
+      <div class="todo"><strong>Etapa 2</strong><br>Modelagem: módulos 5 a 8.</div>
+      <div class="todo"><strong>Etapa 3</strong><br>Normalização: módulos 9 e 10.</div>
+      <div class="todo"><strong>Etapa 4</strong><br>SQL básico: módulos 11 e 12.</div>
+      <div class="todo"><strong>Etapa 5</strong><br>SQL aplicado: módulo 13.</div>
+      <div class="todo"><strong>Etapa 6</strong><br>ACID, CAP, índices e partições: módulo 14.</div>
+      <div class="todo"><strong>Etapa 7</strong><br>Ferramentas, LGPD e projeto final: módulos 15 a 17.</div>
+    </div>
+    <div class="callout ok"><strong>Dica de ouro:</strong> depois de cada módulo, tente explicar em voz alta o assunto com palavras simples. Se conseguir explicar, é sinal de que realmente entendeu.</div>
+  </section>
+  <footer>
+    DB Academy • Fundamentos, modelagem de dados e SQL.
+  </footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+buttons.forEach(b=>b.addEventListener('click',()=>{document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});}));
+const checks=[...document.querySelectorAll('.done')];
+const storageKey='db_academy_da_v3_progress';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){saved={}}
+function refresh(){
+  let done=0;
+  checks.forEach(ch=>{ch.checked=!!saved[ch.dataset.id]; if(ch.checked) done++;});
+  const total=checks.length;
+  document.getElementById('progressFill').style.width=((done/total)*100)+'%';
+  document.getElementById('progressText').textContent=`${done} de ${total} módulos concluídos`;
+}
+checks.forEach(ch=>ch.addEventListener('change',()=>{saved[ch.dataset.id]=ch.checked;localStorage.setItem(storageKey,JSON.stringify(saved));refresh();}));
+refresh();
+const sections=[...document.querySelectorAll('.module')];
+window.addEventListener('scroll',()=>{
+  let current=sections[0]?.id;
+  sections.forEach(sec=>{const r=sec.getBoundingClientRect(); if(r.top<=120) current=sec.id;});
+  buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===current));
+});
+</script></body></html>
