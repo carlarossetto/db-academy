@@ -5,17 +5,225 @@
 :root{color-scheme:light;--bg:#f6f8fa;--paper:#fff;--ink:#18283a;--muted:#526477;--line:#dce5eb;--accent:#087e80;--nav:#fff;--soft:#e5f4f2;--info:#edf7f7;--warn:#fff5e3;--ok:#eaf7ee;--shadow:0 4px 18px #223b5010}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button,a,input,textarea,summary{-webkit-tap-highlight-color:transparent}a{color:#066c70}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #13a8a5;outline-offset:3px}input[type=radio],input[type=checkbox]{accent-color:var(--accent)}::selection{background:#bce9e4;color:#163d40}
 aside{position:fixed;inset:0 auto 0 0;width:285px;background:white;border-right:1px solid var(--line);padding:25px 18px;overflow:auto;overscroll-behavior:contain}aside h1{margin:0;font-size:23px;letter-spacing:-.8px;line-height:1.15}.sub{font-size:13px;color:var(--muted);margin:9px 0 20px}.brandmark{display:flex;align-items:center;gap:11px}.logo{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#0b7477;color:white}.logo i{display:block;width:22px;height:7px;border:1.6px solid #fff;border-radius:50%;box-shadow:0 5px 0 -1px #0b7477,0 6px 0 0 white,0 10px 0 -1px #0b7477,0 11px 0 0 white;transform:translateY(-5px)}.brandmark strong{font-size:20px;letter-spacing:-.8px}.navgroup{font-size:11px;letter-spacing:1.4px;font-weight:750;text-transform:uppercase;color:#657788;margin:22px 0 6px}nav button{display:block;width:100%;text-align:left;font-size:13px;line-height:1.45;color:#304658;background:none;border:0;border-radius:8px;padding:9px 11px;cursor:pointer;margin:2px 0}nav button:hover,nav button.active{background:var(--soft);color:#075e61}nav button.active{font-weight:700;box-shadow:inset 3px 0 #0a8585}nav button.completed::after{content:" ✓";color:#087e80;font-weight:800}.mobile-head{display:none}
-main{margin-left:285px;max-width:1460px;padding:28px clamp(24px,4vw,64px) 65px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13px;color:var(--muted);margin:0 0 18px}.hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px 38px;border-top:5px solid #087e80;box-shadow:var(--shadow)}.hero-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--muted)}.hero-brand .logo{width:52px;height:52px}.hero-brand .brand-label{color:#087478;font-size:12px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase}.hero h2{font-size:clamp(28px,3.5vw,46px);line-height:1.12;letter-spacing:-1.7px;margin:0 0 16px;max-width:980px}.hero p{margin:0;color:var(--muted);max-width:88ch;font-size:16px}.progress-card,.module{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}.progress-card{padding:20px 26px;margin:18px 0}.progress-card h3{font-size:19px}.progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar{height:9px;background:#e5edf0;border-radius:20px;overflow:hidden;margin:14px 0 8px}.bar i{display:block;height:100%;width:0;background:#0b8386;transition:width .2s}.reset{border:0;background:none;color:#526477;text-decoration:underline;font-size:13px;cursor:pointer;padding:6px}.storage-warning{color:#9a4d14;font-size:14px}
+main{margin-left:285px;max-width:1460px;padding:28px clamp(24px,4vw,64px) 65px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13px;color:var(--muted);margin:0 0 18px}.hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px 38px;border-top:5px solid #087e80;box-shadow:var(--shadow)}.hero-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--muted)}.hero-brand .logo{width:52px;height:52px}.hero-brand .brand-label{color:#087478;font-size:12px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase}.hero h2{font-size:clamp(28px,3.5vw,46px);line-height:1.12;letter-spacing:-1.7px;margin:0 0 16px;max-width:980px}.hero p{margin:0;color:var(--muted);max-width:88ch;font-size:16px}.progress-card,.module{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}.progress-card{padding:20px 26px;margin:18px 0}.progress-card h3{font-size:19px}.progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar{height:9px;background:#e5edf0;border-radius:20px;overflow:hidden;margin:14px 0 8px}.bar i{display:block;height:100%;width:0;background:#0b8386;transition:width .2s}.reset{border:0;background:none;color:#526477;text-decoration:underline;font-size:13px;cursor:pointer;padding:6px}
 .module{padding:29px 32px;margin:18px 0;scroll-margin-top:20px;overflow-wrap:anywhere}.module header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.module h3{font-size:clamp(24px,2.5vw,32px);line-height:1.23;margin:0 0 8px;letter-spacing:-.9px}.kicker{display:inline-block;color:#086d71;background:var(--soft);font-size:12px;font-weight:750;border-radius:6px;padding:4px 9px;margin-bottom:9px}.summary{color:var(--muted);margin:0 0 10px}.mark{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;color:#40566a;padding-top:5px;cursor:pointer}.mark input{width:18px;height:18px;flex:none}.deep{border-top:1px solid var(--line);margin-top:18px;padding-top:9px}.deep h4,.practice h4{font-size:22px;line-height:1.35;margin:18px 0 9px}.deep h5,.resumo h5{font-size:17px;line-height:1.35;margin:22px 0 7px;color:#235164}.deep p{max-width:97ch}p{margin:9px 0 14px}li{margin:5px 0}ul,ol{padding-left:25px}
 .callout{padding:14px 17px;margin:15px 0;border:1px solid var(--line);border-left:4px solid #18918c;border-radius:9px;background:var(--info)}.callout.warn{background:var(--warn);border-left-color:#cf8a2d}.callout.ok{background:var(--ok);border-left-color:#279557}.flow,.diagram-row,.diagram-sample,.compare,.mini-grid{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0;align-items:stretch}.flow.vertical{flex-direction:column;align-items:stretch}.step,.box,.entity,.mini-card,.compare>div,.rung{background:#f5fafb;border:1px solid #d6e5e9;padding:13px 15px;border-radius:10px;min-width:0}.step{flex:1 1 125px}.entity{min-width:150px;text-align:center}.entity.narrow{min-width:120px}.arrow{align-self:center;color:#078286;font-size:21px;font-weight:800;text-align:center}.diamond{background:#d4eeeb;color:#174f52;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;text-align:center;width:138px;min-height:95px;padding:17px;align-self:center;font-size:13px;font-weight:700}.mini-grid,.compare,.theory-ladder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.theory-ladder{grid-template-columns:repeat(4,minmax(0,1fr))}.mini-card h4{font-size:16px;margin:0 0 8px}.mini-card p{margin:0;color:var(--muted)}.deep-dive{background:#f2f8f8;border:1px solid #d4e7e7;border-radius:12px;padding:17px 19px;margin:16px 0}.deep-dive h4{margin:0 0 8px;font-size:19px}.deep-dive p:last-child{margin-bottom:0}.scroll-table{overflow-x:auto;max-width:100%;overscroll-behavior-inline:contain;margin:12px 0}.scroll-table table{margin:0}table{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--line);margin:12px 0}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eaf3f5;color:#234759}code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace;background:#eaf1f4;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{max-width:100%;overflow-x:auto;white-space:pre;background:#172c3b;color:#e8f4f7;padding:17px;border-radius:11px;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0;tab-size:2}.compare pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:transparent;color:inherit;padding:0}details{margin:14px 0;border:1px solid var(--line);background:#f8fbfc;border-radius:10px;padding:12px 15px}summary{color:#076d70;font-weight:700;cursor:pointer}
 .practice{border-top:2px solid #d9e8e8;margin-top:28px;padding-top:8px}.question,.openq{background:#f7fafb;border:1px solid var(--line);border-radius:13px;padding:18px;margin:14px 0;min-width:0}.question fieldset{border:0;padding:0;margin:0 0 13px;min-width:0}.question legend{font-weight:700;margin-bottom:10px}.choice{display:flex;gap:10px;align-items:flex-start;background:white;border:1px solid #d7e2e8;border-radius:8px;padding:11px 12px;margin:7px 0;cursor:pointer}.choice:hover{border-color:#65a5a6}.choice span{min-width:0;overflow-wrap:anywhere}.choice input{flex:none;margin:5px 0 0}.choice.correct{background:#e8f7ed;border-color:#318b50}.choice.incorrect{background:#fff0ee;border-color:#bf574d}.practice button,#menu-toggle{background:#08777a;color:white;border:0;border-radius:9px;padding:10px 17px;font-weight:700;cursor:pointer;min-height:44px}.practice button:hover,#menu-toggle:hover{background:#065f63}.feedback{font-size:14px;margin:9px 0 0;color:#38546a;white-space:normal}.feedback:empty{display:none}.feedback[data-result=correct]{color:#17613a}.feedback[data-result=incorrect]{color:#9b352d}.openq textarea,.feedback textarea{display:block;width:100%;min-height:125px;margin:10px 0;padding:12px;border:1px solid #becfd9;border-radius:9px;font:inherit;resize:vertical;background:white;color:var(--ink)}.openq a{font-size:14px;margin-left:8px}.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.lesson-nav a{min-height:44px;padding:9px 15px;border:1px solid #c4dddf;border-radius:9px;color:#087377;background:#f0f8f8;text-decoration:none;font-weight:700}.lesson-nav a:last-child:not(:first-child){margin-left:auto}footer{font-size:13px;color:var(--muted);padding:20px 0}
 @media(max-width:1200px){.mini-grid,.theory-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:920px){aside{position:sticky;top:0;z-index:20;width:100%;padding:0 14px;background:white;border:0;border-bottom:1px solid var(--line);overflow:visible;box-shadow:0 2px 12px #1830440b}aside>.brandmark,aside>.sub{display:none}.mobile-head{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:68px;padding:8px 0}.mobile-brand{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;column-gap:9px;min-width:0}.mobile-brand .logo{grid-row:span 2;width:38px;height:38px;border-radius:10px}.mobile-brand strong{font-size:15px;line-height:1.25}.mobile-brand small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}#menu-toggle{flex:none;font-size:14px;padding:9px 12px}aside nav{display:none;max-height:65vh;max-height:65dvh;overflow:auto;padding:0 0 12px;overscroll-behavior:contain}aside.menu-open nav{display:block}nav button{min-height:44px;font-size:14px}main{margin:0;padding:14px 12px 40px;max-width:100%}.top{display:none}.hero{padding:22px 19px;border-radius:16px}.hero-brand{display:none}.hero h2{font-size:28px;letter-spacing:-.8px}.hero p{font-size:15px}.progress-card{padding:16px;margin:14px 0}.module{padding:19px 15px;margin:14px 0;scroll-margin-top:80px}.module header{flex-direction:column;gap:5px}.module h3{font-size:25px}.deep h4,.practice h4{font-size:20px}.mark{white-space:normal;min-height:44px}.mark input{width:20px;height:20px}.question,.openq{padding:12px}.choice{min-height:48px}.choice input{width:19px;height:19px}.practice button{width:100%;min-height:48px;font-size:16px}.openq a{display:block;text-align:center;padding:12px;margin:0}.openq textarea{font-size:16px;min-height:140px}.flow,.diagram-row,.diagram-sample{flex-direction:column;gap:8px}.flow .step,.entity,.box{flex:0 1 auto;width:100%;min-width:0}.responsive-arrow{font-size:0}.responsive-arrow::after{content:"↓";font-size:21px}.mini-grid,.compare,.theory-ladder{grid-template-columns:minmax(0,1fr)}.scroll-table table{width:max-content;min-width:100%;font-size:14px}.scroll-table th,.scroll-table td{max-width:220px;min-width:80px;padding:9px}.deep-dive{padding:13px}pre{font-size:13px;padding:12px}.lesson-nav a{font-size:14px}ul,ol{padding-left:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head><body>
+
+
+/* ========================================
+   TELA DE LOGIN
+======================================== */
+
+#login-screen[hidden] {
+    display: none !important;
+}
+
+#login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f7;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    padding: 36px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: 1px solid #dfe7eb;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.login-brand {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f766e;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.login-card h2 {
+    color: #172d40;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+#login-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172d40;
+}
+
+#login-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+#login-form input:focus {
+    outline: 2px solid #0f766e;
+    border-color: #0f766e;
+}
+
+#login-button {
+    background: #0f766e;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#login-button:hover {
+    background: #115e59;
+}
+
+#login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#login-error {
+    color: #b91c1c;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.login-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+body:not(.authenticated) > aside,
+body:not(.authenticated) > main {
+    display: none !important;
+}
+
+body:not(.authenticated) {
+    display: block;
+}
+
+#logout-button {
+    background: transparent;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin: 12px 0;
+    color: inherit;
+}
+
+
+
+
+/* Conclusão no final de cada módulo */
+.module-completion{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 16px;padding:18px 20px;background:var(--soft);border:1px solid #c9e5e2;border-radius:12px}
+.module-completion strong{display:block;color:#075e61}.module-completion small{display:block;color:var(--muted)}
+.module-completion button{border:1px solid #087e80;background:#087e80;color:white;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer}
+.module-completion button[aria-pressed="true"]{background:white;color:#075e61}.module-completion button:disabled{opacity:.65;cursor:wait}
+@media(max-width:600px){.module-completion button{width:100%}}
+</style>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="./supabase-config.js"></script>
+
+
+</head><body>
+
+  <div id="login-screen" hidden>
+    <div class="login-card">
+
+        <div class="login-brand">DB Academy</div>
+
+        <h2>Bem-vindo!</h2>
+
+        <p>Entre para continuar sua jornada de estudos.</p>
+
+        <form id="login-form">
+
+            <label for="login-email">E-mail</label>
+
+            <input
+                type="email"
+                id="login-email"
+                placeholder="Seu e-mail"
+                autocomplete="username"
+                required
+            >
+
+            <label for="login-password">Senha</label>
+
+            <input
+                type="password"
+                id="login-password"
+                placeholder="Sua senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="login-button">
+                Entrar
+            </button>
+
+            <p id="login-error" role="alert"></p>
+
+        </form>
+
+        <div class="login-footer">
+            Seu progresso, em qualquer dispositivo.
+        </div>
+
+    </div>
+</div>
+
+
 <aside><div class="mobile-head"><div class="mobile-brand"><span class="logo" aria-hidden="true"><i></i></span><strong>DB Academy</strong><small id="mobile-current">Banco de dados</small></div><button aria-controls="module-nav" aria-expanded="false" id="menu-toggle" type="button">☰ Módulos</button></div>
 <div class="brandmark"><span class="logo" aria-hidden="true"><i></i></span><h1>DB Academy</h1></div>
 <div class="sub">Teoria aprofundada • exemplos • diagramas • exercícios</div>
+
+<div id="user-panel">
+    <small id="user-email"></small>
+
+    <button type="button" id="logout-button">
+        Sair
+    </button>
+</div>
+
+
 <nav id="module-nav">
 <div class="navgroup">Fundamentos</div><button data-target="m0">O que é um banco de dados?</button><button data-target="m1">Dado, informação, conhecimento e sabedoria</button><button data-target="m2">Dados estruturados, semiestruturados e não estruturados</button><div class="navgroup">Panorama</div><button data-target="m3">Bancos relacionais, NoSQL e SGBDs</button><div class="navgroup">Modelagem</div><button data-target="m4">Modelagem conceitual, lógica e física</button><button data-target="m5">MER: entidades, atributos, relacionamentos e cardinalidade</button><div class="navgroup">Integridade</div><button data-target="m6">Chaves e constraints</button><button data-target="m7">Integridade e conversão do MER em tabelas</button><div class="navgroup">Normalização</div><button data-target="m8">Normalização: 1FN, 2FN e 3FN</button><button data-target="m9">BCNF, 4FN, 5FN e visão prática</button><div class="navgroup">SQL</div><button data-target="m10">SQL x linguagens de programação + tipos de dados</button><button data-target="m11">DML, DDL, DQL, TCL e DCL</button><button data-target="m12">SELECT, filtros, ordenação, agregação e JOINs</button><button data-target="m13">INSERT, UPDATE, DELETE e transações</button><div class="navgroup">Arquitetura</div><button data-target="m14">ACID, CAP, índices e partições</button><div class="navgroup">Prática</div><button data-target="m15">Ética, LGPD, Workbench e pgAdmin</button><div class="navgroup">Projeto</div><button data-target="m16">Projeto guiado: e-commerce completo</button>
 </nav>
@@ -28,9 +236,9 @@ main{margin-left:285px;max-width:1460px;padding:28px clamp(24px,4vw,64px) 65px;m
 </section>
 <section class="progress-card">
 <h3 style="margin:0 0 6px">Acompanhar progresso</h3>
-<p style="margin:0;color:var(--muted)">Marque os módulos estudados. O progresso e as respostas são salvos neste navegador, sem sincronização entre dispositivos.</p>
+<p style="margin:0;color:var(--muted)">Marque os módulos estudados. Seu progresso e suas respostas são salvos automaticamente na sua conta e podem ser acessados em diferentes dispositivos.</p>
 <div class="bar" role="progressbar" aria-label="Progresso dos estudos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressFill"></i></div>
-<div class="progress-bottom"><div id="progressText" aria-live="polite">0 de 17 módulos concluídos · 0%</div><button class="reset" id="reset-study" type="button">Limpar progresso e respostas</button></div><p id="storage-warning" class="storage-warning" hidden>O armazenamento local está indisponível ou não pôde ser lido. O progresso pode não permanecer após fechar a página.</p>
+<div class="progress-bottom"><div id="progressText" aria-live="polite">0 de 17 módulos concluídos · 0%</div><button class="reset" id="reset-study" type="button">Limpar progresso e respostas</button></div>
 </section>
 <section class="module" id="m0">
 
@@ -688,19 +896,297 @@ DELETE FROM cliente WHERE id = 1;                           -- tem pedidos</pre>
 <script>
 (() => {
 "use strict";
-const progressKey="db_academy_da_v3_progress", practiceKey="dbacademy-practice";
-const warning=document.getElementById("storage-warning");
-function read(key){try{const obj=JSON.parse(localStorage.getItem(key)||"{}");return obj&&typeof obj==="object"&&!Array.isArray(obj)?obj:{}}catch{warning.hidden=false;return {}}}
-function write(key,obj){try{localStorage.setItem(key,JSON.stringify(obj))}catch{warning.hidden=false}}
-let progress=read(progressKey),answers=read(practiceKey);
+
+let progress = {};
+let answers = {};
+
 const checks=[...document.querySelectorAll(".done")],forms=[...document.querySelectorAll(".question")],openqs=[...document.querySelectorAll(".openq")],sections=[...document.querySelectorAll(".module")],buttons=[...document.querySelectorAll("nav button")];
-function refresh(){let done=0;checks.forEach(c=>{c.checked=progress[c.dataset.id]===true;done+=Number(c.checked)});const percent=Math.round(done/checks.length*100);document.getElementById("progressFill").style.width=percent+"%";document.querySelector(".bar").setAttribute("aria-valuenow",percent);document.getElementById("progressText").textContent=done+" de "+checks.length+" módulos concluídos · "+percent+"%";buttons.forEach(b=>b.classList.toggle("completed",progress[b.dataset.target]===true))}
-checks.forEach(c=>c.addEventListener("change",()=>{progress[c.dataset.id]=c.checked;write(progressKey,progress);refresh()}));
+
+
+// Reutiliza o checkbox original para concluir ou desmarcar pelo rodapé.
+const completionButtons = new Map();
+checks.forEach(c => {
+    const section = c.closest('.module');
+    const navigation = section.querySelector('.lesson-nav');
+    const panel = document.createElement('div');
+    panel.className = 'module-completion';
+    const description = document.createElement('div');
+    const title = document.createElement('strong');
+    const hint = document.createElement('small');
+    description.append(title, hint);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+        if (!c.disabled) c.click();
+    });
+    panel.append(description, button);
+    if (navigation) navigation.before(panel);
+    else section.append(panel);
+    completionButtons.set(c, { button, title, hint });
+});
+
+function refreshCompletion(c) {
+    const { button, title, hint } = completionButtons.get(c);
+    const completed = progress[c.dataset.id] === true;
+    button.disabled = c.disabled;
+    button.setAttribute('aria-pressed', String(completed));
+    button.textContent = c.disabled ? 'Salvando...' :
+        completed ? 'Desmarcar conclusão' : 'Concluir módulo';
+    title.textContent = completed ? '✓ Módulo concluído!' : 'Terminou este módulo?';
+    hint.textContent = completed ? 'Conclusão registrada no seu progresso.' :
+        'Registre sua conclusão para acompanhar sua evolução.';
+}
+
+window.setStudyProgress = function (savedProgress) {
+    progress = savedProgress;
+    refresh();
+};
+
+
+window.setStudyAnswers = function (savedAnswers) {
+
+    answers = savedAnswers;
+
+    forms.forEach(f => {
+        f.reset();
+        clear(f);
+
+        const answer = answers[f.dataset.key];
+
+        const radio = [...f.querySelectorAll("input")]
+            .find(i => Number(i.value) === answer);
+
+        if (radio) {
+            radio.checked = true;
+            mark(f, answer);
+        }
+    });
+
+    openqs.forEach(o => {
+        const answer = answers[o.dataset.key];
+
+        o.querySelector("textarea").value =
+            typeof answer === "string" ? answer : "";
+
+        o.querySelector(".feedback").textContent = "";
+    });
+};
+
+
+function refresh() {
+    let done = 0;
+
+    checks.forEach(c => {
+        c.checked = progress[c.dataset.id] === true;
+        done += Number(c.checked);
+        refreshCompletion(c);
+    });
+
+    const percent = Math.round(done / checks.length * 100);
+
+    document.getElementById("progressFill").style.width = percent + "%";
+
+    document.querySelector(".bar").setAttribute("aria-valuenow", percent);
+
+    document.getElementById("progressText").textContent =
+        done + " de " + checks.length + " módulos concluídos · " + percent + "%";
+
+    buttons.forEach(b =>
+        b.classList.toggle("completed", progress[b.dataset.target] === true)
+    );
+}
+
+
+checks.forEach(c => {
+
+    c.addEventListener("change", async () => {
+
+        const moduleId = c.dataset.id;
+        const completed = c.checked;
+        const currentProgress = progress;
+
+        c.disabled = true;
+        refreshCompletion(c);
+
+        try {
+            await window.saveStudyProgress(moduleId, completed);
+
+            if (progress === currentProgress) {
+                progress[moduleId] = completed;
+            }
+
+        } catch (error) {
+            console.error("Erro ao salvar progresso:", error);
+            alert("Não foi possível salvar o progresso.");
+        } finally {
+            c.disabled = false;
+            refresh();
+        }
+
+    });
+
+});
+  
 function clear(f){f.querySelectorAll(".choice").forEach(o=>o.classList.remove("correct","incorrect"));const feedback=f.querySelector(".feedback");feedback.textContent="";delete feedback.dataset.result}
 function mark(f,v){const correct=Number(f.dataset.correct);const options=[...f.querySelectorAll(".choice")];options.forEach(o=>{const n=Number(o.querySelector("input").value);o.classList.toggle("correct",n===correct);o.classList.toggle("incorrect",n===v&&v!==correct)});const feedback=f.querySelector(".feedback"),right=options.find(o=>Number(o.querySelector("input").value)===correct);feedback.dataset.result=v===correct?"correct":"incorrect";feedback.textContent=(v===correct?"Correto! ":"Ainda não. Resposta correta: "+right.querySelector("span").textContent+". ")+f.dataset.explanation}
-forms.forEach(f=>{const key=f.dataset.key;const r=[...f.querySelectorAll("input")].find(i=>Number(i.value)===answers[key]);if(r){r.checked=true;mark(f,answers[key])}f.addEventListener("change",()=>{clear(f);delete answers[key];write(practiceKey,answers)});f.addEventListener("submit",e=>{e.preventDefault();const r=f.querySelector("input:checked");if(!r)return;answers[key]=Number(r.value);write(practiceKey,answers);mark(f,answers[key])})});
-openqs.forEach(o=>{const key=o.dataset.key,t=o.querySelector("textarea"),f=o.querySelector(".feedback");t.value=typeof answers[key]==="string"?answers[key]:"";t.addEventListener("input",()=>{answers[key]=t.value;write(practiceKey,answers);f.textContent=""});o.querySelector(".copy").addEventListener("click",async()=>{f.textContent="";if(!t.value.trim()){f.textContent="Escreva uma resposta antes de copiar.";t.focus();return}const message="Sou iniciante em banco de dados. Avalie minha resposta à atividade abaixo. Dê uma nota de 0 a 10, explique os acertos, erros e lacunas de forma didática e proponha uma pergunta de reforço. Não invente requisitos. Se houver SQL, considere o dialeto informado ou explicite sua hipótese.\n\nPERGUNTA: "+o.querySelector("label").textContent.trim()+"\n\nMINHA RESPOSTA:\n"+t.value;try{await navigator.clipboard.writeText(message);f.textContent="Copiado! Cole no ChatGPT para solicitar a avaliação."}catch{const manual=document.createElement("textarea");manual.value=message;manual.readOnly=true;manual.setAttribute("aria-label","Pergunta e resposta para copiar");f.textContent="Selecione e copie o texto abaixo manualmente.";f.appendChild(manual);manual.focus();manual.select();manual.setSelectionRange(0,manual.value.length)}})});
-document.getElementById("reset-study").addEventListener("click",()=>{if(!confirm("Apagar todos os módulos marcados e respostas salvas neste navegador? Esta ação não pode ser desfeita."))return;progress={};answers={};write(progressKey,progress);write(practiceKey,answers);forms.forEach(f=>{f.reset();clear(f)});openqs.forEach(o=>{o.querySelector("textarea").value="";o.querySelector(".feedback").textContent=""});refresh()});
+
+
+forms.forEach(f => {
+
+    const key = f.dataset.key;
+
+    f.addEventListener("change", () => {
+        clear(f);
+    });
+
+    f.addEventListener("submit", async e => {
+
+        e.preventDefault();
+
+        const r = f.querySelector("input:checked");
+
+        if (!r) return;
+
+        const answer = Number(r.value);
+        const currentAnswers = answers;
+        const controls = [...f.querySelectorAll("input, button")];
+
+        controls.forEach(c => c.disabled = true);
+
+        try {
+
+            await window.saveStudyAnswer(key, answer);
+
+            if (answers !== currentAnswers) return;
+
+            answers[key] = answer;
+
+            mark(f, answer);
+
+        } catch (error) {
+
+            console.error("Erro ao salvar resposta:", error);
+
+            alert("Não foi possível salvar a resposta.");
+
+        } finally {
+
+            controls.forEach(c => c.disabled = false);
+
+        }
+
+    });
+
+});
+
+
+
+openqs.forEach(o=>{const key=o.dataset.key,t=o.querySelector("textarea"),f=o.querySelector(".feedback");t.value=typeof answers[key]==="string"?answers[key]:"";
+
+let saveTimer;
+let saveQueue = Promise.resolve();
+const draftToken = {};
+let draftVersion = 0;
+
+t.addEventListener("input", () => {
+
+    const answer = t.value;
+    const currentAnswers = answers;
+    const currentDraftVersion = ++draftVersion;
+
+    answers[key] = answer;
+    window.pendingDrafts.add(draftToken);
+
+    clearTimeout(saveTimer);
+
+    f.textContent = "Salvamento pendente...";
+
+    saveTimer = setTimeout(() => {
+
+        saveQueue = saveQueue.then(async () => {
+
+            if (answers !== currentAnswers) return;
+
+            try {
+
+                await window.saveStudyAnswer(key, answer);
+
+                if (answers === currentAnswers &&
+                    currentDraftVersion === draftVersion) {
+                    f.textContent = "Resposta salva!";
+                    window.pendingDrafts.delete(draftToken);
+                }
+
+            } catch (error) {
+
+                console.error("Erro ao salvar resposta:", error);
+
+                if (answers === currentAnswers) {
+                    f.textContent = "Erro ao salvar. Tente novamente.";
+                }
+
+            }
+
+        });
+
+    }, 800);
+
+});
+
+o.querySelector(".copy").addEventListener("click",async()=>{f.textContent="";if(!t.value.trim()){f.textContent="Escreva uma resposta antes de copiar.";t.focus();return}const message="Sou iniciante em banco de dados. Avalie minha resposta à atividade abaixo. Dê uma nota de 0 a 10, explique os acertos, erros e lacunas de forma didática e proponha uma pergunta de reforço. Não invente requisitos. Se houver SQL, considere o dialeto informado ou explicite sua hipótese.\n\nPERGUNTA: "+o.querySelector("label").textContent.trim()+"\n\nMINHA RESPOSTA:\n"+t.value;try{await navigator.clipboard.writeText(message);f.textContent="Copiado! Cole no ChatGPT para solicitar a avaliação."}catch{const manual=document.createElement("textarea");manual.value=message;manual.readOnly=true;manual.setAttribute("aria-label","Pergunta e resposta para copiar");f.textContent="Selecione e copie o texto abaixo manualmente.";f.appendChild(manual);manual.focus();manual.select();manual.setSelectionRange(0,manual.value.length)}})});
+
+
+document.getElementById("reset-study")
+    .addEventListener("click", async () => {
+
+        if (!confirm(
+            "Apagar todo o seu progresso e respostas? " +
+            "Esta ação não pode ser desfeita."
+        )) return;
+
+        const main = document.querySelector("main");
+        const aside = document.querySelector("aside");
+
+        main.inert = true;
+        aside.inert = true;
+
+        try {
+
+            // Invalida os salvamentos ainda agendados
+            answers = { ...answers };
+
+            // Aguarda as gravações já iniciadas
+            await window.waitForStudyWrites();
+
+            // Exclui os dados no Supabase
+            await window.resetStudyData();
+
+            // Atualiza a interface
+            window.setStudyProgress({});
+            window.setStudyAnswers({});
+            window.pendingDrafts.clear();
+
+            alert("Estudos reiniciados com sucesso!");
+
+        } catch (error) {
+
+            console.error("Erro ao limpar estudos:", error);
+
+            alert(
+                "Não foi possível limpar os estudos. " +
+                "Atualize a página e tente novamente."
+            );
+
+        } finally {
+
+            main.inert = false;
+            aside.inert = false;
+
+        }
+
+    });
+
+
 const side=document.querySelector("aside"),toggle=document.getElementById("menu-toggle");
 function menu(open){side.classList.toggle("menu-open",open);toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"✕ Fechar":"☰ Módulos"}
 toggle.addEventListener("click",()=>menu(!side.classList.contains("menu-open")));
@@ -711,4 +1197,6 @@ let pending=false;function update(){pending=false;let current=sections[0];const 
 window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});refresh();update();
 })();
 </script>
-</body></html>
+<script src="./app.js"></script>
+</body>
+</html>
